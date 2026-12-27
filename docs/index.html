@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+  <title>PullInLab · MEMS 静电拉入实验台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2306303b'/%3E%3Cpath d='M5 16L20 8L35 16L20 24Z' fill='%23ffad60'/%3E%3Cpath d='M5 23L20 31L35 23' stroke='%235ce1d3' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+  <style>:root{--ink:#122f3c;--muted:#516b75;--line:#dce4e4;--teal:#006d68;--bg:#f3f6f5;--dark:#0a202f;--light:#a9c1d0;--orange:#ffad6b;--aqua:#51e3cf;--mono:"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+button,summary,input{font:inherit}
+button,summary{cursor:pointer;color:inherit;touch-action:manipulation}
+button{border:0;background:none;font-weight:600;font-size:14px;min-height:36px;padding:7px 12px;border-radius:7px}
+button:hover{background:#e6eeeb}
+:focus-visible{outline:3px solid #249fce;outline-offset:3px}
+button[aria-pressed=true]{color:#fff;background:#123849}
+.wrap{max-width:1500px;margin:auto;padding:0 clamp(16px,4.1vw,70px)}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.bar,.brand,nav,.title,.cases,.section-title,.instrument-title,.switch,.timeline,.tabs,.readings,.summary,.actions,.note,footer,.supply,.scan-title,.scan-caption,#legend,#key,.label{display:flex;align-items:center}
+.bar,.title,.section-title,.instrument-title,.supply,footer,.scan-title,.scan-caption,.label{justify-content:space-between}
+.bar{min-height:74px;gap:8px}
+.brand{font-size:23px;font-weight:720;letter-spacing:-.7px;gap:11px}
+.brand span{font:600 13px var(--mono);border-left:1px solid #bdcecf;padding-left:12px;letter-spacing:1px;color:var(--muted)}
+nav{gap:8px}
+.dark{background:var(--ink);color:#fff;display:flex;align-items:center;gap:8px;padding:10px 16px}
+.dark:hover{background:#005e64}
+#lang,.actions button,#scanExport{background:white;border:1px solid #c6d4d6}
+#lang:hover,.actions button:hover,#scanExport:hover{border-color:var(--teal);color:var(--teal)}
+.title{margin:30px 0 21px;gap:15px;flex-wrap:wrap}
+.eyebrow{font:600 12px/1.4 var(--mono);letter-spacing:1.5px;color:var(--teal);text-transform:uppercase}
+h1,h2,p{margin:0}
+h1{font-weight:700;font-size:clamp(25px,2.2vw,36px);line-height:1.3;letter-spacing:-.65px;margin-top:6px}
+h2{font-size:18px;line-height:1.4}
+.cases{gap:4px;flex-wrap:wrap}
+.cases button{color:var(--muted);font-size:14px;padding:9px 13px;border:1px solid transparent}
+.cases button[aria-pressed=true]{box-shadow:0 1px 4px #123f4312;background:white;border-color:#adc9c4;color:var(--teal)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(283px,23vw,332px);align-items:start;gap:22px}
+.workspace,.scope,.instrument,.layout>*{min-width:0}
+article{background:var(--dark);color:white;border:1px solid #112938;border-radius:17px;overflow:hidden;box-shadow:0 9px 28px #112e3c0a}
+.monitor{display:grid;grid-template-columns:38% minmax(0,1fr);min-height:362px}
+.instrument,.scope{display:flex;flex-direction:column}
+.instrument{background:radial-gradient(ellipse 78% 75% at 45% 48%,#193c4d 0%,#0b2232 95%);border-right:1px solid #244151}
+.instrument-title{padding:18px 19px 0;gap:5px;min-height:51px}
+.instrument-title b{font-size:14px;font-weight:600}
+.flag{color:#9aebdf;display:flex;align-items:center;gap:6px;font-size:12px}
+.flag:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.flag.hit{color:var(--orange)}
+#model{display:grid;align-items:center;flex:1;position:relative;margin:-4px 0;min-height:230px}
+#model svg{width:100%;display:block;max-height:323px}
+.readings{justify-content:space-around;padding:4px 2px 19px;gap:4px}
+.readings span{display:grid;gap:2px}
+.readings strong{font:600 17px var(--mono)}
+.readings small{font-size:12px;color:var(--light)}
+.scope{padding:0 19px}
+.tabs{gap:19px;border-bottom:1px solid #294354;margin-bottom:5px}
+.tabs button{font-size:14px;color:var(--light);padding:18px 2px 13px;border-bottom:2px solid transparent;border-radius:0}
+.tabs button:hover{color:white;background:none}
+.tabs button[aria-pressed=true]{border-color:var(--aqua);background:none;color:#fff}
+#chart{flex:1;position:relative;min-height:235px;touch-action:pan-y}
+#chart svg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none}
+#chart.linked{cursor:crosshair}
+#legend,#key{gap:13px;flex-wrap:wrap}
+#legend{min-height:46px;justify-content:center;padding:0 0 9px;color:#c7dbe7;font-size:12px}
+#legend span,#key span{display:inline-flex;align-items:center;gap:6px}
+#legend i{width:16px;border-top:2.5px solid var(--swatch)}
+#legend i.dash{border-top-style:dashed}
+.timeline{gap:13px;padding:14px 20px;background:#102b3c;border-top:1px solid #284656}
+.switch{border-radius:8px;background:#0a1e2c;padding:3px;flex-shrink:0}
+.switch button{font-size:13px;color:var(--light);padding:4px 12px;min-height:30px}
+.switch button:hover{background:#163647}
+.switch button[aria-pressed=true]{color:#fff;background:#2a4859;box-shadow:0 1px 3px #061923}
+#play{display:grid;place-items:center;min-width:34px;min-height:34px;padding:6px;border-radius:50%;background:#d6f8f2;color:#103846}
+#play:hover{background:white}
+#clock{font:14px var(--mono);white-space:nowrap;min-width:87px;text-align:right;color:#e3eef5}
+input[type=range]{width:100%;min-width:0;height:22px;cursor:pointer;accent-color:var(--teal);margin:0;display:block}
+#time{accent-color:var(--aqua)}
+aside,.summary,.note,.scan{border-radius:15px;border:1px solid var(--line);background:white}
+aside{padding:17px 22px 21px;box-shadow:0 4px 14px #132d3d03}
+.section-title{padding-bottom:12px;border-bottom:1px solid var(--line)}
+#reset{font-size:13px;color:var(--teal);padding-right:4px}
+.supply{align-items:baseline;gap:5px;margin:17px 0}
+.supply>span:first-child{font-size:14px;color:var(--muted)}
+#voltage{font:600 clamp(22px,1.95vw,29px) var(--mono);letter-spacing:-1px}
+.control{margin-top:17px}
+.label{font-size:14px;font-weight:600;gap:6px}
+.label output{font:600 14px var(--mono);color:var(--teal);white-space:nowrap}
+.control input{margin:7px 0 2px}
+.control small{color:var(--muted);display:block;font-size:12px}
+details{margin-top:21px;padding:14px 0;border-block:1px solid var(--line)}
+summary{font-weight:600;font-size:14px}
+.actions{gap:9px;margin-top:20px}
+.actions button{flex:1;padding:8px 1px;font-size:13px;color:#224051}
+#feedback{font-size:13px;margin-top:8px;color:var(--teal)}
+#feedback:empty{display:none}
+.summary{margin-top:18px;padding:19px 0;align-items:stretch}
+.metric{flex:1;min-width:0;padding:0 clamp(12px,1.4vw,25px)}
+.metric+.metric{border-left:1px solid var(--line)}
+.metric small{font-size:13px;color:var(--muted);display:block}
+.metric strong{display:block;font:600 clamp(21px,1.8vw,28px)/1.27 var(--mono);letter-spacing:-.8px;margin-top:5px}
+.metric strong.warn{color:#b55315}
+.metric strong.clear{color:var(--teal)}
+.metric strong.word{font:650 18px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:0}
+.metric em{font:500 14px var(--mono);letter-spacing:0}
+.note{gap:16px;margin-top:16px;align-items:flex-start;padding:19px 21px;background:#e6f2ef;border-color:#d2e8e3}
+#tag{color:#006d68;border:1.5px solid currentColor;width:22px;height:22px;border-radius:50%;text-align:center;flex:none;font:600 15px/19px Georgia,serif;align-self:flex-start;margin-top:1px}
+.note h2{font-size:16px}
+.note p,.scan p,dialog p{font-size:14px;line-height:1.75;color:#3f5d64;margin-top:6px}
+.scan{margin-top:23px;padding:25px 28px}
+.scan-title{gap:8px}
+.scan h2{margin-top:4px;font-size:21px}
+#scanExport{font-size:13px;white-space:nowrap}
+.gridbox{overflow-x:auto;padding:17px 0 6px;scrollbar-width:thin}
+#grid{display:grid;grid-template-columns:60px repeat(31,minmax(18px,1fr));gap:3px;align-items:center;min-width:730px}
+#grid span{font:12px/22px var(--mono);color:#50666f;text-align:center}
+#grid span:nth-child(32n+1){text-align:left}
+#grid button{height:26px;min-height:0;padding:0;border-radius:3px}
+#grid button:hover,#grid button[aria-pressed=true]{outline:2px solid #12303b;outline-offset:1px;z-index:1}
+#grid button[aria-pressed=true]:after{content:"";display:block;background:#17343d;width:6px;height:6px;border-radius:50%;margin:auto}
+.scan-caption{gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:9px}
+#key i{height:11px;width:11px;border-radius:2px;background:var(--swatch)}
+footer{gap:15px;padding:25px 0 32px;color:var(--muted);font-size:12px}
+footer span:first-child{font-family:var(--mono);white-space:nowrap}
+dialog{border:0;border-radius:16px;padding:30px;width:min(600px,92vw);color:var(--ink)}
+dialog::backdrop{background:#071e2ccb}
+dialog h2{font-size:22px;margin-right:30px}
+dialog h3{font-size:16px;margin:20px 0 0}
+dialog code{display:block;white-space:pre-wrap;font:14px/1.8 var(--mono);padding:12px;background:#edf5f4;border-radius:8px;margin-top:12px}
+#close{position:absolute;top:19px;right:20px;font-size:22px}
+@media(max-width:1170px){.wrap{padding-inline:24px}.layout{gap:16px;grid-template-columns:minmax(0,1fr) 275px}.instrument-title{padding-inline:12px}.scope{padding:0 14px}.tabs{gap:12px}.tabs button{font-size:13px}.readings strong{font-size:15px}.instrument-title b{font-size:13px}.flag{font-size:11px}.metric small{font-size:12px}.metric strong{font-size:21px}.monitor{min-height:335px}.metric strong.word{font-size:16px}}
+@media(max-width:990px){.layout{display:flex;flex-direction:column}.layout>*{width:100%}#controls,#dims{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}.title{margin-top:22px;gap:10px}.supply{justify-content:start;gap:17px;margin-bottom:0}.cases{margin-left:-6px}.monitor{min-height:355px}.instrument-title{padding-inline:16px}#model svg{max-height:265px}.actions{max-width:380px}}
+@media(max-width:680px){.wrap{padding-inline:14px}.bar{min-height:62px}.brand{font-size:19px;gap:7px}.brand svg{width:32px;height:32px}.brand span,.dark svg{display:none}nav{gap:5px}nav button,.dark{font-size:12px;min-height:34px;padding:6px 8px}.title{margin:20px 0 13px}h1{font-size:24px}.cases{gap:3px;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}.cases button{font-size:12px;padding:7px 2px;line-height:1.4}.monitor{display:block}.instrument{display:grid;grid-template-columns:68% 32%;border-right:none;border-bottom:1px solid #254050}.instrument-title{grid-column:span 2;padding:12px 15px 0;min-height:30px}.readings{flex-direction:column;gap:15px;padding:0 3px 10px 0;align-items:start;justify-content:center}#model{min-height:143px}#model svg{max-height:186px}.readings strong{font-size:14px}.scope{padding:0 11px}.tabs{justify-content:space-around;gap:2px}.tabs button{padding:10px 3px 8px;font-size:13px}#chart{min-height:211px}#legend{min-height:34px;font-size:11px;gap:9px;padding:4px 0 10px}.timeline{display:grid;grid-template-columns:1fr 1fr auto;gap:6px 14px;padding:10px 13px}#drive{justify-self:start}#play{justify-self:center}#time{grid-row:2;grid-column:1/-1}#clock{font-size:13px;min-width:0}.switch button{padding:4px 9px}.summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:13px 0;gap:12px 0;margin-top:12px}.metric{padding-inline:16px}.metric:nth-child(3){border:0}.metric strong{margin-top:2px}.note{padding:15px;gap:10px;margin-top:12px}.note h2{font-size:15px}.note p{font-size:13px}aside,.scan{padding:14px 17px}.scan{margin-top:16px}.scan-title{align-items:center}.scan h2{font-size:18px}.label{font-size:13px}#controls,#dims{display:block}footer{align-items:start;flex-direction:column;gap:5px}.eyebrow{font-size:11px}}
+@media(max-width:370px){.wrap{padding-inline:10px}nav{gap:2px}.brand{font-size:17px}.brand svg{width:26px}.cases button,.tabs button{font-size:11px}.readings strong{font-size:12px}.instrument{grid-template-columns:65% 35%}h1{font-size:21px}.metric{padding-inline:12px}}
+.view-row{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #294354}
+.view-row .tabs{margin:0;border:none}
+#zoom{padding:3px 8px;border:1px solid #385566;font:600 12px var(--mono);color:#c3d8de;min-height:26px;white-space:nowrap}
+#zoom:hover{background:#204456}
+@media(max-width:435px){.view-row .tabs button{font-size:12px;padding-inline:3px}.view-row .tabs{gap:5px}#zoom{font-size:11px;padding:2px 4px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b2c3b"/><path d="M5 16L20 8L35 16L20 24Z" fill="#ffb574"/><path d="M5 23L20 31L35 23" stroke="#60e6d5" stroke-width="3" fill="none"/></svg>
+      PullInLab <span>020</span>
+    </div>
+    <nav>
+      <button id="help" data-t="guide"></button>
+      <button id="lang">EN</button>
+      <button class="dark" id="export"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg><span data-t="export"></span></button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="title">
+    <div><div class="eyebrow" data-t="type"></div><h1 data-t="title"></h1></div>
+    <div class="cases" id="presets" role="group"></div>
+  </div>
+  <div class="layout">
+    <div class="workspace">
+      <article>
+        <div class="monitor">
+          <div class="instrument">
+            <div class="instrument-title"><b data-t="device"></b><span class="flag" id="state"></span></div>
+            <div id="model" role="img"></div>
+            <div class="readings"><span><small data-t="gap"></small><strong id="gap"></strong></span><span><small data-t="cap"></small><strong id="cap"></strong></span></div>
+          </div>
+          <div class="scope">
+            <div class="view-row"><div class="tabs" id="views" role="group"></div><button id="zoom"></button></div>
+            <div id="chart" role="img"></div>
+            <div id="legend"></div>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="switch" id="drive" role="group"></div>
+          <button id="play"></button>
+          <input type="range" id="time" min="0" max="1536" step="1" value="80">
+          <output id="clock" for="time"></output>
+        </div>
+      </article>
+      <div class="summary" id="metrics"></div>
+      <div class="note" aria-live="polite"><div id="tag"></div><div><h2 id="conclusion"></h2><p id="explain"></p></div></div>
+    </div>
+    <aside>
+      <div class="section-title"><h2 data-t="input"></h2><button id="reset" data-t="reset"></button></div>
+      <div class="supply"><span data-t="voltage"></span><span id="voltage"></span></div>
+      <div id="controls"></div>
+      <details id="geometry"><summary data-t="geometry"></summary><div id="dims"></div></details>
+      <div class="actions"><button id="load" data-t="open"></button><button id="save" data-t="save"></button></div>
+      <input hidden id="file" type="file" accept=".json,application/json">
+      <p id="feedback" role="status"></p>
+    </aside>
+  </div>
+  <section class="scan">
+    <div class="scan-title"><div><div class="eyebrow">02 / 186 <span data-t="runs"></span></div><h2 data-t="sweep"></h2></div>
+      <button id="scanExport" data-t="table"></button></div>
+    <p data-t="gridNote"></p>
+    <div class="gridbox"><div id="grid"></div></div>
+    <div class="scan-caption"><div id="key"></div><span data-t="select"></span></div>
+  </section>
+  <footer><span>PullInLab　/　0.1.0</span><span data-t="foot"></span></footer>
+</main>
+<dialog id="guide"><button id="close">×</button><div id="copy"></div></dialog>
+<noscript>请开启 JavaScript 以运行本地仿真。Enable JavaScript to run this experiment.</noscript>
+<script>
+'use strict'
+// A voltage-driven, single-mode MEMS actuator. Time in the ODE is ω₀t.
+// Internal displacement u = x/g. Velocity is du/d(ω₀t).
+const EPSILON = 8.8541878128e-12
+const STOP = 0.8
+const PERIODS = 12
+const SAMPLE_RATE = 16
+const TRIP_CODE = 1536
+const LOSSLESS_LIMIT = Math.sqrt(27 / 32)
+const DEFAULTS = Object.freeze({
+  voltagePct: 96, dampingMilli: 25, riseCycles: 4,
+  gapUm: 2, areaUm2: 10000, springNpm: 1, frequencyKHz: 100, holdSamples: 2
+})
+// All user controls occupy discrete grids. Quarter-cycle ramps end on an integrator sample.
+const RANGES = Object.freeze({
+  voltagePct: [0, 125, 1], dampingMilli: [0, 500, 1], riseCycles: [0, 8, 0.25],
+  gapUm: [0.5, 8, 0.05], areaUm2: [1000, 50000, 100], springNpm: [0.1, 10, 0.05],
+  frequencyKHz: [10, 500, 1], holdSamples: [1, 16, 1]
+})
+const CASES = Object.freeze({
+  split: DEFAULTS,
+  warning: {...DEFAULTS, voltagePct: 91, dampingMilli: 0},
+  damped: {...DEFAULTS, dampingMilli: 200},
+  over: {...DEFAULTS, voltagePct: 106}
+})
+const TAU = 2 * Math.PI
+function validate(config) {
+  if (!config || typeof config !== 'object' || Array.isArray(config) ||
+      Object.keys(config).length !== Object.keys(RANGES).length)
+    throw new TypeError('Expected one complete PullInLab configuration')
+  const clean = {}
+  for (const [key, [lo, hi, step]] of Object.entries(RANGES)) {
+    const value = config[key]
+    const ticks = (value - lo) / step
+    if (!Object.hasOwn(config, key) || !Number.isFinite(value) || value < lo || value > hi ||
+        Math.abs(ticks - Math.round(ticks)) > 1e-9) throw new RangeError('Invalid ' + key)
+    clean[key] = value
+  }
+  return clean
+}
+
+function device(config) {
+  const p = validate(config)
+  const g = p.gapUm * 1e-6, k = p.springNpm, area = p.areaUm2 * 1e-12
+  const omega = TAU * p.frequencyKHz * 1e3
+  const vpi = Math.sqrt(8 * k * g ** 3 / (27 * EPSILON * area))
+  return {
+    ...p, vpi, voltage: vpi * p.voltagePct / 100, c0fF: EPSILON * area / g * 1e15,
+    massKg: k / omega ** 2, energyPJ: k * g ** 2 * 1e12, periodUs: 1000 / p.frequencyKHz,
+    zeta: p.dampingMilli / 1000, lambda: 4 / 27 * (p.voltagePct / 100) ** 2
+  }
+}
+function capacitance(d, u) {
+  if (!Number.isFinite(u) || u >= 1) throw new RangeError('Nonpositive plate separation')
+  return d.c0fF / (1 - u)
+}
+function potential(u, lambda) {
+  if (!Number.isFinite(u) || u >= 1 || !Number.isFinite(lambda) || lambda < 0)
+    throw new RangeError('Invalid potential coordinate')
+  return u * u / 2 - lambda / (1 - u)
+}
+function equilibria(pct) {
+  if (!Number.isInteger(pct) || pct < 0 || pct > 125) throw new RangeError('Invalid voltagePct')
+  const lambda = (4 / 27) * (pct / 100) ** 2
+  function root(u) {
+    const curvature = 1 - 2 * lambda / (1 - u) ** 3
+    const kind = Math.abs(curvature) < 1e-12 ? 'fold' : curvature > 0 ? 'stable' : 'unstable'
+    return { u, kind, curvature, energy: potential(u, lambda) }
+  }
+  if (pct === 0) return [root(0)]
+  if (pct > 100) return []
+  if (pct === 100) return [root(1 / 3)]
+  // On each side of the fold, u(1-u)^2 is monotone.
+  function bisect(lo, hi, increasing) {
+    for (let i = 0; i < 60; i++) {
+      const mid = (lo + hi) / 2
+      if ((mid * (1 - mid) ** 2 < lambda) === increasing) lo = mid
+      else hi = mid
+    }
+    return root((lo + hi) / 2)
+  }
+  return [bisect(0, 1 / 3, true), bisect(1 / 3, 1, false)]
+}
+function monitor(samples, hold) {
+  if (!Number.isInteger(hold) || hold < 1 || hold > 16) throw new RangeError('Invalid holdSamples')
+  let count = 0, alarmUs = null
+  const readings = samples.map(({us, u}) => {
+    if (!Number.isFinite(us) || us < 0 || !Number.isFinite(u) || u >= 1)
+      throw new RangeError('Invalid sensor reading')
+    const code = Math.min(8191, Math.max(0, Math.round(1024 / (1 - u))))
+    count = code >= TRIP_CODE ? Math.min(hold, count + 1) : 0
+    if (count === hold && alarmUs === null) alarmUs = us
+    return { us, code, count, alarm: alarmUs !== null }
+  })
+  return { samples: readings, alarmUs }
+}
+
+// One fourth-order Runge-Kutta step, with work and dissipation evaluated at
+// the same four stages. Ramp and hold stages are never mixed across a corner.
+function advance(y, s, h, d, rise, onRamp) {
+  function slope(time, u, v) {
+    const r = onRamp ? time / rise : 1
+    const l = d.lambda * r * r
+    const dl = onRamp ? 2 * d.lambda * r / rise : 0
+    return [v, l / (1-u) ** 2 - u - 2 * d.zeta * v, 2 * d.zeta * v * v, -dl / (1-u)]
+  }
+  const [u, v] = y
+  const a = slope(s, u, v)
+  const b = slope(s + h/2, u + h*a[0]/2, v + h*a[1]/2)
+  const c = slope(s + h/2, u + h*b[0]/2, v + h*b[1]/2)
+  const e = slope(s + h, u + h*c[0], v + h*c[1])
+  return y.map((value, i) => value + h/6 * (a[i] + 2*b[i] + 2*c[i] + e[i]))
+}
+
+function simulate(config, drive, resolution = 512) {
+  const d = device(config)
+  if (drive !== 'step' && drive !== 'ramp') throw new RangeError('Invalid drive')
+  if (![128, 256, 512, 1024, 2048].includes(resolution)) throw new RangeError('Invalid resolution')
+  const cycles = drive === 'step' ? 0 : d.riseCycles
+  const rise = TAU * cycles, h = TAU / resolution
+  const initial = rise === 0 ? -d.lambda : 0
+  let y = [0, 0, 0, 0], peak = 0, hitUs = null, largestResidual = 0
+  const points = [], readings = []
+  function record(s, tick) {
+    const [u, v, loss, work] = y
+    const r = rise > 0 ? Math.min(s / rise, 1) : 1
+    const us = s / TAU * d.periodUs
+    const energy = potential(u, d.lambda * r ** 2) + v * v / 2
+    const residual = energy - initial + loss - work
+    largestResidual = Math.max(largestResidual, Math.abs(residual))
+    if (tick) readings.push({us, u})
+    points.push({us, u, v, voltage: d.voltage * r, capacitanceFf: capacitance(d, u),
+                 energy, loss, work, residual})
+  }
+  record(0, true)
+  for (let i = 0; i < PERIODS * resolution; i++) {
+    const s = i*h, onRamp = i < cycles * resolution
+    const next = advance(y, s, h, d, rise, onRamp)
+    if (!next.every(Number.isFinite)) throw new Error('Integrator left the finite domain')
+    if (next[0] >= STOP) {
+      let lo = 0, hi = h
+      for (let j = 0; j < 36; j++) {
+        const mid = (lo + hi) / 2
+        if (advance(y, s, mid, d, rise, onRamp)[0] < STOP) lo = mid
+        else hi = mid
+      }
+      y = advance(y, s, hi, d, rise, onRamp)
+      y[0] = peak = STOP
+      // The terminal event is not a new ADC clock.
+      record(s + hi, false)
+      hitUs = points.at(-1).us
+      break
+    }
+    y = next
+    peak = Math.max(peak, y[0])
+    if ((i+1) % (resolution / 128) === 0) record((i + 1)*h, (i+1) % (resolution/SAMPLE_RATE) === 0)
+  }
+  const {samples, alarmUs} = monitor(readings, d.holdSamples)
+  return {drive, hitUs, peak, alarmUs, samples, points, largestResidual}
+}
+function experiment(config, resolution = 512) {
+  const d = device(config)
+  return { device: d, roots: equilibria(d.voltagePct),
+           step: simulate(config, 'step', resolution), ramp: simulate(config, 'ramp', resolution) }
+}
+function summary(result) {
+  const brief = r => ({
+    hitUs: r.hitUs, peakGapFraction: r.peak, alarmUs: r.alarmUs,
+    sampleCount: r.samples.length, peakCapacitanceFf: capacitance(result.device, r.peak),
+    maxDimensionlessEnergyResidual: r.largestResidual
+  })
+  const d = result.device
+  return {config: validate(Object.fromEntries(Object.keys(DEFAULTS).map(k => [k, d[k]]))),
+          staticLimitV: d.vpi, losslessStepLimitV: d.vpi * LOSSLESS_LIMIT,
+          voltageV: d.voltage, restCapacitanceFf: d.c0fF, massKg: d.massKg,
+          observationUs: PERIODS*d.periodUs, stopFraction: STOP,
+          equilibria: result.roots, step: brief(result.step), ramp: brief(result.ramp)}
+}
+function csv(result) {
+  const rows = ['drive,time_us,voltage_V,x_over_gap,displacement_um,capacitance_fF,du_ds,energy_pJ,dissipation_pJ,drive_work_pJ,energy_residual_pJ,stop']
+  for (const r of [result.step, result.ramp]) {
+    for (const p of r.points) {
+      const d = result.device
+      rows.push([r.drive, p.us, p.voltage, p.u, p.u*d.gapUm, p.capacitanceFf, p.v,
+        p.energy*d.energyPJ, p.loss*d.energyPJ, p.work*d.energyPJ,
+        p.residual*d.energyPJ, Number(p.us === r.hitUs)].join(','))
+    }
+  }
+  return rows.join('\r\n') + '\r\n'
+}
+
+const STUDY = {"defaults":{"voltagePct":96,"dampingMilli":25,"riseCycles":4,"gapUm":2,"areaUm2":10000,"springNpm":1,"frequencyKHz":100,"holdSamples":2},"cycles":12,"stopFraction":0.8,"summary":[{"dampingMilli":0,"firstStepHitPct":92,"firstRampHitPct":99,"warningWithoutStepHit":5,"stepHitWithoutWarning":0},{"dampingMilli":10,"firstStepHitPct":93,"firstRampHitPct":99,"warningWithoutStepHit":5,"stepHitWithoutWarning":0},{"dampingMilli":25,"firstStepHitPct":93,"firstRampHitPct":99,"warningWithoutStepHit":4,"stepHitWithoutWarning":0},{"dampingMilli":50,"firstStepHitPct":94,"firstRampHitPct":99,"warningWithoutStepHit":4,"stepHitWithoutWarning":0},{"dampingMilli":100,"firstStepHitPct":96,"firstRampHitPct":100,"warningWithoutStepHit":4,"stepHitWithoutWarning":0},{"dampingMilli":200,"firstStepHitPct":98,"firstRampHitPct":100,"warningWithoutStepHit":2,"stepHitWithoutWarning":0}],"rows":[{"voltagePct":80,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":81,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":82,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":83,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":84,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":85,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":86,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":87,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.874999999999999,"rampAlarmUs":null},{"voltagePct":88,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null},{"voltagePct":89,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null},{"voltagePct":90,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null},{"voltagePct":91,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":92,"dampingMilli":0,"stepHitUs":13.305283489398505,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":93,"dampingMilli":0,"stepHitUs":9.969233413744973,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":94,"dampingMilli":0,"stepHitUs":8.9399098846593,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":95,"dampingMilli":0,"stepHitUs":8.305243720269857,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":96,"dampingMilli":0,"stepHitUs":7.843159189366418,"rampHitUs":null,"stepAlarmUs":5,"rampAlarmUs":null},{"voltagePct":97,"dampingMilli":0,"stepHitUs":7.478691551179679,"rampHitUs":null,"stepAlarmUs":5,"rampAlarmUs":null},{"voltagePct":98,"dampingMilli":0,"stepHitUs":7.1772420293766,"rampHitUs":null,"stepAlarmUs":5,"rampAlarmUs":45.625},{"voltagePct":99,"dampingMilli":0,"stepHitUs":6.9199410596476705,"rampHitUs":51.676098980022125,"stepAlarmUs":5,"rampAlarmUs":44.375},{"voltagePct":100,"dampingMilli":0,"stepHitUs":6.695346579034549,"rampHitUs":48.691225919084786,"stepAlarmUs":5,"rampAlarmUs":43.75},{"voltagePct":101,"dampingMilli":0,"stepHitUs":6.495988403131606,"rampHitUs":47.2078334125797,"stepAlarmUs":5,"rampAlarmUs":43.125},{"voltagePct":102,"dampingMilli":0,"stepHitUs":6.316715568867437,"rampHitUs":46.183238284679646,"stepAlarmUs":5,"rampAlarmUs":42.5},{"voltagePct":103,"dampingMilli":0,"stepHitUs":6.153823442433577,"rampHitUs":45.384059104541166,"stepAlarmUs":5,"rampAlarmUs":41.875},{"voltagePct":104,"dampingMilli":0,"stepHitUs":6.004556753003101,"rampHitUs":44.71872385226334,"stepAlarmUs":4.375,"rampAlarmUs":41.875},{"voltagePct":105,"dampingMilli":0,"stepHitUs":5.8668095532001985,"rampHitUs":44.14164995667505,"stepAlarmUs":4.375,"rampAlarmUs":41.25},{"voltagePct":106,"dampingMilli":0,"stepHitUs":5.7389351730418525,"rampHitUs":43.626789718817065,"stepAlarmUs":4.375,"rampAlarmUs":41.25},{"voltagePct":107,"dampingMilli":0,"stepHitUs":5.619621122695833,"rampHitUs":43.15783813066503,"stepAlarmUs":4.375,"rampAlarmUs":40.625},{"voltagePct":108,"dampingMilli":0,"stepHitUs":5.507803948553942,"rampHitUs":42.72390629590092,"stepAlarmUs":4.375,"rampAlarmUs":40},{"voltagePct":109,"dampingMilli":0,"stepHitUs":5.402609593101317,"rampHitUs":42.317364471872736,"stepAlarmUs":4.375,"rampAlarmUs":40},{"voltagePct":110,"dampingMilli":0,"stepHitUs":5.303310738270284,"rampHitUs":41.93266716963307,"stepAlarmUs":4.375,"rampAlarmUs":39.375},{"voltagePct":80,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":81,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":82,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":83,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":84,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":85,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":86,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":87,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":88,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.874999999999999,"rampAlarmUs":null},{"voltagePct":89,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null},{"voltagePct":90,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null},{"voltagePct":91,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":92,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":93,"dampingMilli":10,"stepHitUs":10.765746088362675,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":94,"dampingMilli":10,"stepHitUs":9.359625428621712,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":95,"dampingMilli":10,"stepHitUs":8.599748878928326,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":96,"dampingMilli":10,"stepHitUs":8.07347373763207,"rampHitUs":null,"stepAlarmUs":5,"rampAlarmUs":null},{"voltagePct":97,"dampingMilli":10,"stepHitUs":7.669385824448511,"rampHitUs":null,"stepAlarmUs":5,"rampAlarmUs":null},{"voltagePct":98,"dampingMilli":10,"stepHitUs":7.340778464907203,"rampHitUs":null,"stepAlarmUs":5,"rampAlarmUs":46.25},{"voltagePct":99,"dampingMilli":10,"stepHitUs":7.0635608649644155,"rampHitUs":52.46371758115572,"stepAlarmUs":5,"rampAlarmUs":44.375},{"voltagePct":100,"dampingMilli":10,"stepHitUs":6.823654759308796,"rampHitUs":49.01463383801399,"stepAlarmUs":5,"rampAlarmUs":43.75},{"voltagePct":101,"dampingMilli":10,"stepHitUs":6.6121087046497,"rampHitUs":47.4274172051463,"stepAlarmUs":5,"rampAlarmUs":43.125},{"voltagePct":102,"dampingMilli":10,"stepHitUs":6.4228722313117705,"rampHitUs":46.35448581346566,"stepAlarmUs":5,"rampAlarmUs":42.5},{"voltagePct":103,"dampingMilli":10,"stepHitUs":6.251661196851046,"rampHitUs":45.52684856124643,"stepAlarmUs":5,"rampAlarmUs":42.5},{"voltagePct":104,"dampingMilli":10,"stepHitUs":6.095329192000065,"rampHitUs":44.84269301023488,"stepAlarmUs":5,"rampAlarmUs":41.875},{"voltagePct":105,"dampingMilli":10,"stepHitUs":5.951496116217356,"rampHitUs":44.25230716668693,"stepAlarmUs":4.375,"rampAlarmUs":41.25},{"voltagePct":106,"dampingMilli":10,"stepHitUs":5.818317115338232,"rampHitUs":43.72763192251739,"stepAlarmUs":4.375,"rampAlarmUs":41.25},{"voltagePct":107,"dampingMilli":10,"stepHitUs":5.694332593882052,"rampHitUs":43.251254015065406,"stepAlarmUs":4.375,"rampAlarmUs":40.625},{"voltagePct":108,"dampingMilli":10,"stepHitUs":5.578367478512405,"rampHitUs":42.81161771450968,"stepAlarmUs":4.375,"rampAlarmUs":40.625},{"voltagePct":109,"dampingMilli":10,"stepHitUs":5.469461400694513,"rampHitUs":42.40066401045766,"stepAlarmUs":4.375,"rampAlarmUs":40},{"voltagePct":110,"dampingMilli":10,"stepHitUs":5.366819089116177,"rampHitUs":42.01255560763173,"stepAlarmUs":4.375,"rampAlarmUs":39.375},{"voltagePct":80,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":81,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":82,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":83,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":84,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":85,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":86,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":87,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":88,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":89,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.874999999999999,"rampAlarmUs":null},{"voltagePct":90,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null},{"voltagePct":91,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null},{"voltagePct":92,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":93,"dampingMilli":25,"stepHitUs":13.342418435765923,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":94,"dampingMilli":25,"stepHitUs":10.174717899165273,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":95,"dampingMilli":25,"stepHitUs":9.117401144202972,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":96,"dampingMilli":25,"stepHitUs":8.461213483628855,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":97,"dampingMilli":25,"stepHitUs":7.982817073992408,"rampHitUs":null,"stepAlarmUs":5,"rampAlarmUs":null},{"voltagePct":98,"dampingMilli":25,"stepHitUs":7.605506333109133,"rampHitUs":null,"stepAlarmUs":5,"rampAlarmUs":46.875},{"voltagePct":99,"dampingMilli":25,"stepHitUs":7.293611185757811,"rampHitUs":53.98865751022328,"stepAlarmUs":5,"rampAlarmUs":45},{"voltagePct":100,"dampingMilli":25,"stepHitUs":7.027597937942005,"rampHitUs":49.534736180970924,"stepAlarmUs":5,"rampAlarmUs":43.75},{"voltagePct":101,"dampingMilli":25,"stepHitUs":6.795592752668824,"rampHitUs":47.77066449730455,"stepAlarmUs":5,"rampAlarmUs":43.125},{"voltagePct":102,"dampingMilli":25,"stepHitUs":6.589831621180053,"rampHitUs":46.61917261615031,"stepAlarmUs":5,"rampAlarmUs":42.5},{"voltagePct":103,"dampingMilli":25,"stepHitUs":6.404955762117482,"rampHitUs":45.74623572066599,"stepAlarmUs":5,"rampAlarmUs":42.5},{"voltagePct":104,"dampingMilli":25,"stepHitUs":6.237108703539036,"rampHitUs":45.03246571096781,"stepAlarmUs":5,"rampAlarmUs":41.875},{"voltagePct":105,"dampingMilli":25,"stepHitUs":6.083421229318446,"rampHitUs":44.421275673731486,"stepAlarmUs":4.375,"rampAlarmUs":41.25},{"voltagePct":106,"dampingMilli":25,"stepHitUs":5.941699871059427,"rampHitUs":43.88131930167589,"stepAlarmUs":4.375,"rampAlarmUs":41.25},{"voltagePct":107,"dampingMilli":25,"stepHitUs":5.810229428620914,"rampHitUs":43.39339521567041,"stepAlarmUs":4.375,"rampAlarmUs":40.625},{"voltagePct":108,"dampingMilli":25,"stepHitUs":5.687642858298432,"rampHitUs":42.94488206269051,"stepAlarmUs":4.375,"rampAlarmUs":40.625},{"voltagePct":109,"dampingMilli":25,"stepHitUs":5.572832594360477,"rampHitUs":42.52704037140745,"stepAlarmUs":4.375,"rampAlarmUs":40},{"voltagePct":110,"dampingMilli":25,"stepHitUs":5.464888521463536,"rampHitUs":42.13357363525603,"stepAlarmUs":4.375,"rampAlarmUs":40},{"voltagePct":80,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":81,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":82,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":83,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":84,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":85,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":86,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":87,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":88,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":89,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":90,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.874999999999999,"rampAlarmUs":null},{"voltagePct":91,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null},{"voltagePct":92,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null},{"voltagePct":93,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null},{"voltagePct":94,"dampingMilli":50,"stepHitUs":13.060696368887934,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":95,"dampingMilli":50,"stepHitUs":10.316623215440472,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":96,"dampingMilli":50,"stepHitUs":9.263809148268079,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":97,"dampingMilli":50,"stepHitUs":8.597877333879469,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":98,"dampingMilli":50,"stepHitUs":8.109046047060815,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":99,"dampingMilli":50,"stepHitUs":7.722334051588859,"rampHitUs":59.447588931504356,"stepAlarmUs":5,"rampAlarmUs":45},{"voltagePct":100,"dampingMilli":50,"stepHitUs":7.4022152655578575,"rampHitUs":50.51563700470382,"stepAlarmUs":5,"rampAlarmUs":44.375},{"voltagePct":101,"dampingMilli":50,"stepHitUs":7.129021954056043,"rampHitUs":48.38451754682268,"stepAlarmUs":5,"rampAlarmUs":43.75},{"voltagePct":102,"dampingMilli":50,"stepHitUs":6.8907142676115996,"rampHitUs":47.08310595396142,"stepAlarmUs":5,"rampAlarmUs":43.125},{"voltagePct":103,"dampingMilli":50,"stepHitUs":6.679381303011666,"rampHitUs":46.12665667820977,"stepAlarmUs":5,"rampAlarmUs":42.5},{"voltagePct":104,"dampingMilli":50,"stepHitUs":6.489543722336464,"rampHitUs":45.3592919952834,"stepAlarmUs":5,"rampAlarmUs":41.875},{"voltagePct":105,"dampingMilli":50,"stepHitUs":6.317248104159319,"rampHitUs":44.71085727106015,"stepAlarmUs":5,"rampAlarmUs":41.875},{"voltagePct":106,"dampingMilli":50,"stepHitUs":6.159547329912698,"rampHitUs":44.14371165465809,"stepAlarmUs":5,"rampAlarmUs":41.25},{"voltagePct":107,"dampingMilli":50,"stepHitUs":6.014184997805501,"rampHitUs":43.63529894585383,"stepAlarmUs":4.375,"rampAlarmUs":41.25},{"voltagePct":108,"dampingMilli":50,"stepHitUs":5.8793946711747935,"rampHitUs":43.1710286506231,"stepAlarmUs":4.375,"rampAlarmUs":40.625},{"voltagePct":109,"dampingMilli":50,"stepHitUs":5.753767179616034,"rampHitUs":42.74091921344734,"stepAlarmUs":4.375,"rampAlarmUs":40},{"voltagePct":110,"dampingMilli":50,"stepHitUs":5.636160084370374,"rampHitUs":42.3378449315922,"stepAlarmUs":4.375,"rampAlarmUs":40},{"voltagePct":80,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":81,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":82,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":83,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":84,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":85,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":86,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":87,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":88,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":89,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":90,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":91,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":92,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.874999999999999,"rampAlarmUs":null},{"voltagePct":93,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.874999999999999,"rampAlarmUs":null},{"voltagePct":94,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null},{"voltagePct":95,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null},{"voltagePct":96,"dampingMilli":100,"stepHitUs":12.36070862057062,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null},{"voltagePct":97,"dampingMilli":100,"stepHitUs":10.436450600639944,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":98,"dampingMilli":100,"stepHitUs":9.464326879615612,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":99,"dampingMilli":100,"stepHitUs":8.810656133314582,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":46.25},{"voltagePct":100,"dampingMilli":100,"stepHitUs":8.318145058634343,"rampHitUs":53.10962938997477,"stepAlarmUs":5.625,"rampAlarmUs":45},{"voltagePct":101,"dampingMilli":100,"stepHitUs":7.923157335471557,"rampHitUs":49.80351070450524,"stepAlarmUs":5.625,"rampAlarmUs":43.75},{"voltagePct":102,"dampingMilli":100,"stepHitUs":7.593581168619892,"rampHitUs":48.10958197589457,"stepAlarmUs":5,"rampAlarmUs":43.125},{"voltagePct":103,"dampingMilli":100,"stepHitUs":7.310941967794236,"rampHitUs":46.94933719815225,"stepAlarmUs":5,"rampAlarmUs":43.125},{"voltagePct":104,"dampingMilli":100,"stepHitUs":7.0636341694032,"rampHitUs":46.05574638124182,"stepAlarmUs":5,"rampAlarmUs":42.5},{"voltagePct":105,"dampingMilli":100,"stepHitUs":6.843890223675259,"rampHitUs":45.32135487865531,"stepAlarmUs":5,"rampAlarmUs":41.875},{"voltagePct":106,"dampingMilli":100,"stepHitUs":6.646255719172701,"rampHitUs":44.69219131881658,"stepAlarmUs":5,"rampAlarmUs":41.875},{"voltagePct":107,"dampingMilli":100,"stepHitUs":6.466753527066942,"rampHitUs":44.13732133610125,"stepAlarmUs":5,"rampAlarmUs":41.25},{"voltagePct":108,"dampingMilli":100,"stepHitUs":6.3023942264428,"rampHitUs":43.637370909204655,"stepAlarmUs":5,"rampAlarmUs":40.625},{"voltagePct":109,"dampingMilli":100,"stepHitUs":6.150873874454987,"rampHitUs":43.179405872641894,"stepAlarmUs":5,"rampAlarmUs":40.625},{"voltagePct":110,"dampingMilli":100,"stepHitUs":6.010379094438463,"rampHitUs":42.75436521698367,"stepAlarmUs":4.375,"rampAlarmUs":40},{"voltagePct":80,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":81,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":82,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":83,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":84,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":85,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":86,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":87,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":88,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":89,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":90,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":91,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":92,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":93,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":94,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":95,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":96,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":7.5,"rampAlarmUs":null},{"voltagePct":97,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.874999999999999,"rampAlarmUs":null},{"voltagePct":98,"dampingMilli":200,"stepHitUs":20.395666631405902,"rampHitUs":null,"stepAlarmUs":6.874999999999999,"rampAlarmUs":null},{"voltagePct":99,"dampingMilli":200,"stepHitUs":13.164564371204506,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null},{"voltagePct":100,"dampingMilli":200,"stepHitUs":11.361031014697573,"rampHitUs":65.59500402747858,"stepAlarmUs":6.25,"rampAlarmUs":46.875},{"voltagePct":101,"dampingMilli":200,"stepHitUs":10.314976578067103,"rampHitUs":53.70292733589963,"stepAlarmUs":6.25,"rampAlarmUs":45.625},{"voltagePct":102,"dampingMilli":200,"stepHitUs":9.583254121374695,"rampHitUs":50.651280668219556,"stepAlarmUs":5.625,"rampAlarmUs":44.375},{"voltagePct":103,"dampingMilli":200,"stepHitUs":9.023271680046605,"rampHitUs":48.88830606229192,"stepAlarmUs":5.625,"rampAlarmUs":43.75},{"voltagePct":104,"dampingMilli":200,"stepHitUs":8.571236927374459,"rampHitUs":47.646979963987235,"stepAlarmUs":5.625,"rampAlarmUs":43.125},{"voltagePct":105,"dampingMilli":200,"stepHitUs":8.193179631818737,"rampHitUs":46.68486301737488,"stepAlarmUs":5.625,"rampAlarmUs":42.5},{"voltagePct":106,"dampingMilli":200,"stepHitUs":7.8689020533778375,"rampHitUs":45.895097350239666,"stepAlarmUs":5.625,"rampAlarmUs":42.5},{"voltagePct":107,"dampingMilli":200,"stepHitUs":7.585437992234461,"rampHitUs":45.22144208032529,"stepAlarmUs":5.625,"rampAlarmUs":41.875},{"voltagePct":108,"dampingMilli":200,"stepHitUs":7.333978334773121,"rampHitUs":44.63076443643331,"stepAlarmUs":5,"rampAlarmUs":41.25},{"voltagePct":109,"dampingMilli":200,"stepHitUs":7.108271051432667,"rampHitUs":44.10194844025,"stepAlarmUs":5,"rampAlarmUs":41.25},{"voltagePct":110,"dampingMilli":200,"stepHitUs":6.903722042593472,"rampHitUs":43.620730535606924,"stepAlarmUs":5,"rampAlarmUs":40.625}]}
+// Orthographic schematic. z is deliberately magnified to show the moving gap.
+// Generate the fixed layers once and update only the moving assembly and flexures.
+const project = (x,y,z) => [210+(x-y)*0.91, 211+(x+y)*0.425-z]
+const pt = (...p) => project(...p).map(n=>n.toFixed(2)).join(',')
+const shape = (coords, paint) => `<polygon points="${coords.map(p=>pt(...p)).join(' ')}" ${paint}/>`
+function block(x,y,w,h,z,depth,paint,edge,side,stroke) {
+  const a=x+w,b=y+h
+  return shape([[x,b,z],[a,b,z],[a,b,z-depth],[x,b,z-depth]],`fill="${edge}"`)
+    +shape([[a,y,z],[a,b,z],[a,b,z-depth],[a,y,z-depth]],`fill="${side}"`)
+    +shape([[x,y,z],[a,y,z],[a,b,z],[x,b,z]],`fill="${paint}" stroke="${stroke}" stroke-width=".9"`)
+}
+function plateScene(){
+  let grid='', slots='', contacts='', etch='', stops=''
+  for (let n=-100;n<=100;n+=10) {
+    grid+=`M${pt(-113,n,1)} L${pt(113,n,1)} M${pt(n,-101,1)} L${pt(n,101,1)} `
+  }
+  for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){
+    const [x,y]=project(i*15,j*15,0)
+    slots+=`<ellipse cx="${x}" cy="${y+0.8}" rx="4.2" ry="2.1" fill="#ffe5b5"/>
+      <ellipse cx="${x}" cy="${y}" rx="4.2" ry="2.1" fill="#412b20"/>
+      <ellipse cx="${x}" cy="${y+.7}" rx="3.6" ry="1.25" fill="#1d3841"/>`
+  }
+  for (const a of [-1,1])for (const b of [-1,1]){
+    const x=a*103, y=b*39
+    contacts+=block(x-9,y-11,18,22,73,72,'#aac5d0','#3c6073','#577688','#d5e5ee')
+      +block(x-10,y-12,20,24,77,4,'url(#gold)','#996034','#9f5a28','#ffdcab')
+    stops+=block(a*55-5,b*55-5,10,10,18,12,'#e8e9ce','#526d79','#7793a0','#a0c9c7')
+    etch+=`M${pt(x,y,1)} L${pt(x,b*80,1)} L${pt(a*65,b*80,1)} L${pt(a*52,b*93,1)} `
+    etch+=`M${pt(x-a*6,y,1)} L${pt(x-a*6,b*74,1)} L${pt(a*62,b*74,1)} L${pt(a*46,b*90,1)} `
+  }
+  return `<svg viewBox="0 0 420 316" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gold" x2=".85" y2=".6"><stop stop-color="#ef9f4c"/><stop offset=".31" stop-color="#ffcd89"/><stop offset=".53" stop-color="#ffe0ac"/><stop offset=".77" stop-color="#ffc474"/><stop offset="1" stop-color="#ed8f3d"/></linearGradient>
+    <linearGradient id="board" x2=".85" y2=".65"><stop stop-color="#193747"/><stop offset=".6" stop-color="#254a59"/><stop offset="1" stop-color="#335c6c"/></linearGradient>
+    <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#288985"/><stop offset="1" stop-color="#53d9c2"/></linearGradient>
+    <pattern id="speck" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r=".75" fill="#90bece" opacity=".25"/></pattern>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <rect x="0" y="0" width="420" height="316" fill="url(#speck)"/>
+  ${block(-113,-101,226,202,0,12,'url(#board)','#0d2a3a','#153143','#588799')}
+  <path d="${grid}" stroke="#7eacbc" opacity=".23" stroke-width=".65"/>
+  <path d="${etch}" stroke="#81acbb" opacity=".79" stroke-width="1.5" fill="none"/>
+  ${block(-66,-66,132,132,5,4,'url(#metal)','#156367','#165f60','#b5f8e6')}
+  <path d="M${pt(-66,66,6)} L${pt(66,66,6)} L${pt(66,-66,6)}" fill="none" stroke="#79fff1" stroke-width="2"/>
+  <g filter="url(#soft)">${shape([[-61,-61,6],[-61,61,6],[61,61,6],[61,-61,6]],'fill="#0a2734" opacity=".64"')}</g>
+  ${stops}${contacts}
+  <g id="flex" fill="none" stroke-linejoin="round" stroke-linecap="round"></g>
+  <g id="floating">
+  ${block(-60,-60,120,120,0,6,'url(#gold)','#c07638','#9a572e','#ffe4aa')}
+  ${shape([[-54,-54,0],[-54,54,0],[54,54,0],[54,-54,0]],'fill="none" stroke="#d68336" stroke-width=".85"')}
+  ${slots}
+  </g>
+  <g stroke="#a1bfcb" stroke-width="1.2" stroke-dasharray="3 3"><path id="topLine"/><path d="M326 211 H392"/></g>
+  <path id="heightMark" stroke="#e2f6ff" fill="none" stroke-width="1.5"/>
+  <text id="distanceMark" x="396" text-anchor="start" fill="#e2f6ff" font-family="Georgia" font-style="italic" font-size="17">d</text>
+  </svg>`
+}
+function setPlate(u) {
+  const move=60*(1-u)
+  const z=11+move
+  document.getElementById('floating').setAttribute('transform',`translate(0 -${z})`)
+  let flex=''
+  for (const sx of [-1,1]) for (const sy of [-1,1]){
+    const path=[[103,39],[93,39],[93,23],[85,23],[85,56],[77,56],[77,23],[69,23],[69,39],[59,39]]
+      .map(([x,y],i)=>(i?'L':'M')+pt(sx*x,sy*y,z+(77-z)*iWeight(x))).join(' ')
+    flex+=`<path d="${path}" stroke="#774926" stroke-width="5.7" transform="translate(0 2.5)"/>
+      <path d="${path}" stroke="#e6a358" stroke-width="5"/>
+      <path d="${path}" stroke="#ffe0a1" stroke-width="2.5"/>`
+  }
+  document.getElementById('flex').innerHTML=flex
+  const y=211-move
+  document.getElementById('heightMark').setAttribute('d',`M384 ${y} V211 M379 ${y} h10 M379 211 h10`)
+  document.getElementById('topLine').setAttribute('d',`M319 ${y} H392`)
+  document.getElementById('distanceMark').setAttribute('y',211-move/2+5)
+}
+function iWeight(x){ return (x-59)/44 }
+
+const ORANGE='#ffac6b', MINT='#59e1cf', DIM='#a7c0cd'
+function traceAt(run, us) {
+  const pts=run.points
+  if (us>=pts.at(-1).us) return pts.at(-1)
+  let low=0, high=pts.length-1
+  while(high-low>1) {
+    const mid=(low+high)>>1
+    if(pts[mid].us<=us) low=mid
+    else high=mid
+  }
+  const a=pts[low], b=pts[high]
+  return {us,u:a.u+(b.u-a.u)*(us-a.us)/(b.us-a.us)}
+}
+
+function plot(result, view, detail) {
+  const host=el('chart')
+  const w=Math.max(218,host.clientWidth),h=Math.max(175,host.clientHeight)
+  const small=w<410
+  const l=small?30:36,r=w-13,top=32,b=h-32
+  const d=result.device, branch=view==='branch', adc=view==='sensor'
+  const total=(detail?2:PERIODS)*d.periodUs
+  const width=branch?1.25*d.vpi:total
+  const max=adc?5:0.8
+  const X=x=>l+x/width*(r-l), Y=y=>b-(b-top)*y/max
+  const v=(n)=>n.toFixed(2)
+  const s=[]
+  function line(x,y,xe,ye,stroke,extra='') {
+    s.push(`<line x1="${v(x)}" y1="${v(y)}" x2="${v(xe)}" y2="${v(ye)}" stroke="${stroke}" ${extra}/>`)
+  }
+  function label(x,y,text,align='start',color=DIM,size=11.5) {
+    s.push(`<text x="${v(x)}" y="${v(y)}" text-anchor="${align}" fill="${color}" font-size="${size}">${text}</text>`)
+  }
+  function path(coords,color,dash=false) {
+    if(coords.length===0) return
+    const body=coords.map(([x,y],i)=>(i?'L':'M')+v(X(x))+' '+v(Y(y))).join('')
+    s.push(`<path d="${body}" fill="none" stroke="${color}" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round" ${dash?'stroke-dasharray="5 5"':''}/>`)
+  }
+  function dot(x,y,color,radius=4) {
+    s.push(`<circle cx="${v(X(x))}" cy="${v(Y(y))}" r="${radius}" stroke="${color}" stroke-width="2" fill="#0a202f"/>`)
+  }
+  const legend=[]
+  function key(name,color,dash=false) {
+    legend.push(`<span><i style="--swatch:${color}" class="${dash?'dash':''}"></i>${name}</span>`)
+  }
+  label(l,18,adc?tr('电容比  C / C₀','Ratio  C / C₀'):tr('位移  x / g  (%)','Travel  x / g  (%)'))
+  label(r,18,branch?tr('偏置电压  (V)','Bias  (V)'):tr('时间  (µs)','Time  (µs)'),'end')
+  const nx=branch?5:detail?4:small?4:6
+  for(let i=0;i<=nx;i++){
+    const x=width*i/nx
+    line(X(x),top,X(x),b,'#1e394a')
+    const precision=width<0.2?3:width<2?2:width<12?2:1
+    label(X(x),b+19,String(+x.toFixed(precision)),i===nx?'end':i===0?'start':'middle')
+  }
+  for(let i=0,n=adc?5:4;i<=n;i++){
+    const y=max*i/n
+    line(l,Y(y),r,Y(y),'#254051')
+    label(l-8,Y(y)+4,String(Math.round(adc?y:y*100)),'end')
+  }
+  if(branch) {
+    const segment=(a,b)=>Array.from({length:161},(_,i)=>{
+      const u=a+(b-a)*i/160
+      return [d.vpi*Math.sqrt(27*u*(1-u)**2/4),u]
+    })
+    path(segment(0,1/3),MINT)
+    path(segment(1/3,STOP),ORANGE,true)
+    line(X(d.voltage),top,X(d.voltage),b,DIM,'stroke-dasharray="3 4"')
+    for (const root of result.roots) if(root.u<=STOP)
+      dot(d.voltage,root.u,root.kind==='unstable'?ORANGE:MINT)
+    dot(d.vpi,1/3,'#fff',3)
+    label(X(d.vpi)+6,Y(1/3)-8,'Vπ','start','#f4fbff',12)
+    key(tr('稳定','Stable'),MINT)
+    key(tr('不稳定','Unstable'),ORANGE,true)
+    key(tr('当前偏置','Bias'),DIM,true)
+  }else{
+    const level=adc?TRIP_CODE/1024:1/3
+    line(l,Y(level),r,Y(level),DIM,'stroke-dasharray="4 5"')
+    label(r-4,Y(level)-6,adc?'1.5 ×':'g / 3','end')
+    for (const [name,color] of [['ramp',MINT],['step',ORANGE]]){
+      const run=result[name]
+      const pts=[]
+      if(adc) {
+        for(const item of run.samples){
+          if(item.us>width+1e-8)break
+          if (pts.length) pts.push([item.us,pts.at(-1)[1]])
+          pts.push([item.us,item.code/1024])
+        }
+      } else {
+        for(const p of run.points) {
+          if(p.us>width+1e-8) break
+          pts.push([p.us,p.u])
+        }
+      }
+      path(pts,color)
+      const event=adc?run.alarmUs:run.hitUs
+      if(event!==null&&event<=width) {
+        const y=adc?run.samples.find(q=>q.alarm).code/1024:STOP
+        dot(event,y,color)
+        const nearOther=name==='ramp' && Math.abs(X(event)-X(adc?result.step.alarmUs:result.step.hitUs))<85
+        if(!nearOther) {
+          const left=X(event)<r-85
+          label(X(event)+(left?8:-8),adc?Math.max(top+10,Y(y)-12):top+15,fmt(event,2)+' µs',left?'start':'end',color)
+        }
+      }
+    }
+    key(tr('阶跃','Step'),ORANGE)
+    key(tr('斜坡','Ramp'),MINT)
+    key(adc?tr('报警阈值','Trip level'):tr('静态临界位移','Static fold'),DIM,true)
+    s.push(`<g id="tracking"><line y1="${top}" y2="${b}" stroke="#d3ebf3" opacity="0.52"/><circle r="4.2" stroke="#0a202f" stroke-width="1.8"/></g>`)
+  }
+  host.innerHTML=`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" font-family="Consolas,monospace">${s.join('')}</svg>`
+  host.classList.toggle('linked',!branch)
+  el('legend').innerHTML=legend.join('')
+  return {
+    toFraction: position => Math.min(1, Math.max(0,(position-l)/(r-l))) * total/(PERIODS*d.periodUs),
+    cursor(us,drive) {
+      if(branch) return
+      const run=result[drive], marker=el('tracking')
+      const end=adc?run.samples.at(-1).us:run.points.at(-1).us
+      let y
+      if(adc) y=run.samples.findLast(row=>row.us<=us+1e-10).code/1024
+      else y=traceAt(run,us).u
+      marker.setAttribute('visibility',us>width+1e-9?'hidden':'visible')
+      marker.setAttribute('transform',`translate(${v(X(us))},0)`)
+      const circle=marker.lastElementChild
+      circle.setAttribute('visibility',us>width+1e-9||us>end+1e-9?'hidden':'visible')
+      circle.setAttribute('fill',drive==='step'?ORANGE:MINT)
+      circle.setAttribute('cy',Y(y))
+    }
+  }
+}
+
+const el=id=>document.getElementById(id)
+const fmt=(x,n=2)=>x.toFixed(n)
+let english=new URLSearchParams(location.search).get('lang')==='en'
+const tr=(zh,en)=>english?en:zh
+const strings={
+  type:['01 / 微机电系统 · 数值仿真','01 / MEMS · Numerical simulation'],
+  title:['静电拉入与电容读出','Pull-in and capacitive sensing'],
+  guide:['模型说明','Model'], export:['导出 CSV','Export CSV'],
+  device:['平行板驱动器','Parallel plates'],gap:['剩余间隙 d','Gap d'],cap:['瞬时电容','Capacitance'],
+  input:['实验参数','Settings'],reset:['重置','Reset'],voltage:['终值电压','Final bias'],
+  geometry:['结构与固有频率','Geometry & resonance'],open:['载入参数','Load JSON'],save:['保存参数','Save JSON'],
+  runs:['组预计算','grid cases'],sweep:['阻尼改变后，哪一档电压开始触限？','At which bias does travel reach the stop?'],
+  gridNote:['横轴为终值电压占静态拉入电压的百分比，纵轴为阻尼比 ζ。使用默认器件，斜坡持续 4 个周期，每个工况观察 12 个周期。图中结果独立于上方调参。','Columns show bias as a percentage of the static limit. Rows show damping ratio ζ. This fixed study uses the default device, a four-cycle ramp and a twelve-cycle window.'],
+  table:['扫描 CSV','Grid CSV'],select:['点击色块，载入对应的整组参数','Select a cell to load its complete setup'],
+  foot:['本机计算 · 示意图纵向放大 · 无板端实测','Local simulation · Vertical gap exaggerated · No bench data']
+}
+const names={
+  split:['阶跃触限','Step only'],warning:['报警反例','False alarm'],damped:['增强阻尼','Damped'],over:['均触限','Both hit'],
+  travel:['位移响应','Travel'],branch:['平衡分支','Equilibria'],sensor:['电容读出','Sensor'],
+  step:['阶跃','Step'],ramp:['斜坡','Ramp']
+}
+const fields={
+  voltagePct:['驱动电压','Drive level',n=>n+'% Vπ'],
+  dampingMilli:['阻尼比 ζ','Damping ζ',n=>fmt(n/1000,3)],
+  riseCycles:['斜坡上升时间','Ramp duration',n=>n+' T₀'],
+  holdSamples:['连续越阈样本','Trip persistence',n=>n+tr(' 点',' samples')],
+  gapUm:['初始间隙','Initial gap',n=>fmt(n,2)+' µm'],
+  areaUm2:['极板面积','Plate area',n=>n+' µm²'],
+  springNpm:['弹簧刚度','Stiffness',n=>fmt(n,2)+' N/m'],
+  frequencyKHz:['固有频率','Frequency',n=>n+' kHz']
+}
+let params={...DEFAULTS}, result=experiment(params)
+let drive='step', view='travel', detail=false, frame=0, chart
+const range=el('time')
+const MAX=Number(range.max)
+const initialTime=Number(range.value)
+function text(id,value) {el(id).textContent=value}
+function createGroup(id,keys,action){
+  const host=el(id)
+  for (const key of keys) {
+    const btn=document.createElement('button')
+    btn.dataset.name=key
+    btn.onclick=()=>action(key)
+    host.append(btn)
+  }
+}
+function select(id,name){
+  for(const b of el(id).children) b.setAttribute('aria-pressed',String(b.dataset.name===name))
+}
+function setControls() {
+  for(const [key,[lo,hi,step]] of Object.entries(RANGES)){
+    const box=document.createElement('div')
+    box.className='control'
+    box.innerHTML=`<div class="label"><label id="lab-${key}" for="${key}"></label><output for="${key}" id="val-${key}"></output></div>
+      <input id="${key}" type="range" min="${lo}" max="${hi}" step="${step}"><small id="hint-${key}"></small>`
+    el(['gapUm','areaUm2','springNpm','frequencyKHz'].includes(key)?'dims':'controls').append(box)
+    el(key).oninput=()=>{
+      const raw=Number(el(key).value)
+      update({...params,[key]:+raw.toFixed(3)})
+    }
+  }
+}
+function paintControls(){
+  const d=result.device
+  const hints={
+    voltagePct:tr('静态拉入电压 ','Static limit ')+fmt(d.vpi,3)+' V',
+    dampingMilli:d.zeta?tr('品质因数 ','Quality factor ')+'Q = '+fmt(1/(2*d.zeta),2):tr('理想无阻尼','Lossless model'),
+    riseCycles:fmt(d.periodUs*d.riseCycles)+' µs  ·  T₀ = '+fmt(d.periodUs,2)+' µs',
+    holdSamples:tr('阈值 1.5 C₀，采样率 ','Level 1.5 C₀ at ')+fmt(d.frequencyKHz*SAMPLE_RATE/1000,2)+' MHz',
+    frequencyKHz:tr('等效质量 ','Derived mass ')+fmt(d.massKg*1e12,3)+' ng'
+  }
+  for(const [key,[zh,en,format]] of Object.entries(fields)){
+    text('lab-'+key,tr(zh,en))
+    text('val-'+key,format(params[key]))
+    el(key).value=params[key]
+    el(key).setAttribute('aria-valuetext',format(params[key]))
+    text('hint-'+key,hints[key]||'')
+  }
+  text('voltage',fmt(d.voltage,3)+' V')
+  const match=p=>Object.keys(DEFAULTS).every(k=>p[k]===params[k])
+  select('presets',Object.keys(CASES).find(k=>match(CASES[k])))
+  const grid=el('grid')
+  for(const b of grid.querySelectorAll('button')){
+    const same=match({...DEFAULTS,voltagePct:Number(b.dataset.pct),dampingMilli:Number(b.dataset.damping)})
+    b.setAttribute('aria-pressed',String(same))
+  }
+}
+function paintMetrics(){
+  const {step:a,ramp:b,device:d}=result
+  const value=(label,m,unit='',style='')=>`<div class="metric"><small>${label}</small><strong class="${style}">${m} <em>${unit}</em></strong></div>`
+  const event=(label,us)=>us===null?value(label,tr('未触限','No hit'),'','word clear'):value(label,fmt(us),'µs','warn')
+  const alert=(label,us)=>us===null?value(label,tr('未报警','No trip'),'','word clear'):value(label,fmt(us,3),'µs','warn')
+  let title,note,metrics
+  if(view==='branch'){
+    const point=kind=>result.roots.find(r=>r.kind===kind)
+    const root=(label,kind)=>point(kind)?value(label,fmt(point(kind).u*d.gapUm,3),'µm'):value(label,'—')
+    metrics=value(tr('静态拉入电压','Static limit'),fmt(d.vpi,3),'V')+value(tr('临界位移','Fold travel'),fmt(d.gapUm/3,3),'µm')+
+      root(tr('稳定点','Stable'),'stable')+root(tr('不稳定点','Unstable'),'unstable')
+    title=d.voltagePct>100?tr('当前电压下没有静态平衡点','No static equilibrium at this bias'):
+      d.voltagePct===100?tr('两个平衡点在间隙的三分之一处合并','The branches meet at one third of the gap'):
+      d.voltagePct===0?tr('零偏置，极板回到初始位置','At zero bias the plate rests at its initial position'):
+      tr('两个平衡点，只有一个能抵抗微小扰动','Only one equilibrium is stable to small disturbances')
+    note=tr('曲线由静电力与弹簧力平衡得到，显示到 80% 限位。下方读数保留自由平行板模型的全部物理解。阻尼影响运动过程，不改变静态曲线。','The force-balance curve stops at 80% travel. The readouts include mathematical equilibria beyond the stop. Damping affects motion but leaves this curve unchanged.')
+  }else if(view==='sensor'){
+    metrics=alert(tr('阶跃报警','Step trip'),a.alarmUs)+alert(tr('斜坡报警','Ramp trip'),b.alarmUs)+
+      value(tr('初始电容','Rest capacitance'),fmt(d.c0fF),'fF')+value(tr('报警门槛','Trip level'),fmt(1.5*d.c0fF),'fF')
+    const falseAlarm=[a,b].some(q=>q.alarmUs!==null&&q.hitUs===null)
+    const missed=[a,b].some(q=>q.alarmUs===null&&q.hitUs!==null)
+    title=falseAlarm?tr('报警后仍有轨迹没有触及限位','A trip occurred without reaching the stop'):
+      missed?tr('有轨迹先碰到限位，报警器没来得及动作','A trajectory reached the stop before a trip'):
+      tr('观测窗口内，报警与触限分类一致','Trip and stop classifications agree in this window')
+    note=tr('每周期采样 16 次，将 C/C₀ 乘 1024 四舍五入。读数连续达到 1536 才锁存报警。圆点标出首次报警，曲线在最后一个真实采样点终止。','Each cycle has 16 samples. Round 1024 C/C₀ to the nearest integer. A run of codes ≥ 1536 latches the alarm. Markers show first trips. Traces end at the last sampled value.')
+  }else{
+    metrics=event(tr('阶跃触限','Step stop'),a.hitUs)+event(tr('斜坡触限','Ramp stop'),b.hitUs)+
+      value(tr('阶跃峰值','Step peak'),fmt(a.peak*100),'% g')+value(tr('斜坡峰值','Ramp peak'),fmt(b.peak*100),'% g','clear')
+    const both=a.hitUs!==null&&b.hitUs!==null, neither=a.hitUs===null&&b.hitUs===null
+    title=both?tr('两条轨迹都触及机械限位','Both drives reach the mechanical stop'):
+      neither?tr('两条轨迹在观测窗口内均未触限','Neither drive reaches the stop in this window'):
+      a.hitUs!==null?tr('同一终值电压，只有阶跃触及限位','Same final bias, only the step reaches the stop'):
+      tr('同一终值电压，只有斜坡触及限位','Same final bias, only the ramp reaches the stop')
+    const extra=neither&&(a.alarmUs!==null||b.alarmUs!==null)?
+      tr('电容报警已触发，切到「电容读出」检查误报。','The alarm fired. Look at Sensor to inspect the false alarm.'):
+      d.voltagePct<100&&a.hitUs!==null?tr('突加电压时，惯性可使动极板越过不稳定平衡点。','With a sudden step, inertia can carry the plate beyond the unstable equilibrium.'):
+      tr('虚线是静态临界位移，瞬态越过这条线仍有机会回落。','The dashed line marks the static fold. Transient motion can cross it and return.')
+    note=extra+tr(' 观察 '+fmt(PERIODS*d.periodUs,2)+' µs，位移达到间隙的 80% 即停止积分。',' Observe for '+fmt(PERIODS*d.periodUs,2)+' µs. Integration ends at 80% travel.')
+  }
+  el('metrics').innerHTML=metrics
+  text('tag','i')
+  text('conclusion',title)
+  text('explain',note)
+}
+function paintTime(){
+  const d=result.device, run=result[drive]
+  const us=(Number(range.value)/MAX)*PERIODS*d.periodUs
+  const hit=run.hitUs!==null&&us>=run.hitUs
+  const point=traceAt(run,us)
+  setPlate(point.u)
+  const precise=hit?run.hitUs:us
+  text('clock',fmt(us)+' µs')
+  range.setAttribute('aria-valuetext',fmt(us)+' µs')
+  text('gap',fmt(d.gapUm*(1-point.u),3)+' µm')
+  text('cap',fmt(capacitance(d,point.u))+' fF')
+  el('state').classList.toggle('hit',hit)
+  text('state',hit?tr('触限停帧','At stop'):tr(...names[drive]))
+  el('model').setAttribute('aria-label',tr('极板示意图 ','Plate schematic ')+fmt(precise)+' µs, x/g = '+fmt(point.u,3))
+  if(chart) chart.cursor(us,drive)
+}
+function draw(){
+  select('views',view)
+  select('drive',drive)
+  el('zoom').hidden=view==='branch'
+  text('zoom',detail?tr('全程','Full'):tr('前 2T','2T zoom'))
+  chart=plot(result,view,detail)
+  el('chart').setAttribute('aria-label',tr(...names[view])+' · '+el('conclusion').textContent)
+  paintTime()
+}
+function pause(){
+  if(frame) cancelAnimationFrame(frame)
+  frame=0
+  el('play').innerHTML='<svg aria-hidden="true" width="17" height="17" viewBox="0 0 16 16"><path d="M4 2L14 8L4 14Z" fill="currentColor"/></svg>'
+  el('play').setAttribute('aria-label',tr('播放轨迹','Play trace'))
+}
+function update(next,initial=false){
+  const checked=validate(next)
+  const fresh=experiment(checked)
+  pause()
+  params=checked
+  result=fresh
+  if(initial) range.value=initialTime
+  text('feedback','')
+  paintControls()
+  paintMetrics()
+  draw()
+}
+function preset(p,sensor=false){
+  drive='step'
+  view=sensor?'sensor':'travel'
+  detail=sensor
+  update(p,true)
+}
+function chooseDrive(which){
+  pause()
+  drive=which
+  if(detail && Number(range.value)>MAX*2/PERIODS)range.value=initialTime
+  draw()
+}
+el('play').onclick=()=>{
+  if(frame){ pause();return }
+  const max=detail&&view!=='branch'?MAX*2/PERIODS:MAX
+  const end=Math.min(max,result[drive].hitUs===null?MAX:Math.ceil(result[drive].hitUs/result.device.periodUs*128))
+  const start=+range.value>=end?0:+range.value
+  const then=performance.now()
+  el('play').innerHTML='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path stroke="currentColor" stroke-width="4" d="M5 2V14M11 2V14"/></svg>'
+  el('play').setAttribute('aria-label',tr('暂停','Pause'))
+  const tick=now=>{
+    range.value=Math.min(end,start+(now-then)*end/6000)
+    paintTime()
+    if(+range.value<end) frame=requestAnimationFrame(tick)
+    else pause()
+  }
+  frame=requestAnimationFrame(tick)
+}
+range.oninput=()=>{
+  pause()
+  if(detail&&+range.value>MAX*2/PERIODS){detail=false;draw()}
+  else paintTime()
+}
+el('chart').onpointerdown=ev=>{
+  if(view==='branch')return
+  pause()
+  range.value=MAX*chart.toFraction(ev.clientX-el('chart').getBoundingClientRect().left)
+  paintTime()
+}
+el('zoom').onclick=()=>{
+  pause();detail=!detail
+  if(detail&&+range.value>MAX*2/PERIODS)range.value=initialTime
+  draw()
+}
+el('reset').onclick=()=>preset(DEFAULTS)
+createGroup('presets',Object.keys(CASES),key=>preset(CASES[key],key==='warning'))
+createGroup('views',['travel','branch','sensor'],key=>{pause();view=key;paintMetrics();draw()})
+createGroup('drive',['step','ramp'],chooseDrive)
+setControls()
+el('model').innerHTML=plateScene()
+
+const classes=['#a4cac6','#ffb573','#809cbc','#c75640']
+function sweep(){
+  const labels=[tr('均未触限','Neither'),tr('仅阶跃','Only step'),tr('仅斜坡','Only ramp'),tr('均触限','Both')]
+  el('key').innerHTML=labels.map((label,i)=>`<span><i style="--swatch:${classes[i]}"></i>${label}</span>`).join('')
+  const grid=el('grid')
+  const voltages=Array.from(new Set(STUDY.rows.map(x=>x.voltagePct)))
+  grid.innerHTML='<span>ζ</span>'+voltages.map(n=>`<span>${n}</span>`).join('')
+  for (const row of STUDY.rows){
+    const {voltagePct:pct,dampingMilli:damping}=row
+    const zeta=fmt(damping/1000,3)
+    if (pct===voltages[0]){
+      const label=document.createElement('span')
+      label.textContent=zeta
+      grid.append(label)
+    }
+    const code=Number(row.stepHitUs!==null)+2*Number(row.rampHitUs!==null)
+    const btn=document.createElement('button')
+    btn.type='button'
+    btn.title=`ζ = ${zeta} · ${pct}% Vπ · ${labels[code]}`
+    btn.setAttribute('aria-label',btn.title)
+    btn.dataset.pct=pct
+    btn.dataset.damping=damping
+    btn.style.background=classes[code]
+    btn.tabIndex=-1
+    btn.onclick=()=>{
+      preset({...DEFAULTS,voltagePct:pct,dampingMilli:damping})
+      el('voltagePct').focus({preventScroll:true})
+      document.querySelector('main').scrollIntoView()
+    }
+    grid.append(btn)
+  }
+  const buttons=[...grid.querySelectorAll('button')]
+  buttons[0].tabIndex=0
+  grid.onkeydown=event=>{
+    const i=buttons.indexOf(event.target)
+    const delta={ArrowLeft:-1,ArrowRight:1,ArrowDown:voltages.length,ArrowUp:-voltages.length}[event.key]
+    if(i<0||!delta)return
+    event.preventDefault()
+    const next=buttons[i+delta]
+    if(next){
+      for(const b of buttons)b.tabIndex=b===next?0:-1
+      next.focus()
+    }
+  }
+}
+function save(name,body,type){
+  const url=URL.createObjectURL(new Blob([body],{type}))
+  const a=document.createElement('a')
+  a.href=url
+  a.download='PullInLab-'+name
+  document.body.append(a)
+  a.click()
+  a.remove()
+  setTimeout(()=>URL.revokeObjectURL(url),15000)
+}
+el('save').onclick=()=>save('settings.json',JSON.stringify(params,null,2)+'\n','application/json')
+el('export').onclick=()=>save('traces.csv',csv(result),'text/csv')
+el('scanExport').onclick=()=>{
+  const columns=Object.keys(STUDY.rows[0])
+  save('grid.csv',[columns.join(','),...STUDY.rows.map(row=>columns.map(k=>row[k]??'').join(','))].join('\r\n')+'\r\n','text/csv')
+}
+el('load').onclick=()=>el('file').click()
+el('file').onchange=async event=>{
+  const file=event.target.files[0]
+  if(!file)return
+  try{
+    if(file.size>16384)throw Error('size')
+    const data=validate(JSON.parse((await file.text()).replace(/^\uFEFF/,'')))
+    update(data,true)
+    text('feedback',tr('已载入，曲线已复算。','Loaded and recomputed.'))
+  }catch{
+    text('feedback',tr('参数无效，已保留当前设置。请使用本页面保存的 JSON。','Invalid settings. The current case is unchanged. Use JSON saved by this lab.'))
+  }finally{event.target.value=''}
+}
+function guide(){
+  const d=result.device
+  el('copy').innerHTML=tr(
+    `<h2>如何读这组实验</h2>
+    <h3>1　改变通电方式</h3>
+    <p>从静止和零位移出发。橙线瞬间加到终值，青线在选定时间内线性升压后保持。12 个固有周期为 ${fmt(PERIODS*d.periodUs)} µs。可点曲线定位或拖动下方时间轴。动极板到达 0.8 g 时终止仿真，示意图停在最后一帧。</p>
+    <h3>2　找到临界点</h3><p>g 表示初始间隙，x 表示向下位移，d = g − x。理想电压驱动下，静态平衡在 x = g/3 处发生折叠。Vπ 表示静态拉入电压。无阻尼阶跃的理论极限为 ${fmt(LOSSLESS_LIMIT*d.vpi,3)} V，只适用于零初始状态的理想模型。</p>
+    <code>C = εA / (g − x)
+m x″ + b x′ + kx = εAV² / [2(g − x)²]
+Vπ = √[8kg³ / (27εA)]</code>
+    <h3>3　判断报警是否可靠</h3>
+    <p>在「报警反例」里，电容比跨过 1.5 后极板仍可回落。把连续样本数调高，再回到默认工况观察报警延时。CSV 包含两路轨迹至触限或观察结束，空白的扫描时间表示未发生事件。</p>
+    <h3>适用范围</h3><p>模型使用线性弹簧、黏性阻尼和理想平行板，忽略边缘场、板弯曲、寄生与接触反弹。静态点表明自由平衡位置，动态触限仅表示本次观测到达数值限位。本页面在本机运行。</p>`,
+    `<h2>Reading the experiment</h2>
+    <h3>1　Apply the same final voltage</h3>
+    <p>Both start at rest. Orange applies a step. Teal rises linearly and holds. The window spans twelve natural periods (${fmt(PERIODS*d.periodUs)} µs). Select a trace or drag the timeline. Integration ends at 80% of the initial gap and the plate freezes at the stop.</p>
+    <h3>2　Locate the fold</h3><p>The initial gap is g. Downward displacement x leaves d = g − x. Static equilibria merge at x = g/3 and bias Vπ. The ideal undamped step limit is ${fmt(LOSSLESS_LIMIT*d.vpi,3)} V from zero displacement and speed.</p>
+    <code>C = εA / (g − x)
+m x″ + b x′ + kx = εAV² / [2(g − x)²]
+Vπ = √[8kg³ / (27εA)]</code>
+    <h3>3　Check the trip</h3><p>In False alarm, capacitance exceeds 1.5 C₀ but the plate returns. Try changing the persistence on the default setup. Traces end at the stop or the end of the window. Blank times in the grid CSV mean an event was not observed.</p>
+    <h3>Scope</h3><p>Linear spring, viscous damping and ideal parallel plates. No fringing, plate bending, parasitics or rebound. A stop means the simulated travel reached a defined limit. All computation is local.</p>`)
+  el('guide').showModal()
+}
+el('help').onclick=()=>{pause();guide()}
+el('close').onclick=()=>el('guide').close()
+function language(){
+  pause()
+  document.documentElement.lang=english?'en':'zh-CN'
+  document.title='PullInLab · '+tr(...strings.title)
+  text('lang',tr('EN','中文'))
+  el('lang').setAttribute('aria-label',tr('Switch to English','切换为中文'))
+  for(const n of document.querySelectorAll('[data-t]'))n.textContent=tr(...strings[n.dataset.t])
+  for(const b of document.querySelectorAll('[data-name]'))b.textContent=tr(...names[b.dataset.name])
+  for(const [id,zh,en] of [['presets','实验预设','Presets'],['views','分析视图','View'],['drive','示意图跟踪','Follow drive'],
+    ['time','时间游标','Time cursor'],['close','关闭','Close']])el(id).setAttribute('aria-label',tr(zh,en))
+  sweep()
+  paintControls()
+  paintMetrics()
+  draw()
+}
+el('lang').onclick=()=>{english=!english;text('feedback','');language()}
+language()
+new ResizeObserver(draw).observe(el('chart'))
+document.addEventListener('visibilitychange',()=>{if(document.hidden) pause()})
+
+</script>
+</body>
+</html>

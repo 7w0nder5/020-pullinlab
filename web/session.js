@@ -1,0 +1,119 @@
+const classes=['#a4cac6','#ffb573','#809cbc','#c75640']
+function sweep(){
+  const labels=[tr('均未触限','Neither'),tr('仅阶跃','Only step'),tr('仅斜坡','Only ramp'),tr('均触限','Both')]
+  el('key').innerHTML=labels.map((label,i)=>`<span><i style="--swatch:${classes[i]}"></i>${label}</span>`).join('')
+  const grid=el('grid')
+  const voltages=Array.from(new Set(STUDY.rows.map(x=>x.voltagePct)))
+  grid.innerHTML='<span>ζ</span>'+voltages.map(n=>`<span>${n}</span>`).join('')
+  for (const row of STUDY.rows){
+    const {voltagePct:pct,dampingMilli:damping}=row
+    const zeta=fmt(damping/1000,3)
+    if (pct===voltages[0]){
+      const label=document.createElement('span')
+      label.textContent=zeta
+      grid.append(label)
+    }
+    const code=Number(row.stepHitUs!==null)+2*Number(row.rampHitUs!==null)
+    const btn=document.createElement('button')
+    btn.type='button'
+    btn.title=`ζ = ${zeta} · ${pct}% Vπ · ${labels[code]}`
+    btn.setAttribute('aria-label',btn.title)
+    btn.dataset.pct=pct
+    btn.dataset.damping=damping
+    btn.style.background=classes[code]
+    btn.tabIndex=-1
+    btn.onclick=()=>{
+      preset({...DEFAULTS,voltagePct:pct,dampingMilli:damping})
+      el('voltagePct').focus({preventScroll:true})
+      document.querySelector('main').scrollIntoView()
+    }
+    grid.append(btn)
+  }
+  const buttons=[...grid.querySelectorAll('button')]
+  buttons[0].tabIndex=0
+  grid.onkeydown=event=>{
+    const i=buttons.indexOf(event.target)
+    const delta={ArrowLeft:-1,ArrowRight:1,ArrowDown:voltages.length,ArrowUp:-voltages.length}[event.key]
+    if(i<0||!delta)return
+    event.preventDefault()
+    const next=buttons[i+delta]
+    if(next){
+      for(const b of buttons)b.tabIndex=b===next?0:-1
+      next.focus()
+    }
+  }
+}
+function save(name,body,type){
+  const url=URL.createObjectURL(new Blob([body],{type}))
+  const a=document.createElement('a')
+  a.href=url
+  a.download='PullInLab-'+name
+  document.body.append(a)
+  a.click()
+  a.remove()
+  setTimeout(()=>URL.revokeObjectURL(url),15000)
+}
+el('save').onclick=()=>save('settings.json',JSON.stringify(params,null,2)+'\n','application/json')
+el('export').onclick=()=>save('traces.csv',csv(result),'text/csv')
+el('scanExport').onclick=()=>{
+  const columns=Object.keys(STUDY.rows[0])
+  save('grid.csv',[columns.join(','),...STUDY.rows.map(row=>columns.map(k=>row[k]??'').join(','))].join('\r\n')+'\r\n','text/csv')
+}
+el('load').onclick=()=>el('file').click()
+el('file').onchange=async event=>{
+  const file=event.target.files[0]
+  if(!file)return
+  try{
+    if(file.size>16384)throw Error('size')
+    const data=validate(JSON.parse((await file.text()).replace(/^\uFEFF/,'')))
+    update(data,true)
+    text('feedback',tr('已载入，曲线已复算。','Loaded and recomputed.'))
+  }catch{
+    text('feedback',tr('参数无效，已保留当前设置。请使用本页面保存的 JSON。','Invalid settings. The current case is unchanged. Use JSON saved by this lab.'))
+  }finally{event.target.value=''}
+}
+function guide(){
+  const d=result.device
+  el('copy').innerHTML=tr(
+    `<h2>如何读这组实验</h2>
+    <h3>1　改变通电方式</h3>
+    <p>从静止和零位移出发。橙线瞬间加到终值，青线在选定时间内线性升压后保持。12 个固有周期为 ${fmt(PERIODS*d.periodUs)} µs。可点曲线定位或拖动下方时间轴。动极板到达 0.8 g 时终止仿真，示意图停在最后一帧。</p>
+    <h3>2　找到临界点</h3><p>g 表示初始间隙，x 表示向下位移，d = g − x。理想电压驱动下，静态平衡在 x = g/3 处发生折叠。Vπ 表示静态拉入电压。无阻尼阶跃的理论极限为 ${fmt(LOSSLESS_LIMIT*d.vpi,3)} V，只适用于零初始状态的理想模型。</p>
+    <code>C = εA / (g − x)
+m x″ + b x′ + kx = εAV² / [2(g − x)²]
+Vπ = √[8kg³ / (27εA)]</code>
+    <h3>3　判断报警是否可靠</h3>
+    <p>在「报警反例」里，电容比跨过 1.5 后极板仍可回落。把连续样本数调高，再回到默认工况观察报警延时。CSV 包含两路轨迹至触限或观察结束，空白的扫描时间表示未发生事件。</p>
+    <h3>适用范围</h3><p>模型使用线性弹簧、黏性阻尼和理想平行板，忽略边缘场、板弯曲、寄生与接触反弹。静态点表明自由平衡位置，动态触限仅表示本次观测到达数值限位。本页面在本机运行。</p>`,
+    `<h2>Reading the experiment</h2>
+    <h3>1　Apply the same final voltage</h3>
+    <p>Both start at rest. Orange applies a step. Teal rises linearly and holds. The window spans twelve natural periods (${fmt(PERIODS*d.periodUs)} µs). Select a trace or drag the timeline. Integration ends at 80% of the initial gap and the plate freezes at the stop.</p>
+    <h3>2　Locate the fold</h3><p>The initial gap is g. Downward displacement x leaves d = g − x. Static equilibria merge at x = g/3 and bias Vπ. The ideal undamped step limit is ${fmt(LOSSLESS_LIMIT*d.vpi,3)} V from zero displacement and speed.</p>
+    <code>C = εA / (g − x)
+m x″ + b x′ + kx = εAV² / [2(g − x)²]
+Vπ = √[8kg³ / (27εA)]</code>
+    <h3>3　Check the trip</h3><p>In False alarm, capacitance exceeds 1.5 C₀ but the plate returns. Try changing the persistence on the default setup. Traces end at the stop or the end of the window. Blank times in the grid CSV mean an event was not observed.</p>
+    <h3>Scope</h3><p>Linear spring, viscous damping and ideal parallel plates. No fringing, plate bending, parasitics or rebound. A stop means the simulated travel reached a defined limit. All computation is local.</p>`)
+  el('guide').showModal()
+}
+el('help').onclick=()=>{pause();guide()}
+el('close').onclick=()=>el('guide').close()
+function language(){
+  pause()
+  document.documentElement.lang=english?'en':'zh-CN'
+  document.title='PullInLab · '+tr(...strings.title)
+  text('lang',tr('EN','中文'))
+  el('lang').setAttribute('aria-label',tr('Switch to English','切换为中文'))
+  for(const n of document.querySelectorAll('[data-t]'))n.textContent=tr(...strings[n.dataset.t])
+  for(const b of document.querySelectorAll('[data-name]'))b.textContent=tr(...names[b.dataset.name])
+  for(const [id,zh,en] of [['presets','实验预设','Presets'],['views','分析视图','View'],['drive','示意图跟踪','Follow drive'],
+    ['time','时间游标','Time cursor'],['close','关闭','Close']])el(id).setAttribute('aria-label',tr(zh,en))
+  sweep()
+  paintControls()
+  paintMetrics()
+  draw()
+}
+el('lang').onclick=()=>{english=!english;text('feedback','');language()}
+language()
+new ResizeObserver(draw).observe(el('chart'))
+document.addEventListener('visibilitychange',()=>{if(document.hidden) pause()})

@@ -1,0 +1,349 @@
+{
+  "scipy": "1.18.1",
+  "method": "DOP853",
+  "runs": 20,
+  "maxTimeDeltaUs": 2.9951013402751414e-07,
+  "maxGapError": 3.637150869373329e-08,
+  "rows": [
+    {
+      "config": {
+        "voltagePct": 96,
+        "dampingMilli": 25,
+        "riseCycles": 4,
+        "gapUm": 2,
+        "areaUm2": 10000,
+        "springNpm": 1,
+        "frequencyKHz": 100,
+        "holdSamples": 2
+      },
+      "drive": "step",
+      "hitUs": 8.46121345650357,
+      "alarmUs": 5.625,
+      "timeDeltaUs": 2.7125285129159238e-08,
+      "maxGapError": 9.212887563947447e-09
+    },
+    {
+      "config": {
+        "voltagePct": 96,
+        "dampingMilli": 25,
+        "riseCycles": 4,
+        "gapUm": 2,
+        "areaUm2": 10000,
+        "springNpm": 1,
+        "frequencyKHz": 100,
+        "holdSamples": 2
+      },
+      "drive": "ramp",
+      "hitUs": null,
+      "alarmUs": null,
+      "timeDeltaUs": 0,
+      "maxGapError": 1.5333762037883503e-11
+    },
+    {
+      "config": {
+        "voltagePct": 91,
+        "dampingMilli": 0,
+        "riseCycles": 4,
+        "gapUm": 2,
+        "areaUm2": 10000,
+        "springNpm": 1,
+        "frequencyKHz": 100,
+        "holdSamples": 2
+      },
+      "drive": "step",
+      "hitUs": null,
+      "alarmUs": 5.625,
+      "timeDeltaUs": 0,
+      "maxGapError": 3.2623709289580916e-10
+    },
+    {
+      "config": {
+        "voltagePct": 91,
+        "dampingMilli": 0,
+        "riseCycles": 4,
+        "gapUm": 2,
+        "areaUm2": 10000,
+        "springNpm": 1,
+        "frequencyKHz": 100,
+        "holdSamples": 2
+      },
+      "drive": "ramp",
+      "hitUs": null,
+      "alarmUs": null,
+      "timeDeltaUs": 0,
+      "maxGapError": 6.559169873909809e-11
+    },
+    {
+      "config": {
+        "voltagePct": 92,
+        "dampingMilli": 0,
+        "riseCycles": 4,
+        "gapUm": 2,
+        "areaUm2": 10000,
+        "springNpm": 1,
+        "frequencyKHz": 100,
+        "holdSamples": 2
+      },
+      "drive": "step",
+      "hitUs": 13.305283461808973,
+      "alarmUs": 5.625,
+      "timeDeltaUs": 2.7589532436422814e-08,
+      "maxGapError": 8.802403805852066e-09
+    },
+    {
+      "config": {
+        "voltagePct": 92,
+        "dampingMilli": 0,
+        "riseCycles": 4,
+        "gapUm": 2,
+        "areaUm2": 10000,
+        "springNpm": 1,
+        "frequencyKHz": 100,
+        "holdSamples": 2
+      },
+      "drive": "ramp",
+      "hitUs": null,
+      "alarmUs": null,
+      "timeDeltaUs": 0,
+      "maxGapError": 6.534570107241677e-11
+    },
+    {
+      "config": {
+        "voltagePct": 96,
+        "dampingMilli": 200,
+        "riseCycles": 4,
+        "gapUm": 2,
+        "areaUm2": 10000,
+        "springNpm": 1,
+        "frequencyKHz": 100,
+        "holdSamples": 2
+      },
+      "drive": "step",
+      "hitUs": null,
+      "alarmUs": 7.5,
+      "timeDeltaUs": 0,
+      "maxGapError": 2.1570800701198323e-11
+    },
+    {
+      "config": {
+        "voltagePct": 96,
+        "dampingMilli": 200,
+        "riseCycles": 4,
+        "gapUm": 2,
+        "areaUm2": 10000,
+        "springNpm": 1,
+        "frequencyKHz": 100,
+        "holdSamples": 2
+      },
+      "drive": "ramp",
+      "hitUs": null,
+      "alarmUs": null,
+      "timeDeltaUs": 0,
+      "maxGapError": 1.8661738820924256e-12
+    },
+    {
+      "config": {
+        "voltagePct": 106,
+        "dampingMilli": 25,
+        "riseCycles": 4,
+        "gapUm": 2,
+        "areaUm2": 10000,
+        "springNpm": 1,
+        "frequencyKHz": 100,
+        "holdSamples": 2
+      },
+      "drive": "step",
+      "hitUs": 5.941699836447629,
+      "alarmUs": 4.375,
+      "timeDeltaUs": 3.4611797872230454e-08,
+      "maxGapError": 1.8197392148699976e-08
+    },
+    {
+      "config": {
+        "voltagePct": 106,
+        "dampingMilli": 25,
+        "riseCycles": 4,
+        "gapUm": 2,
+        "areaUm2": 10000,
+        "springNpm": 1,
+        "frequencyKHz": 100,
+        "holdSamples": 2
+      },
+      "drive": "ramp",
+      "hitUs": 43.881319270012945,
+      "alarmUs": 41.25,
+      "timeDeltaUs": 3.166294249012935e-08,
+      "maxGapError": 9.725356076017988e-09
+    },
+    {
+      "config": {
+        "voltagePct": 0,
+        "dampingMilli": 25,
+        "riseCycles": 4,
+        "gapUm": 2,
+        "areaUm2": 10000,
+        "springNpm": 1,
+        "frequencyKHz": 100,
+        "holdSamples": 2
+      },
+      "drive": "step",
+      "hitUs": null,
+      "alarmUs": null,
+      "timeDeltaUs": 0,
+      "maxGapError": 0.0
+    },
+    {
+      "config": {
+        "voltagePct": 0,
+        "dampingMilli": 25,
+        "riseCycles": 4,
+        "gapUm": 2,
+        "areaUm2": 10000,
+        "springNpm": 1,
+        "frequencyKHz": 100,
+        "holdSamples": 2
+      },
+      "drive": "ramp",
+      "hitUs": null,
+      "alarmUs": null,
+      "timeDeltaUs": 0,
+      "maxGapError": 0.0
+    },
+    {
+      "config": {
+        "voltagePct": 125,
+        "dampingMilli": 25,
+        "riseCycles": 0.25,
+        "gapUm": 2,
+        "areaUm2": 10000,
+        "springNpm": 1,
+        "frequencyKHz": 100,
+        "holdSamples": 2
+      },
+      "drive": "step",
+      "hitUs": 4.340558720373798,
+      "alarmUs": 3.75,
+      "timeDeltaUs": 5.48358185525899e-08,
+      "maxGapError": 2.0405528156075547e-08
+    },
+    {
+      "config": {
+        "voltagePct": 125,
+        "dampingMilli": 25,
+        "riseCycles": 0.25,
+        "gapUm": 2,
+        "areaUm2": 10000,
+        "springNpm": 1,
+        "frequencyKHz": 100,
+        "holdSamples": 2
+      },
+      "drive": "ramp",
+      "hitUs": 6.023620176653651,
+      "alarmUs": 5.625,
+      "timeDeltaUs": 5.06967126057134e-08,
+      "maxGapError": 3.637150869373329e-08
+    },
+    {
+      "config": {
+        "voltagePct": 88,
+        "dampingMilli": 25,
+        "riseCycles": 8,
+        "gapUm": 2,
+        "areaUm2": 10000,
+        "springNpm": 1,
+        "frequencyKHz": 100,
+        "holdSamples": 2
+      },
+      "drive": "step",
+      "hitUs": null,
+      "alarmUs": null,
+      "timeDeltaUs": 0,
+      "maxGapError": 1.3737064263885657e-10
+    },
+    {
+      "config": {
+        "voltagePct": 88,
+        "dampingMilli": 25,
+        "riseCycles": 8,
+        "gapUm": 2,
+        "areaUm2": 10000,
+        "springNpm": 1,
+        "frequencyKHz": 100,
+        "holdSamples": 2
+      },
+      "drive": "ramp",
+      "hitUs": null,
+      "alarmUs": null,
+      "timeDeltaUs": 0,
+      "maxGapError": 9.72105729246664e-12
+    },
+    {
+      "config": {
+        "voltagePct": 99,
+        "dampingMilli": 25,
+        "riseCycles": 4,
+        "gapUm": 0.75,
+        "areaUm2": 40000,
+        "springNpm": 0.15,
+        "frequencyKHz": 10,
+        "holdSamples": 2
+      },
+      "drive": "step",
+      "hitUs": 72.93611158608945,
+      "alarmUs": 50.0,
+      "timeDeltaUs": 2.714886591093091e-07,
+      "maxGapError": 9.944728263100444e-09
+    },
+    {
+      "config": {
+        "voltagePct": 99,
+        "dampingMilli": 25,
+        "riseCycles": 4,
+        "gapUm": 0.75,
+        "areaUm2": 40000,
+        "springNpm": 0.15,
+        "frequencyKHz": 10,
+        "holdSamples": 2
+      },
+      "drive": "ramp",
+      "hitUs": 539.8865748027226,
+      "alarmUs": 450.0,
+      "timeDeltaUs": 2.9951013402751414e-07,
+      "maxGapError": 1.3259581210789406e-08
+    },
+    {
+      "config": {
+        "voltagePct": 102,
+        "dampingMilli": 500,
+        "riseCycles": 4,
+        "gapUm": 2,
+        "areaUm2": 10000,
+        "springNpm": 1,
+        "frequencyKHz": 500,
+        "holdSamples": 16
+      },
+      "drive": "step",
+      "hitUs": 4.855668984882904,
+      "alarmUs": 4.125,
+      "timeDeltaUs": 5.6943676440823765e-09,
+      "maxGapError": 5.899660315833444e-09
+    },
+    {
+      "config": {
+        "voltagePct": 102,
+        "dampingMilli": 500,
+        "riseCycles": 4,
+        "gapUm": 2,
+        "areaUm2": 10000,
+        "springNpm": 1,
+        "frequencyKHz": 500,
+        "holdSamples": 16
+      },
+      "drive": "ramp",
+      "hitUs": 12.437390860023116,
+      "alarmUs": 11.75,
+      "timeDeltaUs": 5.705500072394898e-09,
+      "maxGapError": 5.09812658755493e-09
+    }
+  ]
+}

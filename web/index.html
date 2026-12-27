@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+  <title>PullInLab · MEMS 静电拉入实验台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2306303b'/%3E%3Cpath d='M5 16L20 8L35 16L20 24Z' fill='%23ffad60'/%3E%3Cpath d='M5 23L20 31L35 23' stroke='%235ce1d3' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+  <style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b2c3b"/><path d="M5 16L20 8L35 16L20 24Z" fill="#ffb574"/><path d="M5 23L20 31L35 23" stroke="#60e6d5" stroke-width="3" fill="none"/></svg>
+      PullInLab <span>020</span>
+    </div>
+    <nav>
+      <button id="help" data-t="guide"></button>
+      <button id="lang">EN</button>
+      <button class="dark" id="export"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg><span data-t="export"></span></button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="title">
+    <div><div class="eyebrow" data-t="type"></div><h1 data-t="title"></h1></div>
+    <div class="cases" id="presets" role="group"></div>
+  </div>
+  <div class="layout">
+    <div class="workspace">
+      <article>
+        <div class="monitor">
+          <div class="instrument">
+            <div class="instrument-title"><b data-t="device"></b><span class="flag" id="state"></span></div>
+            <div id="model" role="img"></div>
+            <div class="readings"><span><small data-t="gap"></small><strong id="gap"></strong></span><span><small data-t="cap"></small><strong id="cap"></strong></span></div>
+          </div>
+          <div class="scope">
+            <div class="view-row"><div class="tabs" id="views" role="group"></div><button id="zoom"></button></div>
+            <div id="chart" role="img"></div>
+            <div id="legend"></div>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="switch" id="drive" role="group"></div>
+          <button id="play"></button>
+          <input type="range" id="time" min="0" max="1536" step="1" value="80">
+          <output id="clock" for="time"></output>
+        </div>
+      </article>
+      <div class="summary" id="metrics"></div>
+      <div class="note" aria-live="polite"><div id="tag"></div><div><h2 id="conclusion"></h2><p id="explain"></p></div></div>
+    </div>
+    <aside>
+      <div class="section-title"><h2 data-t="input"></h2><button id="reset" data-t="reset"></button></div>
+      <div class="supply"><span data-t="voltage"></span><span id="voltage"></span></div>
+      <div id="controls"></div>
+      <details id="geometry"><summary data-t="geometry"></summary><div id="dims"></div></details>
+      <div class="actions"><button id="load" data-t="open"></button><button id="save" data-t="save"></button></div>
+      <input hidden id="file" type="file" accept=".json,application/json">
+      <p id="feedback" role="status"></p>
+    </aside>
+  </div>
+  <section class="scan">
+    <div class="scan-title"><div><div class="eyebrow">02 / 186 <span data-t="runs"></span></div><h2 data-t="sweep"></h2></div>
+      <button id="scanExport" data-t="table"></button></div>
+    <p data-t="gridNote"></p>
+    <div class="gridbox"><div id="grid"></div></div>
+    <div class="scan-caption"><div id="key"></div><span data-t="select"></span></div>
+  </section>
+  <footer><span>PullInLab　/　0.1.0</span><span data-t="foot"></span></footer>
+</main>
+<dialog id="guide"><button id="close">×</button><div id="copy"></div></dialog>
+<noscript>请开启 JavaScript 以运行本地仿真。Enable JavaScript to run this experiment.</noscript>
+<script>
+/*CORE*/
+/*STUDY*/
+/*DEVICE*/
+/*PLOT*/
+/*APP*/
+/*SESSION*/
+</script>
+</body>
+</html>
