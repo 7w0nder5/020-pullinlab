@@ -37,7 +37,9 @@ test('complete rectangular sweep, fixed device, both drives and all 16 hold time
   assert.equal(keys.size,186)
 })
 test('window classifications and paired counterexamples are exact',()=>{
-  const counterexamples=experiment({...DEFAULTS,voltagePct:98,dampingMilli:0,holdSamples:8})
+  const config=JSON.parse(readFileSync('examples/miss-and-false-alarm.json','utf8'))
+  assert.deepEqual(config,{...DEFAULTS,voltagePct:98,dampingMilli:0,holdSamples:8})
+  const counterexamples=experiment(config)
   assert.notEqual(counterexamples.step.hitUs,null)
   assert.equal(counterexamples.step.alarmUs,null)
   assert.equal(counterexamples.ramp.hitUs,null)
