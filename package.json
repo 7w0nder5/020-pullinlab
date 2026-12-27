@@ -1,0 +1,14 @@
+{
+  "name": "pullinlab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Parallel-plate MEMS transient and capacitive trip experiments",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "test": "node --test",
+    "build": "node tools/build.mjs",
+    "demo": "node tools/run.mjs examples/step.json",
+    "study": "node tools/study.mjs"
+  }
+}

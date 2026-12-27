@@ -1,0 +1,10 @@
+{
+  "voltagePct": 96,
+  "dampingMilli": 25,
+  "riseCycles": 4,
+  "gapUm": 2,
+  "areaUm2": 10000,
+  "springNpm": 1,
+  "frequencyKHz": 100,
+  "holdSamples": 2
+}
