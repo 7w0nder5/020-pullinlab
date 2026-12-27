@@ -10,7 +10,7 @@ function block(x,y,w,h,z,depth,paint,edge,side,stroke) {
     +shape([[x,y,z],[a,y,z],[a,b,z],[x,b,z]],`fill="${paint}" stroke="${stroke}" stroke-width=".9"`)
 }
 function plateScene(){
-  let grid='', slots='', contacts='', etch='', stops=''
+  let grid='', slots='', back='', front='', etch='', stops=''
   for (let n=-100;n<=100;n+=10) {
     grid+=`M${pt(-113,n,1)} L${pt(113,n,1)} M${pt(n,-101,1)} L${pt(n,101,1)} `
   }
@@ -22,9 +22,11 @@ function plateScene(){
   }
   for (const a of [-1,1])for (const b of [-1,1]){
     const x=a*103, y=b*39
-    contacts+=block(x-9,y-11,18,22,73,72,'#aac5d0','#3c6073','#577688','#d5e5ee')
+    const contact=block(x-9,y-11,18,22,73,72,'#aac5d0','#3c6073','#577688','#d5e5ee')
       +block(x-10,y-12,20,24,77,4,'url(#gold)','#996034','#9f5a28','#ffdcab')
-    stops+=block(a*55-5,b*55-5,10,10,18,12,'#e8e9ce','#526d79','#7793a0','#a0c9c7')
+    if (a<0) back+=contact
+    else front+=contact
+    stops+=block(a*55-5,b*55-5,10,10,17,12,'#e8e9ce','#526d79','#7793a0','#a0c9c7')
     etch+=`M${pt(x,y,1)} L${pt(x,b*80,1)} L${pt(a*65,b*80,1)} L${pt(a*52,b*93,1)} `
     etch+=`M${pt(x-a*6,y,1)} L${pt(x-a*6,b*74,1)} L${pt(a*62,b*74,1)} L${pt(a*46,b*90,1)} `
   }
@@ -43,13 +45,15 @@ function plateScene(){
   ${block(-66,-66,132,132,5,4,'url(#metal)','#156367','#165f60','#b5f8e6')}
   <path d="M${pt(-66,66,6)} L${pt(66,66,6)} L${pt(66,-66,6)}" fill="none" stroke="#79fff1" stroke-width="2"/>
   <g filter="url(#soft)">${shape([[-61,-61,6],[-61,61,6],[61,61,6],[61,-61,6]],'fill="#0a2734" opacity=".64"')}</g>
-  ${stops}${contacts}
+  ${stops}${back}
   <g id="flex" fill="none" stroke-linejoin="round" stroke-linecap="round"></g>
   <g id="floating">
   ${block(-60,-60,120,120,0,6,'url(#gold)','#c07638','#9a572e','#ffe4aa')}
   ${shape([[-54,-54,0],[-54,54,0],[54,54,0],[54,-54,0]],'fill="none" stroke="#d68336" stroke-width=".85"')}
   ${slots}
   </g>
+  ${front}
+  <g id="frontFlex" fill="none" stroke-linejoin="round" stroke-linecap="round"></g>
   <g stroke="#a1bfcb" stroke-width="1.2" stroke-dasharray="3 3"><path id="topLine"/><path d="M326 211 H392"/></g>
   <path id="heightMark" stroke="#e2f6ff" fill="none" stroke-width="1.5"/>
   <text id="distanceMark" x="396" text-anchor="start" fill="#e2f6ff" font-family="Georgia" font-style="italic" font-size="17">d</text>
@@ -59,15 +63,18 @@ function setPlate(u) {
   const move=60*(1-u)
   const z=11+move
   document.getElementById('floating').setAttribute('transform',`translate(0 -${z})`)
-  let flex=''
+  let flex='', front=''
   for (const sx of [-1,1]) for (const sy of [-1,1]){
     const path=[[103,39],[93,39],[93,23],[85,23],[85,56],[77,56],[77,23],[69,23],[69,39],[59,39]]
       .map(([x,y],i)=>(i?'L':'M')+pt(sx*x,sy*y,z+(77-z)*iWeight(x))).join(' ')
-    flex+=`<path d="${path}" stroke="#774926" stroke-width="5.7" transform="translate(0 2.5)"/>
+    const beam=`<path d="${path}" stroke="#774926" stroke-width="5.7" transform="translate(0 2.5)"/>
       <path d="${path}" stroke="#e6a358" stroke-width="5"/>
       <path d="${path}" stroke="#ffe0a1" stroke-width="2.5"/>`
+    if (sx<0) flex+=beam
+    else front+=beam
   }
   document.getElementById('flex').innerHTML=flex
+  document.getElementById('frontFlex').innerHTML=front
   const y=211-move
   document.getElementById('heightMark').setAttribute('d',`M384 ${y} V211 M379 ${y} h10 M379 211 h10`)
   document.getElementById('topLine').setAttribute('d',`M319 ${y} H392`)

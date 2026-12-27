@@ -131,3 +131,40 @@ test('JSON and CSV are reproducible through the command line', () => {
   assert.ok(rows.every(row=>row.split(',').length===12))
   assert.equal(rows.filter(row=>row.endsWith(',1')).length,1)
 })
+
+function exportRows(view) {
+  const text = execFileSync(process.execPath,['tools/run.mjs','examples/step.json','--'+view],{encoding:'utf8'})
+  assert.equal(text,csv(baseline,view))
+  const [headers,...rows] = text.trimEnd().split('\r\n').map(row=>row.split(','))
+  assert.ok(rows.every(row=>row.length===headers.length))
+  return rows.map(row=>Object.fromEntries(headers.map((key,i)=>[key,row[i]])))
+}
+
+test('sensor CSV retains the first alarm, latched state and actual sample clocks only',()=>{
+  const samples=exportRows('sensor')
+  assert.equal(samples.length,baseline.step.samples.length+baseline.ramp.samples.length)
+  assert.deepEqual(samples.filter(row=>row.first_alarm==='1').map(row=>row.drive),['step'])
+  for (const r of [baseline.step,baseline.ramp]) {
+    const rows=samples.filter(row=>row.drive===r.drive)
+    rows.forEach((row,i)=>{
+      near(+row.time_us,i*model.periodUs/SAMPLE_RATE)
+      assert.equal(+row.hold_samples,2)
+      assert.equal(+row.latched,Number(r.drive==='step' && i>=9))
+      assert.equal(+row.first_alarm,Number(r.drive==='step' && i===9))
+    })
+    if (r.hitUs!==null) assert.ok(+rows.at(-1).time_us<r.hitUs)
+  }
+})
+
+test('branch CSV distinguishes inaccessible equilibria, the fold and no solution',()=>{
+  const rows=exportRows('branch')
+  assert.equal(rows.length,225)
+  assert.deepEqual(rows.filter(r=>r.selected==='1').map(r=>r.kind),['stable','unstable'])
+  assert.ok(rows.some(r=>r.inside_stop==='0' && r.kind==='unstable'))
+  const folds=rows.filter(r=>r.kind==='fold')
+  assert.equal(folds.length,1)
+  assert.equal(folds[0].voltage_pct,'100')
+  near(+folds[0].x_over_gap,1/3)
+  assert.equal(rows.filter(r=>r.kind==='none' && r.x_over_gap==='' && +r.voltage_pct>100).length,25)
+  assert.throws(()=>csv(baseline,'unknown'),RangeError)
+})

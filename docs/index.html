@@ -137,6 +137,28 @@ dialog code{display:block;white-space:pre-wrap;font:14px/1.8 var(--mono);padding
 #zoom{padding:3px 8px;border:1px solid #385566;font:600 12px var(--mono);color:#c3d8de;min-height:26px;white-space:nowrap}
 #zoom:hover{background:#204456}
 @media(max-width:435px){.view-row .tabs button{font-size:12px;padding-inline:3px}.view-row .tabs{gap:5px}#zoom{font-size:11px;padding:2px 4px}}
+#tripExport{border:1px solid #c6d4d6;font-size:13px;white-space:nowrap}
+.decision{margin-top:20px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(275px,1fr);align-items:center;gap:26px}
+#bars{display:grid;grid-template-columns:repeat(16,1fr);border-bottom:1px solid #c7d8db;gap:2px}
+#bars button{padding:4px 0;font:13px var(--mono);border:1px solid transparent}
+#bars button[aria-pressed=true]{border-color:#519d99;background:#e3f6f2;color:var(--ink)}
+#bars button span{display:flex;align-items:end;height:135px;gap:1px;justify-content:center;margin-bottom:5px;background:linear-gradient(to top,#b9c8c9 1px,transparent 1px);background-size:100% 25%}
+#bars button i{width:30%;background:#008b80}
+#bars button i+i{background:#e68139}
+#barKey,#rates,#replay{display:flex;align-items:center;gap:17px;flex-wrap:wrap}
+#barKey{margin-top:10px;justify-content:center;font-size:13px}
+#barKey span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;background:#008b80}
+#barKey span+span:before{background:#e68139}
+.inspect{border-radius:11px;background:#f1f6f5;padding:18px 20px}
+.inspect h3{margin:0 0 9px;font-size:16px}
+#rates{gap:22px;font-size:13px;color:#445c69}
+#rates b{display:block;font:600 17px var(--mono);color:var(--ink)}
+#replay{gap:8px}
+#replay button{color:var(--teal);padding:6px 3px;font-size:13px}
+@media(max-width:780px){.decision{display:block}.inspect{margin-top:15px}#bars button{font-size:11px}#bars{gap:0}.inspect{padding:13px}}
+.barplot{display:grid;grid-template-columns:36px minmax(0,1fr);gap:3px}
+.scale{height:146px;display:flex;flex-direction:column;justify-content:space-between;align-items:end;color:var(--muted);font:11px/11px var(--mono)}
+@media(max-width:480px){.barplot{grid-template-columns:28px minmax(0,1fr)}.scale{font-size:10px}}
 </style>
 </head>
 <body>
@@ -199,6 +221,15 @@ dialog code{display:block;white-space:pre-wrap;font:14px/1.8 var(--mono);padding
     <p data-t="gridNote"></p>
     <div class="gridbox"><div id="grid"></div></div>
     <div class="scan-caption"><div id="key"></div><span data-t="select"></span></div>
+  </section>
+  <section class="scan" id="audit">
+    <div class="scan-title"><div><div class="eyebrow">03 / 372 <span data-t="trials"></span></div><h2 data-t="trade"></h2></div>
+      <button id="tripExport" data-t="tripFile"></button></div>
+    <p data-t="tradeNote"></p>
+    <div class="decision">
+      <div><div class="barplot"><div class="scale" aria-hidden="true"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div><div id="bars" role="group"></div></div><div id="barKey"></div></div>
+      <div class="inspect"><h3 id="hold"></h3><div id="rates"></div><p id="tradeDetail"></p><div id="replay"></div></div>
+    </div>
   </section>
   <footer><span>PullInLab　/　0.1.0</span><span data-t="foot"></span></footer>
 </main>
@@ -289,17 +320,48 @@ function equilibria(pct) {
   return [bisect(0, 1 / 3, true), bisect(1 / 3, 1, false)]
 }
 function monitor(samples, hold) {
-  if (!Number.isInteger(hold) || hold < 1 || hold > 16) throw new RangeError('Invalid holdSamples')
-  let count = 0, alarmUs = null
-  const readings = samples.map(({us, u}) => {
+  const codes = samples.map(({us, u}) => {
     if (!Number.isFinite(us) || us < 0 || !Number.isFinite(u) || u >= 1)
       throw new RangeError('Invalid sensor reading')
     const code = Math.min(8191, Math.max(0, Math.round(1024 / (1 - u))))
-    count = code >= TRIP_CODE ? Math.min(hold, count + 1) : 0
+    return {us, code}
+  })
+  return replayCodes(codes, hold)
+}
+
+function replayCodes(samples, hold) {
+  if (!Number.isInteger(hold) || hold < 1 || hold > 16) throw new RangeError('Invalid holdSamples')
+  let streak = 0, longest = 0, alarmUs = null, previous = -1
+  const readings = samples.map(({us,code}) => {
+    if (!Number.isFinite(us) || us < 0 || us <= previous || !Number.isInteger(code) || code < 0 || code > 8191)
+      throw new RangeError('Invalid clock or sample code')
+    previous = us
+    streak = code >= TRIP_CODE ? streak + 1 : 0
+    longest = Math.max(longest, streak)
+    const count = Math.min(streak,hold)
     if (count === hold && alarmUs === null) alarmUs = us
     return { us, code, count, alarm: alarmUs !== null }
   })
-  return { samples: readings, alarmUs }
+  return { samples: readings, alarmUs, longest }
+}
+
+function tripAudit(rows, hold) {
+  if (!Number.isInteger(hold) || hold < 1 || hold > 16) throw new RangeError('Invalid holdSamples')
+  const falseAlarms = [], misses = []
+  let hits = 0, clears = 0
+  for (const row of rows) for (const drive of ['step','ramp']) {
+    const hit = row[drive+'HitUs'] !== null, longest = row[drive+'Longest']
+    if (!Number.isInteger(longest) || longest < 0) throw new Error('Invalid streak')
+    const example = {voltagePct:row.voltagePct, dampingMilli:row.dampingMilli, drive, longest}
+    if (hit) {
+      hits++
+      if (longest < hold) misses.push(example)
+    } else {
+      clears++
+      if (longest >= hold) falseAlarms.push(example)
+    }
+  }
+  return {hold, hits, clears, falseAlarms, misses}
 }
 
 // One fourth-order Runge-Kutta step, with work and dissipation evaluated at
@@ -362,8 +424,7 @@ function simulate(config, drive, resolution = 512) {
     peak = Math.max(peak, y[0])
     if ((i+1) % (resolution / 128) === 0) record((i + 1)*h, (i+1) % (resolution/SAMPLE_RATE) === 0)
   }
-  const {samples, alarmUs} = monitor(readings, d.holdSamples)
-  return {drive, hitUs, peak, alarmUs, samples, points, largestResidual}
+  return {drive, hitUs, peak, ...monitor(readings, d.holdSamples), points, largestResidual}
 }
 function experiment(config, resolution = 512) {
   const d = device(config)
@@ -373,7 +434,7 @@ function experiment(config, resolution = 512) {
 function summary(result) {
   const brief = r => ({
     hitUs: r.hitUs, peakGapFraction: r.peak, alarmUs: r.alarmUs,
-    sampleCount: r.samples.length, peakCapacitanceFf: capacitance(result.device, r.peak),
+    sampleCount: r.samples.length, longestStreak: r.longest, peakCapacitanceFf: capacitance(result.device, r.peak),
     maxDimensionlessEnergyResidual: r.largestResidual
   })
   const d = result.device
@@ -383,7 +444,28 @@ function summary(result) {
           observationUs: PERIODS*d.periodUs, stopFraction: STOP,
           equilibria: result.roots, step: brief(result.step), ramp: brief(result.ramp)}
 }
-function csv(result) {
+function csv(result, view = 'travel') {
+  if (view === 'sensor') {
+    const rows = ['drive,time_us,code_C_over_C0_Q10,hold_samples,consecutive_saturated,latched,first_alarm']
+    for (const r of [result.step,result.ramp]) for (const p of r.samples) {
+      rows.push([r.drive,p.us,p.code,result.device.holdSamples,p.count,Number(p.alarm),Number(r.alarmUs===p.us)].join(','))
+    }
+    return rows.join('\r\n') + '\r\n'
+  }
+  if (view === 'branch') {
+    const rows = ['voltage_pct,voltage_V,selected,kind,x_over_gap,displacement_um,inside_stop,curvature_over_k,potential_pJ']
+    const d = result.device
+    for(let pct=0;pct<=125;pct++) {
+      const roots=equilibria(pct)
+      const prefix=[pct,d.vpi*pct/100,Number(d.voltagePct===pct)]
+      if(!roots.length)rows.push([...prefix,'none','','','','',''].join(','))
+      for (const r of roots) {
+        rows.push([...prefix,r.kind,r.u,r.u*d.gapUm,Number(r.u<=STOP),r.curvature,r.energy*d.energyPJ].join(','))
+      }
+    }
+    return rows.join('\r\n') + '\r\n'
+  }
+  if (view !== 'travel') throw new RangeError('Invalid CSV view')
   const rows = ['drive,time_us,voltage_V,x_over_gap,displacement_um,capacitance_fF,du_ds,energy_pJ,dissipation_pJ,drive_work_pJ,energy_residual_pJ,stop']
   for (const r of [result.step, result.ramp]) {
     for (const p of r.points) {
@@ -396,7 +478,7 @@ function csv(result) {
   return rows.join('\r\n') + '\r\n'
 }
 
-const STUDY = {"defaults":{"voltagePct":96,"dampingMilli":25,"riseCycles":4,"gapUm":2,"areaUm2":10000,"springNpm":1,"frequencyKHz":100,"holdSamples":2},"cycles":12,"stopFraction":0.8,"summary":[{"dampingMilli":0,"firstStepHitPct":92,"firstRampHitPct":99,"warningWithoutStepHit":5,"stepHitWithoutWarning":0},{"dampingMilli":10,"firstStepHitPct":93,"firstRampHitPct":99,"warningWithoutStepHit":5,"stepHitWithoutWarning":0},{"dampingMilli":25,"firstStepHitPct":93,"firstRampHitPct":99,"warningWithoutStepHit":4,"stepHitWithoutWarning":0},{"dampingMilli":50,"firstStepHitPct":94,"firstRampHitPct":99,"warningWithoutStepHit":4,"stepHitWithoutWarning":0},{"dampingMilli":100,"firstStepHitPct":96,"firstRampHitPct":100,"warningWithoutStepHit":4,"stepHitWithoutWarning":0},{"dampingMilli":200,"firstStepHitPct":98,"firstRampHitPct":100,"warningWithoutStepHit":2,"stepHitWithoutWarning":0}],"rows":[{"voltagePct":80,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":81,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":82,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":83,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":84,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":85,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":86,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":87,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.874999999999999,"rampAlarmUs":null},{"voltagePct":88,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null},{"voltagePct":89,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null},{"voltagePct":90,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null},{"voltagePct":91,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":92,"dampingMilli":0,"stepHitUs":13.305283489398505,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":93,"dampingMilli":0,"stepHitUs":9.969233413744973,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":94,"dampingMilli":0,"stepHitUs":8.9399098846593,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":95,"dampingMilli":0,"stepHitUs":8.305243720269857,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":96,"dampingMilli":0,"stepHitUs":7.843159189366418,"rampHitUs":null,"stepAlarmUs":5,"rampAlarmUs":null},{"voltagePct":97,"dampingMilli":0,"stepHitUs":7.478691551179679,"rampHitUs":null,"stepAlarmUs":5,"rampAlarmUs":null},{"voltagePct":98,"dampingMilli":0,"stepHitUs":7.1772420293766,"rampHitUs":null,"stepAlarmUs":5,"rampAlarmUs":45.625},{"voltagePct":99,"dampingMilli":0,"stepHitUs":6.9199410596476705,"rampHitUs":51.676098980022125,"stepAlarmUs":5,"rampAlarmUs":44.375},{"voltagePct":100,"dampingMilli":0,"stepHitUs":6.695346579034549,"rampHitUs":48.691225919084786,"stepAlarmUs":5,"rampAlarmUs":43.75},{"voltagePct":101,"dampingMilli":0,"stepHitUs":6.495988403131606,"rampHitUs":47.2078334125797,"stepAlarmUs":5,"rampAlarmUs":43.125},{"voltagePct":102,"dampingMilli":0,"stepHitUs":6.316715568867437,"rampHitUs":46.183238284679646,"stepAlarmUs":5,"rampAlarmUs":42.5},{"voltagePct":103,"dampingMilli":0,"stepHitUs":6.153823442433577,"rampHitUs":45.384059104541166,"stepAlarmUs":5,"rampAlarmUs":41.875},{"voltagePct":104,"dampingMilli":0,"stepHitUs":6.004556753003101,"rampHitUs":44.71872385226334,"stepAlarmUs":4.375,"rampAlarmUs":41.875},{"voltagePct":105,"dampingMilli":0,"stepHitUs":5.8668095532001985,"rampHitUs":44.14164995667505,"stepAlarmUs":4.375,"rampAlarmUs":41.25},{"voltagePct":106,"dampingMilli":0,"stepHitUs":5.7389351730418525,"rampHitUs":43.626789718817065,"stepAlarmUs":4.375,"rampAlarmUs":41.25},{"voltagePct":107,"dampingMilli":0,"stepHitUs":5.619621122695833,"rampHitUs":43.15783813066503,"stepAlarmUs":4.375,"rampAlarmUs":40.625},{"voltagePct":108,"dampingMilli":0,"stepHitUs":5.507803948553942,"rampHitUs":42.72390629590092,"stepAlarmUs":4.375,"rampAlarmUs":40},{"voltagePct":109,"dampingMilli":0,"stepHitUs":5.402609593101317,"rampHitUs":42.317364471872736,"stepAlarmUs":4.375,"rampAlarmUs":40},{"voltagePct":110,"dampingMilli":0,"stepHitUs":5.303310738270284,"rampHitUs":41.93266716963307,"stepAlarmUs":4.375,"rampAlarmUs":39.375},{"voltagePct":80,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":81,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":82,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":83,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":84,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":85,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":86,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":87,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":88,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.874999999999999,"rampAlarmUs":null},{"voltagePct":89,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null},{"voltagePct":90,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null},{"voltagePct":91,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":92,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":93,"dampingMilli":10,"stepHitUs":10.765746088362675,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":94,"dampingMilli":10,"stepHitUs":9.359625428621712,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":95,"dampingMilli":10,"stepHitUs":8.599748878928326,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":96,"dampingMilli":10,"stepHitUs":8.07347373763207,"rampHitUs":null,"stepAlarmUs":5,"rampAlarmUs":null},{"voltagePct":97,"dampingMilli":10,"stepHitUs":7.669385824448511,"rampHitUs":null,"stepAlarmUs":5,"rampAlarmUs":null},{"voltagePct":98,"dampingMilli":10,"stepHitUs":7.340778464907203,"rampHitUs":null,"stepAlarmUs":5,"rampAlarmUs":46.25},{"voltagePct":99,"dampingMilli":10,"stepHitUs":7.0635608649644155,"rampHitUs":52.46371758115572,"stepAlarmUs":5,"rampAlarmUs":44.375},{"voltagePct":100,"dampingMilli":10,"stepHitUs":6.823654759308796,"rampHitUs":49.01463383801399,"stepAlarmUs":5,"rampAlarmUs":43.75},{"voltagePct":101,"dampingMilli":10,"stepHitUs":6.6121087046497,"rampHitUs":47.4274172051463,"stepAlarmUs":5,"rampAlarmUs":43.125},{"voltagePct":102,"dampingMilli":10,"stepHitUs":6.4228722313117705,"rampHitUs":46.35448581346566,"stepAlarmUs":5,"rampAlarmUs":42.5},{"voltagePct":103,"dampingMilli":10,"stepHitUs":6.251661196851046,"rampHitUs":45.52684856124643,"stepAlarmUs":5,"rampAlarmUs":42.5},{"voltagePct":104,"dampingMilli":10,"stepHitUs":6.095329192000065,"rampHitUs":44.84269301023488,"stepAlarmUs":5,"rampAlarmUs":41.875},{"voltagePct":105,"dampingMilli":10,"stepHitUs":5.951496116217356,"rampHitUs":44.25230716668693,"stepAlarmUs":4.375,"rampAlarmUs":41.25},{"voltagePct":106,"dampingMilli":10,"stepHitUs":5.818317115338232,"rampHitUs":43.72763192251739,"stepAlarmUs":4.375,"rampAlarmUs":41.25},{"voltagePct":107,"dampingMilli":10,"stepHitUs":5.694332593882052,"rampHitUs":43.251254015065406,"stepAlarmUs":4.375,"rampAlarmUs":40.625},{"voltagePct":108,"dampingMilli":10,"stepHitUs":5.578367478512405,"rampHitUs":42.81161771450968,"stepAlarmUs":4.375,"rampAlarmUs":40.625},{"voltagePct":109,"dampingMilli":10,"stepHitUs":5.469461400694513,"rampHitUs":42.40066401045766,"stepAlarmUs":4.375,"rampAlarmUs":40},{"voltagePct":110,"dampingMilli":10,"stepHitUs":5.366819089116177,"rampHitUs":42.01255560763173,"stepAlarmUs":4.375,"rampAlarmUs":39.375},{"voltagePct":80,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":81,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":82,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":83,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":84,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":85,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":86,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":87,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":88,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":89,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.874999999999999,"rampAlarmUs":null},{"voltagePct":90,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null},{"voltagePct":91,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null},{"voltagePct":92,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":93,"dampingMilli":25,"stepHitUs":13.342418435765923,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":94,"dampingMilli":25,"stepHitUs":10.174717899165273,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":95,"dampingMilli":25,"stepHitUs":9.117401144202972,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":96,"dampingMilli":25,"stepHitUs":8.461213483628855,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":97,"dampingMilli":25,"stepHitUs":7.982817073992408,"rampHitUs":null,"stepAlarmUs":5,"rampAlarmUs":null},{"voltagePct":98,"dampingMilli":25,"stepHitUs":7.605506333109133,"rampHitUs":null,"stepAlarmUs":5,"rampAlarmUs":46.875},{"voltagePct":99,"dampingMilli":25,"stepHitUs":7.293611185757811,"rampHitUs":53.98865751022328,"stepAlarmUs":5,"rampAlarmUs":45},{"voltagePct":100,"dampingMilli":25,"stepHitUs":7.027597937942005,"rampHitUs":49.534736180970924,"stepAlarmUs":5,"rampAlarmUs":43.75},{"voltagePct":101,"dampingMilli":25,"stepHitUs":6.795592752668824,"rampHitUs":47.77066449730455,"stepAlarmUs":5,"rampAlarmUs":43.125},{"voltagePct":102,"dampingMilli":25,"stepHitUs":6.589831621180053,"rampHitUs":46.61917261615031,"stepAlarmUs":5,"rampAlarmUs":42.5},{"voltagePct":103,"dampingMilli":25,"stepHitUs":6.404955762117482,"rampHitUs":45.74623572066599,"stepAlarmUs":5,"rampAlarmUs":42.5},{"voltagePct":104,"dampingMilli":25,"stepHitUs":6.237108703539036,"rampHitUs":45.03246571096781,"stepAlarmUs":5,"rampAlarmUs":41.875},{"voltagePct":105,"dampingMilli":25,"stepHitUs":6.083421229318446,"rampHitUs":44.421275673731486,"stepAlarmUs":4.375,"rampAlarmUs":41.25},{"voltagePct":106,"dampingMilli":25,"stepHitUs":5.941699871059427,"rampHitUs":43.88131930167589,"stepAlarmUs":4.375,"rampAlarmUs":41.25},{"voltagePct":107,"dampingMilli":25,"stepHitUs":5.810229428620914,"rampHitUs":43.39339521567041,"stepAlarmUs":4.375,"rampAlarmUs":40.625},{"voltagePct":108,"dampingMilli":25,"stepHitUs":5.687642858298432,"rampHitUs":42.94488206269051,"stepAlarmUs":4.375,"rampAlarmUs":40.625},{"voltagePct":109,"dampingMilli":25,"stepHitUs":5.572832594360477,"rampHitUs":42.52704037140745,"stepAlarmUs":4.375,"rampAlarmUs":40},{"voltagePct":110,"dampingMilli":25,"stepHitUs":5.464888521463536,"rampHitUs":42.13357363525603,"stepAlarmUs":4.375,"rampAlarmUs":40},{"voltagePct":80,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":81,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":82,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":83,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":84,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":85,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":86,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":87,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":88,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":89,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":90,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.874999999999999,"rampAlarmUs":null},{"voltagePct":91,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null},{"voltagePct":92,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null},{"voltagePct":93,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null},{"voltagePct":94,"dampingMilli":50,"stepHitUs":13.060696368887934,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":95,"dampingMilli":50,"stepHitUs":10.316623215440472,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":96,"dampingMilli":50,"stepHitUs":9.263809148268079,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":97,"dampingMilli":50,"stepHitUs":8.597877333879469,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":98,"dampingMilli":50,"stepHitUs":8.109046047060815,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":99,"dampingMilli":50,"stepHitUs":7.722334051588859,"rampHitUs":59.447588931504356,"stepAlarmUs":5,"rampAlarmUs":45},{"voltagePct":100,"dampingMilli":50,"stepHitUs":7.4022152655578575,"rampHitUs":50.51563700470382,"stepAlarmUs":5,"rampAlarmUs":44.375},{"voltagePct":101,"dampingMilli":50,"stepHitUs":7.129021954056043,"rampHitUs":48.38451754682268,"stepAlarmUs":5,"rampAlarmUs":43.75},{"voltagePct":102,"dampingMilli":50,"stepHitUs":6.8907142676115996,"rampHitUs":47.08310595396142,"stepAlarmUs":5,"rampAlarmUs":43.125},{"voltagePct":103,"dampingMilli":50,"stepHitUs":6.679381303011666,"rampHitUs":46.12665667820977,"stepAlarmUs":5,"rampAlarmUs":42.5},{"voltagePct":104,"dampingMilli":50,"stepHitUs":6.489543722336464,"rampHitUs":45.3592919952834,"stepAlarmUs":5,"rampAlarmUs":41.875},{"voltagePct":105,"dampingMilli":50,"stepHitUs":6.317248104159319,"rampHitUs":44.71085727106015,"stepAlarmUs":5,"rampAlarmUs":41.875},{"voltagePct":106,"dampingMilli":50,"stepHitUs":6.159547329912698,"rampHitUs":44.14371165465809,"stepAlarmUs":5,"rampAlarmUs":41.25},{"voltagePct":107,"dampingMilli":50,"stepHitUs":6.014184997805501,"rampHitUs":43.63529894585383,"stepAlarmUs":4.375,"rampAlarmUs":41.25},{"voltagePct":108,"dampingMilli":50,"stepHitUs":5.8793946711747935,"rampHitUs":43.1710286506231,"stepAlarmUs":4.375,"rampAlarmUs":40.625},{"voltagePct":109,"dampingMilli":50,"stepHitUs":5.753767179616034,"rampHitUs":42.74091921344734,"stepAlarmUs":4.375,"rampAlarmUs":40},{"voltagePct":110,"dampingMilli":50,"stepHitUs":5.636160084370374,"rampHitUs":42.3378449315922,"stepAlarmUs":4.375,"rampAlarmUs":40},{"voltagePct":80,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":81,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":82,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":83,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":84,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":85,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":86,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":87,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":88,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":89,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":90,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":91,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":92,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.874999999999999,"rampAlarmUs":null},{"voltagePct":93,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.874999999999999,"rampAlarmUs":null},{"voltagePct":94,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null},{"voltagePct":95,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null},{"voltagePct":96,"dampingMilli":100,"stepHitUs":12.36070862057062,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null},{"voltagePct":97,"dampingMilli":100,"stepHitUs":10.436450600639944,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":98,"dampingMilli":100,"stepHitUs":9.464326879615612,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null},{"voltagePct":99,"dampingMilli":100,"stepHitUs":8.810656133314582,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":46.25},{"voltagePct":100,"dampingMilli":100,"stepHitUs":8.318145058634343,"rampHitUs":53.10962938997477,"stepAlarmUs":5.625,"rampAlarmUs":45},{"voltagePct":101,"dampingMilli":100,"stepHitUs":7.923157335471557,"rampHitUs":49.80351070450524,"stepAlarmUs":5.625,"rampAlarmUs":43.75},{"voltagePct":102,"dampingMilli":100,"stepHitUs":7.593581168619892,"rampHitUs":48.10958197589457,"stepAlarmUs":5,"rampAlarmUs":43.125},{"voltagePct":103,"dampingMilli":100,"stepHitUs":7.310941967794236,"rampHitUs":46.94933719815225,"stepAlarmUs":5,"rampAlarmUs":43.125},{"voltagePct":104,"dampingMilli":100,"stepHitUs":7.0636341694032,"rampHitUs":46.05574638124182,"stepAlarmUs":5,"rampAlarmUs":42.5},{"voltagePct":105,"dampingMilli":100,"stepHitUs":6.843890223675259,"rampHitUs":45.32135487865531,"stepAlarmUs":5,"rampAlarmUs":41.875},{"voltagePct":106,"dampingMilli":100,"stepHitUs":6.646255719172701,"rampHitUs":44.69219131881658,"stepAlarmUs":5,"rampAlarmUs":41.875},{"voltagePct":107,"dampingMilli":100,"stepHitUs":6.466753527066942,"rampHitUs":44.13732133610125,"stepAlarmUs":5,"rampAlarmUs":41.25},{"voltagePct":108,"dampingMilli":100,"stepHitUs":6.3023942264428,"rampHitUs":43.637370909204655,"stepAlarmUs":5,"rampAlarmUs":40.625},{"voltagePct":109,"dampingMilli":100,"stepHitUs":6.150873874454987,"rampHitUs":43.179405872641894,"stepAlarmUs":5,"rampAlarmUs":40.625},{"voltagePct":110,"dampingMilli":100,"stepHitUs":6.010379094438463,"rampHitUs":42.75436521698367,"stepAlarmUs":4.375,"rampAlarmUs":40},{"voltagePct":80,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":81,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":82,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":83,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":84,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":85,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":86,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":87,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":88,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":89,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":90,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":91,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":92,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":93,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":94,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":95,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null},{"voltagePct":96,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":7.5,"rampAlarmUs":null},{"voltagePct":97,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.874999999999999,"rampAlarmUs":null},{"voltagePct":98,"dampingMilli":200,"stepHitUs":20.395666631405902,"rampHitUs":null,"stepAlarmUs":6.874999999999999,"rampAlarmUs":null},{"voltagePct":99,"dampingMilli":200,"stepHitUs":13.164564371204506,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null},{"voltagePct":100,"dampingMilli":200,"stepHitUs":11.361031014697573,"rampHitUs":65.59500402747858,"stepAlarmUs":6.25,"rampAlarmUs":46.875},{"voltagePct":101,"dampingMilli":200,"stepHitUs":10.314976578067103,"rampHitUs":53.70292733589963,"stepAlarmUs":6.25,"rampAlarmUs":45.625},{"voltagePct":102,"dampingMilli":200,"stepHitUs":9.583254121374695,"rampHitUs":50.651280668219556,"stepAlarmUs":5.625,"rampAlarmUs":44.375},{"voltagePct":103,"dampingMilli":200,"stepHitUs":9.023271680046605,"rampHitUs":48.88830606229192,"stepAlarmUs":5.625,"rampAlarmUs":43.75},{"voltagePct":104,"dampingMilli":200,"stepHitUs":8.571236927374459,"rampHitUs":47.646979963987235,"stepAlarmUs":5.625,"rampAlarmUs":43.125},{"voltagePct":105,"dampingMilli":200,"stepHitUs":8.193179631818737,"rampHitUs":46.68486301737488,"stepAlarmUs":5.625,"rampAlarmUs":42.5},{"voltagePct":106,"dampingMilli":200,"stepHitUs":7.8689020533778375,"rampHitUs":45.895097350239666,"stepAlarmUs":5.625,"rampAlarmUs":42.5},{"voltagePct":107,"dampingMilli":200,"stepHitUs":7.585437992234461,"rampHitUs":45.22144208032529,"stepAlarmUs":5.625,"rampAlarmUs":41.875},{"voltagePct":108,"dampingMilli":200,"stepHitUs":7.333978334773121,"rampHitUs":44.63076443643331,"stepAlarmUs":5,"rampAlarmUs":41.25},{"voltagePct":109,"dampingMilli":200,"stepHitUs":7.108271051432667,"rampHitUs":44.10194844025,"stepAlarmUs":5,"rampAlarmUs":41.25},{"voltagePct":110,"dampingMilli":200,"stepHitUs":6.903722042593472,"rampHitUs":43.620730535606924,"stepAlarmUs":5,"rampAlarmUs":40.625}]}
+const STUDY = {"defaults":{"voltagePct":96,"dampingMilli":25,"riseCycles":4,"gapUm":2,"areaUm2":10000,"springNpm":1,"frequencyKHz":100,"holdSamples":2},"cycles":12,"stopFraction":0.8,"summary":[{"dampingMilli":0,"firstStepHitPct":92,"firstRampHitPct":99,"warningWithoutStepHit":5,"stepHitWithoutWarning":0},{"dampingMilli":10,"firstStepHitPct":93,"firstRampHitPct":99,"warningWithoutStepHit":5,"stepHitWithoutWarning":0},{"dampingMilli":25,"firstStepHitPct":93,"firstRampHitPct":99,"warningWithoutStepHit":4,"stepHitWithoutWarning":0},{"dampingMilli":50,"firstStepHitPct":94,"firstRampHitPct":99,"warningWithoutStepHit":4,"stepHitWithoutWarning":0},{"dampingMilli":100,"firstStepHitPct":96,"firstRampHitPct":100,"warningWithoutStepHit":4,"stepHitWithoutWarning":0},{"dampingMilli":200,"firstStepHitPct":98,"firstRampHitPct":100,"warningWithoutStepHit":2,"stepHitWithoutWarning":0}],"rows":[{"voltagePct":80,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":81,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":82,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":83,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":84,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":85,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":86,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":87,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.874999999999999,"rampAlarmUs":null,"stepLongest":2,"rampLongest":0},{"voltagePct":88,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null,"stepLongest":4,"rampLongest":0},{"voltagePct":89,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null,"stepLongest":6,"rampLongest":0},{"voltagePct":90,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null,"stepLongest":8,"rampLongest":0},{"voltagePct":91,"dampingMilli":0,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null,"stepLongest":10,"rampLongest":0},{"voltagePct":92,"dampingMilli":0,"stepHitUs":13.305283489398505,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null,"stepLongest":14,"rampLongest":0},{"voltagePct":93,"dampingMilli":0,"stepHitUs":9.969233413744973,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null,"stepLongest":8,"rampLongest":0},{"voltagePct":94,"dampingMilli":0,"stepHitUs":8.9399098846593,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null,"stepLongest":7,"rampLongest":0},{"voltagePct":95,"dampingMilli":0,"stepHitUs":8.305243720269857,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null,"stepLongest":6,"rampLongest":0},{"voltagePct":96,"dampingMilli":0,"stepHitUs":7.843159189366418,"rampHitUs":null,"stepAlarmUs":5,"rampAlarmUs":null,"stepLongest":6,"rampLongest":0},{"voltagePct":97,"dampingMilli":0,"stepHitUs":7.478691551179679,"rampHitUs":null,"stepAlarmUs":5,"rampAlarmUs":null,"stepLongest":5,"rampLongest":0},{"voltagePct":98,"dampingMilli":0,"stepHitUs":7.1772420293766,"rampHitUs":null,"stepAlarmUs":5,"rampAlarmUs":45.625,"stepLongest":5,"rampLongest":8},{"voltagePct":99,"dampingMilli":0,"stepHitUs":6.9199410596476705,"rampHitUs":51.676098980022125,"stepAlarmUs":5,"rampAlarmUs":44.375,"stepLongest":5,"rampLongest":13},{"voltagePct":100,"dampingMilli":0,"stepHitUs":6.695346579034549,"rampHitUs":48.691225919084786,"stepAlarmUs":5,"rampAlarmUs":43.75,"stepLongest":4,"rampLongest":9},{"voltagePct":101,"dampingMilli":0,"stepHitUs":6.495988403131606,"rampHitUs":47.2078334125797,"stepAlarmUs":5,"rampAlarmUs":43.125,"stepLongest":4,"rampLongest":8},{"voltagePct":102,"dampingMilli":0,"stepHitUs":6.316715568867437,"rampHitUs":46.183238284679646,"stepAlarmUs":5,"rampAlarmUs":42.5,"stepLongest":4,"rampLongest":7},{"voltagePct":103,"dampingMilli":0,"stepHitUs":6.153823442433577,"rampHitUs":45.384059104541166,"stepAlarmUs":5,"rampAlarmUs":41.875,"stepLongest":3,"rampLongest":7},{"voltagePct":104,"dampingMilli":0,"stepHitUs":6.004556753003101,"rampHitUs":44.71872385226334,"stepAlarmUs":4.375,"rampAlarmUs":41.875,"stepLongest":4,"rampLongest":6},{"voltagePct":105,"dampingMilli":0,"stepHitUs":5.8668095532001985,"rampHitUs":44.14164995667505,"stepAlarmUs":4.375,"rampAlarmUs":41.25,"stepLongest":4,"rampLongest":6},{"voltagePct":106,"dampingMilli":0,"stepHitUs":5.7389351730418525,"rampHitUs":43.626789718817065,"stepAlarmUs":4.375,"rampAlarmUs":41.25,"stepLongest":4,"rampLongest":5},{"voltagePct":107,"dampingMilli":0,"stepHitUs":5.619621122695833,"rampHitUs":43.15783813066503,"stepAlarmUs":4.375,"rampAlarmUs":40.625,"stepLongest":3,"rampLongest":6},{"voltagePct":108,"dampingMilli":0,"stepHitUs":5.507803948553942,"rampHitUs":42.72390629590092,"stepAlarmUs":4.375,"rampAlarmUs":40,"stepLongest":3,"rampLongest":6},{"voltagePct":109,"dampingMilli":0,"stepHitUs":5.402609593101317,"rampHitUs":42.317364471872736,"stepAlarmUs":4.375,"rampAlarmUs":40,"stepLongest":3,"rampLongest":5},{"voltagePct":110,"dampingMilli":0,"stepHitUs":5.303310738270284,"rampHitUs":41.93266716963307,"stepAlarmUs":4.375,"rampAlarmUs":39.375,"stepLongest":3,"rampLongest":6},{"voltagePct":80,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":81,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":82,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":83,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":84,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":85,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":86,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":87,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":88,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.874999999999999,"rampAlarmUs":null,"stepLongest":3,"rampLongest":0},{"voltagePct":89,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null,"stepLongest":5,"rampLongest":0},{"voltagePct":90,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null,"stepLongest":6,"rampLongest":0},{"voltagePct":91,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null,"stepLongest":9,"rampLongest":0},{"voltagePct":92,"dampingMilli":10,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null,"stepLongest":13,"rampLongest":0},{"voltagePct":93,"dampingMilli":10,"stepHitUs":10.765746088362675,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null,"stepLongest":10,"rampLongest":0},{"voltagePct":94,"dampingMilli":10,"stepHitUs":9.359625428621712,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null,"stepLongest":7,"rampLongest":0},{"voltagePct":95,"dampingMilli":10,"stepHitUs":8.599748878928326,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null,"stepLongest":6,"rampLongest":0},{"voltagePct":96,"dampingMilli":10,"stepHitUs":8.07347373763207,"rampHitUs":null,"stepAlarmUs":5,"rampAlarmUs":null,"stepLongest":6,"rampLongest":0},{"voltagePct":97,"dampingMilli":10,"stepHitUs":7.669385824448511,"rampHitUs":null,"stepAlarmUs":5,"rampAlarmUs":null,"stepLongest":6,"rampLongest":0},{"voltagePct":98,"dampingMilli":10,"stepHitUs":7.340778464907203,"rampHitUs":null,"stepAlarmUs":5,"rampAlarmUs":46.25,"stepLongest":5,"rampLongest":6},{"voltagePct":99,"dampingMilli":10,"stepHitUs":7.0635608649644155,"rampHitUs":52.46371758115572,"stepAlarmUs":5,"rampAlarmUs":44.375,"stepLongest":5,"rampLongest":14},{"voltagePct":100,"dampingMilli":10,"stepHitUs":6.823654759308796,"rampHitUs":49.01463383801399,"stepAlarmUs":5,"rampAlarmUs":43.75,"stepLongest":4,"rampLongest":10},{"voltagePct":101,"dampingMilli":10,"stepHitUs":6.6121087046497,"rampHitUs":47.4274172051463,"stepAlarmUs":5,"rampAlarmUs":43.125,"stepLongest":4,"rampLongest":8},{"voltagePct":102,"dampingMilli":10,"stepHitUs":6.4228722313117705,"rampHitUs":46.35448581346566,"stepAlarmUs":5,"rampAlarmUs":42.5,"stepLongest":4,"rampLongest":8},{"voltagePct":103,"dampingMilli":10,"stepHitUs":6.251661196851046,"rampHitUs":45.52684856124643,"stepAlarmUs":5,"rampAlarmUs":42.5,"stepLongest":4,"rampLongest":6},{"voltagePct":104,"dampingMilli":10,"stepHitUs":6.095329192000065,"rampHitUs":44.84269301023488,"stepAlarmUs":5,"rampAlarmUs":41.875,"stepLongest":3,"rampLongest":6},{"voltagePct":105,"dampingMilli":10,"stepHitUs":5.951496116217356,"rampHitUs":44.25230716668693,"stepAlarmUs":4.375,"rampAlarmUs":41.25,"stepLongest":4,"rampLongest":6},{"voltagePct":106,"dampingMilli":10,"stepHitUs":5.818317115338232,"rampHitUs":43.72763192251739,"stepAlarmUs":4.375,"rampAlarmUs":41.25,"stepLongest":4,"rampLongest":5},{"voltagePct":107,"dampingMilli":10,"stepHitUs":5.694332593882052,"rampHitUs":43.251254015065406,"stepAlarmUs":4.375,"rampAlarmUs":40.625,"stepLongest":4,"rampLongest":6},{"voltagePct":108,"dampingMilli":10,"stepHitUs":5.578367478512405,"rampHitUs":42.81161771450968,"stepAlarmUs":4.375,"rampAlarmUs":40.625,"stepLongest":3,"rampLongest":5},{"voltagePct":109,"dampingMilli":10,"stepHitUs":5.469461400694513,"rampHitUs":42.40066401045766,"stepAlarmUs":4.375,"rampAlarmUs":40,"stepLongest":3,"rampLongest":5},{"voltagePct":110,"dampingMilli":10,"stepHitUs":5.366819089116177,"rampHitUs":42.01255560763173,"stepAlarmUs":4.375,"rampAlarmUs":39.375,"stepLongest":3,"rampLongest":6},{"voltagePct":80,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":81,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":82,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":83,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":84,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":85,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":86,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":87,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":88,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":1,"rampLongest":0},{"voltagePct":89,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.874999999999999,"rampAlarmUs":null,"stepLongest":3,"rampLongest":0},{"voltagePct":90,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null,"stepLongest":6,"rampLongest":0},{"voltagePct":91,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null,"stepLongest":7,"rampLongest":0},{"voltagePct":92,"dampingMilli":25,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null,"stepLongest":10,"rampLongest":0},{"voltagePct":93,"dampingMilli":25,"stepHitUs":13.342418435765923,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null,"stepLongest":14,"rampLongest":0},{"voltagePct":94,"dampingMilli":25,"stepHitUs":10.174717899165273,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null,"stepLongest":9,"rampLongest":0},{"voltagePct":95,"dampingMilli":25,"stepHitUs":9.117401144202972,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null,"stepLongest":7,"rampLongest":0},{"voltagePct":96,"dampingMilli":25,"stepHitUs":8.461213483628855,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null,"stepLongest":6,"rampLongest":0},{"voltagePct":97,"dampingMilli":25,"stepHitUs":7.982817073992408,"rampHitUs":null,"stepAlarmUs":5,"rampAlarmUs":null,"stepLongest":6,"rampLongest":0},{"voltagePct":98,"dampingMilli":25,"stepHitUs":7.605506333109133,"rampHitUs":null,"stepAlarmUs":5,"rampAlarmUs":46.875,"stepLongest":6,"rampLongest":3},{"voltagePct":99,"dampingMilli":25,"stepHitUs":7.293611185757811,"rampHitUs":53.98865751022328,"stepAlarmUs":5,"rampAlarmUs":45,"stepLongest":5,"rampLongest":16},{"voltagePct":100,"dampingMilli":25,"stepHitUs":7.027597937942005,"rampHitUs":49.534736180970924,"stepAlarmUs":5,"rampAlarmUs":43.75,"stepLongest":5,"rampLongest":11},{"voltagePct":101,"dampingMilli":25,"stepHitUs":6.795592752668824,"rampHitUs":47.77066449730455,"stepAlarmUs":5,"rampAlarmUs":43.125,"stepLongest":4,"rampLongest":9},{"voltagePct":102,"dampingMilli":25,"stepHitUs":6.589831621180053,"rampHitUs":46.61917261615031,"stepAlarmUs":5,"rampAlarmUs":42.5,"stepLongest":4,"rampLongest":8},{"voltagePct":103,"dampingMilli":25,"stepHitUs":6.404955762117482,"rampHitUs":45.74623572066599,"stepAlarmUs":5,"rampAlarmUs":42.5,"stepLongest":4,"rampLongest":7},{"voltagePct":104,"dampingMilli":25,"stepHitUs":6.237108703539036,"rampHitUs":45.03246571096781,"stepAlarmUs":5,"rampAlarmUs":41.875,"stepLongest":3,"rampLongest":7},{"voltagePct":105,"dampingMilli":25,"stepHitUs":6.083421229318446,"rampHitUs":44.421275673731486,"stepAlarmUs":4.375,"rampAlarmUs":41.25,"stepLongest":4,"rampLongest":7},{"voltagePct":106,"dampingMilli":25,"stepHitUs":5.941699871059427,"rampHitUs":43.88131930167589,"stepAlarmUs":4.375,"rampAlarmUs":41.25,"stepLongest":4,"rampLongest":6},{"voltagePct":107,"dampingMilli":25,"stepHitUs":5.810229428620914,"rampHitUs":43.39339521567041,"stepAlarmUs":4.375,"rampAlarmUs":40.625,"stepLongest":4,"rampLongest":6},{"voltagePct":108,"dampingMilli":25,"stepHitUs":5.687642858298432,"rampHitUs":42.94488206269051,"stepAlarmUs":4.375,"rampAlarmUs":40.625,"stepLongest":4,"rampLongest":5},{"voltagePct":109,"dampingMilli":25,"stepHitUs":5.572832594360477,"rampHitUs":42.52704037140745,"stepAlarmUs":4.375,"rampAlarmUs":40,"stepLongest":3,"rampLongest":6},{"voltagePct":110,"dampingMilli":25,"stepHitUs":5.464888521463536,"rampHitUs":42.13357363525603,"stepAlarmUs":4.375,"rampAlarmUs":40,"stepLongest":3,"rampLongest":5},{"voltagePct":80,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":81,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":82,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":83,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":84,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":85,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":86,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":87,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":88,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":89,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":90,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.874999999999999,"rampAlarmUs":null,"stepLongest":3,"rampLongest":0},{"voltagePct":91,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null,"stepLongest":6,"rampLongest":0},{"voltagePct":92,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null,"stepLongest":7,"rampLongest":0},{"voltagePct":93,"dampingMilli":50,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null,"stepLongest":10,"rampLongest":0},{"voltagePct":94,"dampingMilli":50,"stepHitUs":13.060696368887934,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null,"stepLongest":13,"rampLongest":0},{"voltagePct":95,"dampingMilli":50,"stepHitUs":10.316623215440472,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null,"stepLongest":9,"rampLongest":0},{"voltagePct":96,"dampingMilli":50,"stepHitUs":9.263809148268079,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null,"stepLongest":7,"rampLongest":0},{"voltagePct":97,"dampingMilli":50,"stepHitUs":8.597877333879469,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null,"stepLongest":6,"rampLongest":0},{"voltagePct":98,"dampingMilli":50,"stepHitUs":8.109046047060815,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null,"stepLongest":5,"rampLongest":0},{"voltagePct":99,"dampingMilli":50,"stepHitUs":7.722334051588859,"rampHitUs":59.447588931504356,"stepAlarmUs":5,"rampAlarmUs":45,"stepLongest":6,"rampLongest":25},{"voltagePct":100,"dampingMilli":50,"stepHitUs":7.4022152655578575,"rampHitUs":50.51563700470382,"stepAlarmUs":5,"rampAlarmUs":44.375,"stepLongest":5,"rampLongest":11},{"voltagePct":101,"dampingMilli":50,"stepHitUs":7.129021954056043,"rampHitUs":48.38451754682268,"stepAlarmUs":5,"rampAlarmUs":43.75,"stepLongest":5,"rampLongest":9},{"voltagePct":102,"dampingMilli":50,"stepHitUs":6.8907142676115996,"rampHitUs":47.08310595396142,"stepAlarmUs":5,"rampAlarmUs":43.125,"stepLongest":5,"rampLongest":8},{"voltagePct":103,"dampingMilli":50,"stepHitUs":6.679381303011666,"rampHitUs":46.12665667820977,"stepAlarmUs":5,"rampAlarmUs":42.5,"stepLongest":4,"rampLongest":7},{"voltagePct":104,"dampingMilli":50,"stepHitUs":6.489543722336464,"rampHitUs":45.3592919952834,"stepAlarmUs":5,"rampAlarmUs":41.875,"stepLongest":4,"rampLongest":7},{"voltagePct":105,"dampingMilli":50,"stepHitUs":6.317248104159319,"rampHitUs":44.71085727106015,"stepAlarmUs":5,"rampAlarmUs":41.875,"stepLongest":4,"rampLongest":6},{"voltagePct":106,"dampingMilli":50,"stepHitUs":6.159547329912698,"rampHitUs":44.14371165465809,"stepAlarmUs":5,"rampAlarmUs":41.25,"stepLongest":3,"rampLongest":6},{"voltagePct":107,"dampingMilli":50,"stepHitUs":6.014184997805501,"rampHitUs":43.63529894585383,"stepAlarmUs":4.375,"rampAlarmUs":41.25,"stepLongest":4,"rampLongest":5},{"voltagePct":108,"dampingMilli":50,"stepHitUs":5.8793946711747935,"rampHitUs":43.1710286506231,"stepAlarmUs":4.375,"rampAlarmUs":40.625,"stepLongest":4,"rampLongest":6},{"voltagePct":109,"dampingMilli":50,"stepHitUs":5.753767179616034,"rampHitUs":42.74091921344734,"stepAlarmUs":4.375,"rampAlarmUs":40,"stepLongest":4,"rampLongest":6},{"voltagePct":110,"dampingMilli":50,"stepHitUs":5.636160084370374,"rampHitUs":42.3378449315922,"stepAlarmUs":4.375,"rampAlarmUs":40,"stepLongest":4,"rampLongest":5},{"voltagePct":80,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":81,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":82,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":83,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":84,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":85,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":86,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":87,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":88,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":89,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":90,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":91,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":92,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.874999999999999,"rampAlarmUs":null,"stepLongest":3,"rampLongest":0},{"voltagePct":93,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.874999999999999,"rampAlarmUs":null,"stepLongest":5,"rampLongest":0},{"voltagePct":94,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null,"stepLongest":9,"rampLongest":0},{"voltagePct":95,"dampingMilli":100,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null,"stepLongest":14,"rampLongest":0},{"voltagePct":96,"dampingMilli":100,"stepHitUs":12.36070862057062,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null,"stepLongest":11,"rampLongest":0},{"voltagePct":97,"dampingMilli":100,"stepHitUs":10.436450600639944,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null,"stepLongest":9,"rampLongest":0},{"voltagePct":98,"dampingMilli":100,"stepHitUs":9.464326879615612,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":null,"stepLongest":8,"rampLongest":0},{"voltagePct":99,"dampingMilli":100,"stepHitUs":8.810656133314582,"rampHitUs":null,"stepAlarmUs":5.625,"rampAlarmUs":46.25,"stepLongest":7,"rampLongest":11},{"voltagePct":100,"dampingMilli":100,"stepHitUs":8.318145058634343,"rampHitUs":53.10962938997477,"stepAlarmUs":5.625,"rampAlarmUs":45,"stepLongest":6,"rampLongest":14},{"voltagePct":101,"dampingMilli":100,"stepHitUs":7.923157335471557,"rampHitUs":49.80351070450524,"stepAlarmUs":5.625,"rampAlarmUs":43.75,"stepLongest":5,"rampLongest":11},{"voltagePct":102,"dampingMilli":100,"stepHitUs":7.593581168619892,"rampHitUs":48.10958197589457,"stepAlarmUs":5,"rampAlarmUs":43.125,"stepLongest":6,"rampLongest":9},{"voltagePct":103,"dampingMilli":100,"stepHitUs":7.310941967794236,"rampHitUs":46.94933719815225,"stepAlarmUs":5,"rampAlarmUs":43.125,"stepLongest":5,"rampLongest":8},{"voltagePct":104,"dampingMilli":100,"stepHitUs":7.0636341694032,"rampHitUs":46.05574638124182,"stepAlarmUs":5,"rampAlarmUs":42.5,"stepLongest":5,"rampLongest":7},{"voltagePct":105,"dampingMilli":100,"stepHitUs":6.843890223675259,"rampHitUs":45.32135487865531,"stepAlarmUs":5,"rampAlarmUs":41.875,"stepLongest":4,"rampLongest":7},{"voltagePct":106,"dampingMilli":100,"stepHitUs":6.646255719172701,"rampHitUs":44.69219131881658,"stepAlarmUs":5,"rampAlarmUs":41.875,"stepLongest":4,"rampLongest":6},{"voltagePct":107,"dampingMilli":100,"stepHitUs":6.466753527066942,"rampHitUs":44.13732133610125,"stepAlarmUs":5,"rampAlarmUs":41.25,"stepLongest":4,"rampLongest":6},{"voltagePct":108,"dampingMilli":100,"stepHitUs":6.3023942264428,"rampHitUs":43.637370909204655,"stepAlarmUs":5,"rampAlarmUs":40.625,"stepLongest":4,"rampLongest":6},{"voltagePct":109,"dampingMilli":100,"stepHitUs":6.150873874454987,"rampHitUs":43.179405872641894,"stepAlarmUs":5,"rampAlarmUs":40.625,"stepLongest":3,"rampLongest":6},{"voltagePct":110,"dampingMilli":100,"stepHitUs":6.010379094438463,"rampHitUs":42.75436521698367,"stepAlarmUs":4.375,"rampAlarmUs":40,"stepLongest":4,"rampLongest":6},{"voltagePct":80,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":81,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":82,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":83,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":84,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":85,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":86,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":87,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":88,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":89,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":90,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":91,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":92,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":93,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":94,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":95,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":null,"rampAlarmUs":null,"stepLongest":0,"rampLongest":0},{"voltagePct":96,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":7.5,"rampAlarmUs":null,"stepLongest":5,"rampLongest":0},{"voltagePct":97,"dampingMilli":200,"stepHitUs":null,"rampHitUs":null,"stepAlarmUs":6.874999999999999,"rampAlarmUs":null,"stepLongest":10,"rampLongest":0},{"voltagePct":98,"dampingMilli":200,"stepHitUs":20.395666631405902,"rampHitUs":null,"stepAlarmUs":6.874999999999999,"rampAlarmUs":null,"stepLongest":23,"rampLongest":0},{"voltagePct":99,"dampingMilli":200,"stepHitUs":13.164564371204506,"rampHitUs":null,"stepAlarmUs":6.25,"rampAlarmUs":null,"stepLongest":13,"rampLongest":0},{"voltagePct":100,"dampingMilli":200,"stepHitUs":11.361031014697573,"rampHitUs":65.59500402747858,"stepAlarmUs":6.25,"rampAlarmUs":46.875,"stepLongest":10,"rampLongest":31},{"voltagePct":101,"dampingMilli":200,"stepHitUs":10.314976578067103,"rampHitUs":53.70292733589963,"stepAlarmUs":6.25,"rampAlarmUs":45.625,"stepLongest":8,"rampLongest":14},{"voltagePct":102,"dampingMilli":200,"stepHitUs":9.583254121374695,"rampHitUs":50.651280668219556,"stepAlarmUs":5.625,"rampAlarmUs":44.375,"stepLongest":8,"rampLongest":12},{"voltagePct":103,"dampingMilli":200,"stepHitUs":9.023271680046605,"rampHitUs":48.88830606229192,"stepAlarmUs":5.625,"rampAlarmUs":43.75,"stepLongest":7,"rampLongest":10},{"voltagePct":104,"dampingMilli":200,"stepHitUs":8.571236927374459,"rampHitUs":47.646979963987235,"stepAlarmUs":5.625,"rampAlarmUs":43.125,"stepLongest":6,"rampLongest":9},{"voltagePct":105,"dampingMilli":200,"stepHitUs":8.193179631818737,"rampHitUs":46.68486301737488,"stepAlarmUs":5.625,"rampAlarmUs":42.5,"stepLongest":6,"rampLongest":8},{"voltagePct":106,"dampingMilli":200,"stepHitUs":7.8689020533778375,"rampHitUs":45.895097350239666,"stepAlarmUs":5.625,"rampAlarmUs":42.5,"stepLongest":5,"rampLongest":7},{"voltagePct":107,"dampingMilli":200,"stepHitUs":7.585437992234461,"rampHitUs":45.22144208032529,"stepAlarmUs":5.625,"rampAlarmUs":41.875,"stepLongest":5,"rampLongest":7},{"voltagePct":108,"dampingMilli":200,"stepHitUs":7.333978334773121,"rampHitUs":44.63076443643331,"stepAlarmUs":5,"rampAlarmUs":41.25,"stepLongest":5,"rampLongest":7},{"voltagePct":109,"dampingMilli":200,"stepHitUs":7.108271051432667,"rampHitUs":44.10194844025,"stepAlarmUs":5,"rampAlarmUs":41.25,"stepLongest":5,"rampLongest":6},{"voltagePct":110,"dampingMilli":200,"stepHitUs":6.903722042593472,"rampHitUs":43.620730535606924,"stepAlarmUs":5,"rampAlarmUs":40.625,"stepLongest":5,"rampLongest":6}]}
 // Orthographic schematic. z is deliberately magnified to show the moving gap.
 // Generate the fixed layers once and update only the moving assembly and flexures.
 const project = (x,y,z) => [210+(x-y)*0.91, 211+(x+y)*0.425-z]
@@ -409,7 +491,7 @@ function block(x,y,w,h,z,depth,paint,edge,side,stroke) {
     +shape([[x,y,z],[a,y,z],[a,b,z],[x,b,z]],`fill="${paint}" stroke="${stroke}" stroke-width=".9"`)
 }
 function plateScene(){
-  let grid='', slots='', contacts='', etch='', stops=''
+  let grid='', slots='', back='', front='', etch='', stops=''
   for (let n=-100;n<=100;n+=10) {
     grid+=`M${pt(-113,n,1)} L${pt(113,n,1)} M${pt(n,-101,1)} L${pt(n,101,1)} `
   }
@@ -421,9 +503,11 @@ function plateScene(){
   }
   for (const a of [-1,1])for (const b of [-1,1]){
     const x=a*103, y=b*39
-    contacts+=block(x-9,y-11,18,22,73,72,'#aac5d0','#3c6073','#577688','#d5e5ee')
+    const contact=block(x-9,y-11,18,22,73,72,'#aac5d0','#3c6073','#577688','#d5e5ee')
       +block(x-10,y-12,20,24,77,4,'url(#gold)','#996034','#9f5a28','#ffdcab')
-    stops+=block(a*55-5,b*55-5,10,10,18,12,'#e8e9ce','#526d79','#7793a0','#a0c9c7')
+    if (a<0) back+=contact
+    else front+=contact
+    stops+=block(a*55-5,b*55-5,10,10,17,12,'#e8e9ce','#526d79','#7793a0','#a0c9c7')
     etch+=`M${pt(x,y,1)} L${pt(x,b*80,1)} L${pt(a*65,b*80,1)} L${pt(a*52,b*93,1)} `
     etch+=`M${pt(x-a*6,y,1)} L${pt(x-a*6,b*74,1)} L${pt(a*62,b*74,1)} L${pt(a*46,b*90,1)} `
   }
@@ -442,13 +526,15 @@ function plateScene(){
   ${block(-66,-66,132,132,5,4,'url(#metal)','#156367','#165f60','#b5f8e6')}
   <path d="M${pt(-66,66,6)} L${pt(66,66,6)} L${pt(66,-66,6)}" fill="none" stroke="#79fff1" stroke-width="2"/>
   <g filter="url(#soft)">${shape([[-61,-61,6],[-61,61,6],[61,61,6],[61,-61,6]],'fill="#0a2734" opacity=".64"')}</g>
-  ${stops}${contacts}
+  ${stops}${back}
   <g id="flex" fill="none" stroke-linejoin="round" stroke-linecap="round"></g>
   <g id="floating">
   ${block(-60,-60,120,120,0,6,'url(#gold)','#c07638','#9a572e','#ffe4aa')}
   ${shape([[-54,-54,0],[-54,54,0],[54,54,0],[54,-54,0]],'fill="none" stroke="#d68336" stroke-width=".85"')}
   ${slots}
   </g>
+  ${front}
+  <g id="frontFlex" fill="none" stroke-linejoin="round" stroke-linecap="round"></g>
   <g stroke="#a1bfcb" stroke-width="1.2" stroke-dasharray="3 3"><path id="topLine"/><path d="M326 211 H392"/></g>
   <path id="heightMark" stroke="#e2f6ff" fill="none" stroke-width="1.5"/>
   <text id="distanceMark" x="396" text-anchor="start" fill="#e2f6ff" font-family="Georgia" font-style="italic" font-size="17">d</text>
@@ -458,15 +544,18 @@ function setPlate(u) {
   const move=60*(1-u)
   const z=11+move
   document.getElementById('floating').setAttribute('transform',`translate(0 -${z})`)
-  let flex=''
+  let flex='', front=''
   for (const sx of [-1,1]) for (const sy of [-1,1]){
     const path=[[103,39],[93,39],[93,23],[85,23],[85,56],[77,56],[77,23],[69,23],[69,39],[59,39]]
       .map(([x,y],i)=>(i?'L':'M')+pt(sx*x,sy*y,z+(77-z)*iWeight(x))).join(' ')
-    flex+=`<path d="${path}" stroke="#774926" stroke-width="5.7" transform="translate(0 2.5)"/>
+    const beam=`<path d="${path}" stroke="#774926" stroke-width="5.7" transform="translate(0 2.5)"/>
       <path d="${path}" stroke="#e6a358" stroke-width="5"/>
       <path d="${path}" stroke="#ffe0a1" stroke-width="2.5"/>`
+    if (sx<0) flex+=beam
+    else front+=beam
   }
   document.getElementById('flex').innerHTML=flex
+  document.getElementById('frontFlex').innerHTML=front
   const y=211-move
   document.getElementById('heightMark').setAttribute('d',`M384 ${y} V211 M379 ${y} h10 M379 211 h10`)
   document.getElementById('topLine').setAttribute('d',`M319 ${y} H392`)
@@ -496,7 +585,9 @@ function plot(result, view, detail) {
   const d=result.device, branch=view==='branch', adc=view==='sensor'
   const total=(detail?2:PERIODS)*d.periodUs
   const width=branch?1.25*d.vpi:total
-  const max=adc?5:0.8
+  const peak=adc?Math.max(...[result.step,result.ramp].flatMap(run=>
+    run.samples.filter(q=>q.us<=total+1e-8).map(q=>q.code/1024))):0
+  const max=adc?Math.min(5,Math.max(2,Math.ceil(peak*1.04))):0.8
   const X=x=>l+x/width*(r-l), Y=y=>b-(b-top)*y/max
   const v=(n)=>n.toFixed(2)
   const s=[]
@@ -527,7 +618,7 @@ function plot(result, view, detail) {
     const precision=width<0.2?3:width<2?2:width<12?2:1
     label(X(x),b+19,String(+x.toFixed(precision)),i===nx?'end':i===0?'start':'middle')
   }
-  for(let i=0,n=adc?5:4;i<=n;i++){
+  for(let i=0,n=adc?max:4;i<=n;i++){
     const y=max*i/n
     line(l,Y(y),r,Y(y),'#254051')
     label(l-8,Y(y)+4,String(Math.round(adc?y:y*100)),'end')
@@ -610,6 +701,9 @@ const fmt=(x,n=2)=>x.toFixed(n)
 let english=new URLSearchParams(location.search).get('lang')==='en'
 const tr=(zh,en)=>english?en:zh
 const strings={
+  trials:['条轨迹','traces'],trade:['多等一个采样点，报警更可靠吗？','Does waiting one more sample help?'],
+  tradeNote:['将上表两种驱动的 372 条轨迹分别送入报警器。选择连续越阈点数，对照 12 个周期内的误报和漏报。分母分别为未触限和已触限的轨迹数。','Replay both drives from the fixed grid. Choose the required streak. False alarms are counted among traces without a stop, misses among traces reaching the stop within twelve cycles.'],
+  tripFile:['报警 CSV','Trip CSV'],
   type:['01 / 微机电系统 · 数值仿真','01 / MEMS · Numerical simulation'],
   title:['静电拉入与电容读出','Pull-in and capacitive sensing'],
   guide:['模型说明','Model'], export:['导出 CSV','Export CSV'],
@@ -711,15 +805,16 @@ function paintMetrics(){
   }else if(view==='sensor'){
     metrics=alert(tr('阶跃报警','Step trip'),a.alarmUs)+alert(tr('斜坡报警','Ramp trip'),b.alarmUs)+
       value(tr('初始电容','Rest capacitance'),fmt(d.c0fF),'fF')+value(tr('报警门槛','Trip level'),fmt(1.5*d.c0fF),'fF')
-    const falseAlarm=[a,b].some(q=>q.alarmUs!==null&&q.hitUs===null)
-    const missed=[a,b].some(q=>q.alarmUs===null&&q.hitUs!==null)
-    title=falseAlarm?tr('报警后仍有轨迹没有触及限位','A trip occurred without reaching the stop'):
-      missed?tr('有轨迹先碰到限位，报警器没来得及动作','A trajectory reached the stop before a trip'):
-      tr('观测窗口内，报警与触限分类一致','Trip and stop classifications agree in this window')
+    const verdict=run=>{
+      if(run.hitUs===null) return run.alarmUs===null?tr('未触限且未报警','no stop or trip'):tr('误报','false alarm')
+      return run.alarmUs===null?tr('漏报','miss'):tr('触限前报警','trip before stop')
+    }
+    title=tr('阶跃','Step')+' · '+verdict(a)+'　 /　 '+tr('斜坡','Ramp')+' · '+verdict(b)
     note=tr('每周期采样 16 次，将 C/C₀ 乘 1024 四舍五入。读数连续达到 1536 才锁存报警。圆点标出首次报警，曲线在最后一个真实采样点终止。','Each cycle has 16 samples. Round 1024 C/C₀ to the nearest integer. A run of codes ≥ 1536 latches the alarm. Markers show first trips. Traces end at the last sampled value.')
   }else{
     metrics=event(tr('阶跃触限','Step stop'),a.hitUs)+event(tr('斜坡触限','Ramp stop'),b.hitUs)+
-      value(tr('阶跃峰值','Step peak'),fmt(a.peak*100),'% g')+value(tr('斜坡峰值','Ramp peak'),fmt(b.peak*100),'% g','clear')
+      value(tr('阶跃峰值','Step peak'),fmt(a.peak*100),'% g',a.hitUs===null?'clear':'warn')+
+      value(tr('斜坡峰值','Ramp peak'),fmt(b.peak*100),'% g',b.hitUs===null?'clear':'warn')
     const both=a.hitUs!==null&&b.hitUs!==null, neither=a.hitUs===null&&b.hitUs===null
     title=both?tr('两条轨迹都触及机械限位','Both drives reach the mechanical stop'):
       neither?tr('两条轨迹在观测窗口内均未触限','Neither drive reaches the stop in this window'):
@@ -755,6 +850,7 @@ function paintTime(){
 function draw(){
   select('views',view)
   select('drive',drive)
+  el('export').title=tr('导出当前视图 · ','Export current view · ')+tr(...names[view])
   el('zoom').hidden=view==='branch'
   text('zoom',detail?tr('全程','Full'):tr('前 2T','2T zoom'))
   chart=plot(result,view,detail)
@@ -777,6 +873,7 @@ function update(next,initial=false){
   text('feedback','')
   paintControls()
   paintMetrics()
+  audit(params.holdSamples)
   draw()
 }
 function preset(p,sensor=false){
@@ -830,6 +927,65 @@ createGroup('drive',['step','ramp'],chooseDrive)
 setControls()
 el('model').innerHTML=plateScene()
 
+const tradeRows=Array.from({length:16},(_,i)=>tripAudit(STUDY.rows,i+1))
+function audit(hold){
+  const nameA=tr('误报','False alarm'),nameB=tr('漏报','Miss')
+  const rows=tradeRows, choice=rows[hold-1]
+  const bars=el('bars')
+  bars.setAttribute('aria-label',tr('连续越阈样本数','Trip persistence'))
+  if(!bars.childElementCount) {
+    for(const r of rows) {
+      const btn=document.createElement('button')
+      btn.type='button'
+      const widthA=r.falseAlarms.length/r.clears*100
+      const widthB=r.misses.length/r.hits*100
+      btn.innerHTML=`<span><i style="height:${widthA}%"></i><i style="height:${widthB}%"></i></span>${r.hold}`
+      btn.onclick=()=>update({...params,holdSamples:r.hold})
+      bars.append(btn)
+    }
+  }
+  rows.forEach((r,i)=>{
+    const btn=bars.children[i]
+    btn.setAttribute('aria-pressed',String(r.hold===hold))
+    btn.title=`N = ${r.hold} · ${nameA} ${r.falseAlarms.length}/${r.clears} · ${nameB} ${r.misses.length}/${r.hits}`
+    btn.setAttribute('aria-label',btn.title)
+  })
+  el('barKey').innerHTML=`<span>${nameA} %</span><span>${nameB} %</span>`
+  text('hold',tr('连续越阈 ','Persistence ')+hold+tr(' 点',' samples'))
+  el('rates').innerHTML=`<span>${nameA} <b>${choice.falseAlarms.length} / ${choice.clears}</b></span><span>${nameB} <b>${choice.misses.length} / ${choice.hits}</b></span>`
+  const prev=rows[hold-2]
+  if(prev){
+    const a=prev.falseAlarms.length-choice.falseAlarms.length
+    const b=choice.misses.length-prev.misses.length
+    text('tradeDetail',tr(`相较 ${hold-1} 点，减少 ${a} 次误报，新增 ${b} 次漏报。`,
+      `Compared with ${hold-1} samples, ${a} fewer false alarms and ${b} more misses.`))
+  } else text('tradeDetail',tr('单个样本越阈即报警。','A single high sample triggers the alarm.'))
+  const replay=el('replay')
+  replay.replaceChildren()
+  for(const [items,action] of [[choice.falseAlarms,tr('回放误报','Replay false alarm')],[choice.misses,tr('回放漏报','Replay miss')]]){
+    if(!items.length) continue
+    const row=items.find(item=>item.longest===hold-1)||items.find(item=>item.longest===hold)||items[0]
+    const btn=document.createElement('button')
+    btn.textContent=action+' ↗'
+    btn.onclick=()=>{
+      drive=row.drive
+      view='sensor'
+      detail=false
+      update({...DEFAULTS,dampingMilli:row.dampingMilli,voltagePct:row.voltagePct,holdSamples:hold})
+      const run=result[drive]
+      if (run.alarmUs===null && run.hitUs===null) throw Error('Expected a trip or stop')
+      range.value=Math.floor((run.alarmUs??run.samples.at(-1).us)/result.device.periodUs*128+1e-8)
+      paintTime()
+      el('time').focus({preventScroll:true})
+      document.querySelector('main').scrollIntoView()
+    }
+    replay.append(btn)
+  }
+}
+el('tripExport').onclick=()=>{
+  const rows=tradeRows.map(r=>[r.hold,r.falseAlarms.length,r.clears,r.misses.length,r.hits].join(','))
+  save('trips.csv',['hold_samples,false_alarms,no_stop_total,misses,stop_total',...rows].join('\r\n')+'\r\n','text/csv')
+}
 const classes=['#a4cac6','#ffb573','#809cbc','#c75640']
 function sweep(){
   const labels=[tr('均未触限','Neither'),tr('仅阶跃','Only step'),tr('仅斜坡','Only ramp'),tr('均触限','Both')]
@@ -886,7 +1042,7 @@ function save(name,body,type){
   setTimeout(()=>URL.revokeObjectURL(url),15000)
 }
 el('save').onclick=()=>save('settings.json',JSON.stringify(params,null,2)+'\n','application/json')
-el('export').onclick=()=>save('traces.csv',csv(result),'text/csv')
+el('export').onclick=()=>save((view==='travel'?'traces':view)+'.csv',csv(result,view),'text/csv')
 el('scanExport').onclick=()=>{
   const columns=Object.keys(STUDY.rows[0])
   save('grid.csv',[columns.join(','),...STUDY.rows.map(row=>columns.map(k=>row[k]??'').join(','))].join('\r\n')+'\r\n','text/csv')
@@ -941,6 +1097,7 @@ function language(){
   for(const [id,zh,en] of [['presets','实验预设','Presets'],['views','分析视图','View'],['drive','示意图跟踪','Follow drive'],
     ['time','时间游标','Time cursor'],['close','关闭','Close']])el(id).setAttribute('aria-label',tr(zh,en))
   sweep()
+  audit(params.holdSamples)
   paintControls()
   paintMetrics()
   draw()

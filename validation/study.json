@@ -62,7 +62,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 81,
@@ -70,7 +72,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 82,
@@ -78,7 +82,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 83,
@@ -86,7 +92,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 84,
@@ -94,7 +102,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 85,
@@ -102,7 +112,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 86,
@@ -110,7 +122,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 87,
@@ -118,7 +132,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": 6.874999999999999,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 2,
+      "rampLongest": 0
     },
     {
       "voltagePct": 88,
@@ -126,7 +142,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": 6.25,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 4,
+      "rampLongest": 0
     },
     {
       "voltagePct": 89,
@@ -134,7 +152,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": 6.25,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 6,
+      "rampLongest": 0
     },
     {
       "voltagePct": 90,
@@ -142,7 +162,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": 6.25,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 8,
+      "rampLongest": 0
     },
     {
       "voltagePct": 91,
@@ -150,7 +172,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": 5.625,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 10,
+      "rampLongest": 0
     },
     {
       "voltagePct": 92,
@@ -158,7 +182,9 @@
       "stepHitUs": 13.305283489398505,
       "rampHitUs": null,
       "stepAlarmUs": 5.625,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 14,
+      "rampLongest": 0
     },
     {
       "voltagePct": 93,
@@ -166,7 +192,9 @@
       "stepHitUs": 9.969233413744973,
       "rampHitUs": null,
       "stepAlarmUs": 5.625,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 8,
+      "rampLongest": 0
     },
     {
       "voltagePct": 94,
@@ -174,7 +202,9 @@
       "stepHitUs": 8.9399098846593,
       "rampHitUs": null,
       "stepAlarmUs": 5.625,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 7,
+      "rampLongest": 0
     },
     {
       "voltagePct": 95,
@@ -182,7 +212,9 @@
       "stepHitUs": 8.305243720269857,
       "rampHitUs": null,
       "stepAlarmUs": 5.625,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 6,
+      "rampLongest": 0
     },
     {
       "voltagePct": 96,
@@ -190,7 +222,9 @@
       "stepHitUs": 7.843159189366418,
       "rampHitUs": null,
       "stepAlarmUs": 5,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 6,
+      "rampLongest": 0
     },
     {
       "voltagePct": 97,
@@ -198,7 +232,9 @@
       "stepHitUs": 7.478691551179679,
       "rampHitUs": null,
       "stepAlarmUs": 5,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 5,
+      "rampLongest": 0
     },
     {
       "voltagePct": 98,
@@ -206,7 +242,9 @@
       "stepHitUs": 7.1772420293766,
       "rampHitUs": null,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 45.625
+      "rampAlarmUs": 45.625,
+      "stepLongest": 5,
+      "rampLongest": 8
     },
     {
       "voltagePct": 99,
@@ -214,7 +252,9 @@
       "stepHitUs": 6.9199410596476705,
       "rampHitUs": 51.676098980022125,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 44.375
+      "rampAlarmUs": 44.375,
+      "stepLongest": 5,
+      "rampLongest": 13
     },
     {
       "voltagePct": 100,
@@ -222,7 +262,9 @@
       "stepHitUs": 6.695346579034549,
       "rampHitUs": 48.691225919084786,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 43.75
+      "rampAlarmUs": 43.75,
+      "stepLongest": 4,
+      "rampLongest": 9
     },
     {
       "voltagePct": 101,
@@ -230,7 +272,9 @@
       "stepHitUs": 6.495988403131606,
       "rampHitUs": 47.2078334125797,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 43.125
+      "rampAlarmUs": 43.125,
+      "stepLongest": 4,
+      "rampLongest": 8
     },
     {
       "voltagePct": 102,
@@ -238,7 +282,9 @@
       "stepHitUs": 6.316715568867437,
       "rampHitUs": 46.183238284679646,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 42.5
+      "rampAlarmUs": 42.5,
+      "stepLongest": 4,
+      "rampLongest": 7
     },
     {
       "voltagePct": 103,
@@ -246,7 +292,9 @@
       "stepHitUs": 6.153823442433577,
       "rampHitUs": 45.384059104541166,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 41.875
+      "rampAlarmUs": 41.875,
+      "stepLongest": 3,
+      "rampLongest": 7
     },
     {
       "voltagePct": 104,
@@ -254,7 +302,9 @@
       "stepHitUs": 6.004556753003101,
       "rampHitUs": 44.71872385226334,
       "stepAlarmUs": 4.375,
-      "rampAlarmUs": 41.875
+      "rampAlarmUs": 41.875,
+      "stepLongest": 4,
+      "rampLongest": 6
     },
     {
       "voltagePct": 105,
@@ -262,7 +312,9 @@
       "stepHitUs": 5.8668095532001985,
       "rampHitUs": 44.14164995667505,
       "stepAlarmUs": 4.375,
-      "rampAlarmUs": 41.25
+      "rampAlarmUs": 41.25,
+      "stepLongest": 4,
+      "rampLongest": 6
     },
     {
       "voltagePct": 106,
@@ -270,7 +322,9 @@
       "stepHitUs": 5.7389351730418525,
       "rampHitUs": 43.626789718817065,
       "stepAlarmUs": 4.375,
-      "rampAlarmUs": 41.25
+      "rampAlarmUs": 41.25,
+      "stepLongest": 4,
+      "rampLongest": 5
     },
     {
       "voltagePct": 107,
@@ -278,7 +332,9 @@
       "stepHitUs": 5.619621122695833,
       "rampHitUs": 43.15783813066503,
       "stepAlarmUs": 4.375,
-      "rampAlarmUs": 40.625
+      "rampAlarmUs": 40.625,
+      "stepLongest": 3,
+      "rampLongest": 6
     },
     {
       "voltagePct": 108,
@@ -286,7 +342,9 @@
       "stepHitUs": 5.507803948553942,
       "rampHitUs": 42.72390629590092,
       "stepAlarmUs": 4.375,
-      "rampAlarmUs": 40
+      "rampAlarmUs": 40,
+      "stepLongest": 3,
+      "rampLongest": 6
     },
     {
       "voltagePct": 109,
@@ -294,7 +352,9 @@
       "stepHitUs": 5.402609593101317,
       "rampHitUs": 42.317364471872736,
       "stepAlarmUs": 4.375,
-      "rampAlarmUs": 40
+      "rampAlarmUs": 40,
+      "stepLongest": 3,
+      "rampLongest": 5
     },
     {
       "voltagePct": 110,
@@ -302,7 +362,9 @@
       "stepHitUs": 5.303310738270284,
       "rampHitUs": 41.93266716963307,
       "stepAlarmUs": 4.375,
-      "rampAlarmUs": 39.375
+      "rampAlarmUs": 39.375,
+      "stepLongest": 3,
+      "rampLongest": 6
     },
     {
       "voltagePct": 80,
@@ -310,7 +372,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 81,
@@ -318,7 +382,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 82,
@@ -326,7 +392,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 83,
@@ -334,7 +402,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 84,
@@ -342,7 +412,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 85,
@@ -350,7 +422,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 86,
@@ -358,7 +432,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 87,
@@ -366,7 +442,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 88,
@@ -374,7 +452,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": 6.874999999999999,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 3,
+      "rampLongest": 0
     },
     {
       "voltagePct": 89,
@@ -382,7 +462,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": 6.25,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 5,
+      "rampLongest": 0
     },
     {
       "voltagePct": 90,
@@ -390,7 +472,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": 6.25,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 6,
+      "rampLongest": 0
     },
     {
       "voltagePct": 91,
@@ -398,7 +482,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": 5.625,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 9,
+      "rampLongest": 0
     },
     {
       "voltagePct": 92,
@@ -406,7 +492,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": 5.625,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 13,
+      "rampLongest": 0
     },
     {
       "voltagePct": 93,
@@ -414,7 +502,9 @@
       "stepHitUs": 10.765746088362675,
       "rampHitUs": null,
       "stepAlarmUs": 5.625,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 10,
+      "rampLongest": 0
     },
     {
       "voltagePct": 94,
@@ -422,7 +512,9 @@
       "stepHitUs": 9.359625428621712,
       "rampHitUs": null,
       "stepAlarmUs": 5.625,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 7,
+      "rampLongest": 0
     },
     {
       "voltagePct": 95,
@@ -430,7 +522,9 @@
       "stepHitUs": 8.599748878928326,
       "rampHitUs": null,
       "stepAlarmUs": 5.625,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 6,
+      "rampLongest": 0
     },
     {
       "voltagePct": 96,
@@ -438,7 +532,9 @@
       "stepHitUs": 8.07347373763207,
       "rampHitUs": null,
       "stepAlarmUs": 5,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 6,
+      "rampLongest": 0
     },
     {
       "voltagePct": 97,
@@ -446,7 +542,9 @@
       "stepHitUs": 7.669385824448511,
       "rampHitUs": null,
       "stepAlarmUs": 5,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 6,
+      "rampLongest": 0
     },
     {
       "voltagePct": 98,
@@ -454,7 +552,9 @@
       "stepHitUs": 7.340778464907203,
       "rampHitUs": null,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 46.25
+      "rampAlarmUs": 46.25,
+      "stepLongest": 5,
+      "rampLongest": 6
     },
     {
       "voltagePct": 99,
@@ -462,7 +562,9 @@
       "stepHitUs": 7.0635608649644155,
       "rampHitUs": 52.46371758115572,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 44.375
+      "rampAlarmUs": 44.375,
+      "stepLongest": 5,
+      "rampLongest": 14
     },
     {
       "voltagePct": 100,
@@ -470,7 +572,9 @@
       "stepHitUs": 6.823654759308796,
       "rampHitUs": 49.01463383801399,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 43.75
+      "rampAlarmUs": 43.75,
+      "stepLongest": 4,
+      "rampLongest": 10
     },
     {
       "voltagePct": 101,
@@ -478,7 +582,9 @@
       "stepHitUs": 6.6121087046497,
       "rampHitUs": 47.4274172051463,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 43.125
+      "rampAlarmUs": 43.125,
+      "stepLongest": 4,
+      "rampLongest": 8
     },
     {
       "voltagePct": 102,
@@ -486,7 +592,9 @@
       "stepHitUs": 6.4228722313117705,
       "rampHitUs": 46.35448581346566,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 42.5
+      "rampAlarmUs": 42.5,
+      "stepLongest": 4,
+      "rampLongest": 8
     },
     {
       "voltagePct": 103,
@@ -494,7 +602,9 @@
       "stepHitUs": 6.251661196851046,
       "rampHitUs": 45.52684856124643,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 42.5
+      "rampAlarmUs": 42.5,
+      "stepLongest": 4,
+      "rampLongest": 6
     },
     {
       "voltagePct": 104,
@@ -502,7 +612,9 @@
       "stepHitUs": 6.095329192000065,
       "rampHitUs": 44.84269301023488,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 41.875
+      "rampAlarmUs": 41.875,
+      "stepLongest": 3,
+      "rampLongest": 6
     },
     {
       "voltagePct": 105,
@@ -510,7 +622,9 @@
       "stepHitUs": 5.951496116217356,
       "rampHitUs": 44.25230716668693,
       "stepAlarmUs": 4.375,
-      "rampAlarmUs": 41.25
+      "rampAlarmUs": 41.25,
+      "stepLongest": 4,
+      "rampLongest": 6
     },
     {
       "voltagePct": 106,
@@ -518,7 +632,9 @@
       "stepHitUs": 5.818317115338232,
       "rampHitUs": 43.72763192251739,
       "stepAlarmUs": 4.375,
-      "rampAlarmUs": 41.25
+      "rampAlarmUs": 41.25,
+      "stepLongest": 4,
+      "rampLongest": 5
     },
     {
       "voltagePct": 107,
@@ -526,7 +642,9 @@
       "stepHitUs": 5.694332593882052,
       "rampHitUs": 43.251254015065406,
       "stepAlarmUs": 4.375,
-      "rampAlarmUs": 40.625
+      "rampAlarmUs": 40.625,
+      "stepLongest": 4,
+      "rampLongest": 6
     },
     {
       "voltagePct": 108,
@@ -534,7 +652,9 @@
       "stepHitUs": 5.578367478512405,
       "rampHitUs": 42.81161771450968,
       "stepAlarmUs": 4.375,
-      "rampAlarmUs": 40.625
+      "rampAlarmUs": 40.625,
+      "stepLongest": 3,
+      "rampLongest": 5
     },
     {
       "voltagePct": 109,
@@ -542,7 +662,9 @@
       "stepHitUs": 5.469461400694513,
       "rampHitUs": 42.40066401045766,
       "stepAlarmUs": 4.375,
-      "rampAlarmUs": 40
+      "rampAlarmUs": 40,
+      "stepLongest": 3,
+      "rampLongest": 5
     },
     {
       "voltagePct": 110,
@@ -550,7 +672,9 @@
       "stepHitUs": 5.366819089116177,
       "rampHitUs": 42.01255560763173,
       "stepAlarmUs": 4.375,
-      "rampAlarmUs": 39.375
+      "rampAlarmUs": 39.375,
+      "stepLongest": 3,
+      "rampLongest": 6
     },
     {
       "voltagePct": 80,
@@ -558,7 +682,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 81,
@@ -566,7 +692,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 82,
@@ -574,7 +702,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 83,
@@ -582,7 +712,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 84,
@@ -590,7 +722,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 85,
@@ -598,7 +732,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 86,
@@ -606,7 +742,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 87,
@@ -614,7 +752,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 88,
@@ -622,7 +762,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 1,
+      "rampLongest": 0
     },
     {
       "voltagePct": 89,
@@ -630,7 +772,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": 6.874999999999999,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 3,
+      "rampLongest": 0
     },
     {
       "voltagePct": 90,
@@ -638,7 +782,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": 6.25,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 6,
+      "rampLongest": 0
     },
     {
       "voltagePct": 91,
@@ -646,7 +792,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": 6.25,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 7,
+      "rampLongest": 0
     },
     {
       "voltagePct": 92,
@@ -654,7 +802,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": 5.625,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 10,
+      "rampLongest": 0
     },
     {
       "voltagePct": 93,
@@ -662,7 +812,9 @@
       "stepHitUs": 13.342418435765923,
       "rampHitUs": null,
       "stepAlarmUs": 5.625,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 14,
+      "rampLongest": 0
     },
     {
       "voltagePct": 94,
@@ -670,7 +822,9 @@
       "stepHitUs": 10.174717899165273,
       "rampHitUs": null,
       "stepAlarmUs": 5.625,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 9,
+      "rampLongest": 0
     },
     {
       "voltagePct": 95,
@@ -678,7 +832,9 @@
       "stepHitUs": 9.117401144202972,
       "rampHitUs": null,
       "stepAlarmUs": 5.625,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 7,
+      "rampLongest": 0
     },
     {
       "voltagePct": 96,
@@ -686,7 +842,9 @@
       "stepHitUs": 8.461213483628855,
       "rampHitUs": null,
       "stepAlarmUs": 5.625,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 6,
+      "rampLongest": 0
     },
     {
       "voltagePct": 97,
@@ -694,7 +852,9 @@
       "stepHitUs": 7.982817073992408,
       "rampHitUs": null,
       "stepAlarmUs": 5,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 6,
+      "rampLongest": 0
     },
     {
       "voltagePct": 98,
@@ -702,7 +862,9 @@
       "stepHitUs": 7.605506333109133,
       "rampHitUs": null,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 46.875
+      "rampAlarmUs": 46.875,
+      "stepLongest": 6,
+      "rampLongest": 3
     },
     {
       "voltagePct": 99,
@@ -710,7 +872,9 @@
       "stepHitUs": 7.293611185757811,
       "rampHitUs": 53.98865751022328,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 45
+      "rampAlarmUs": 45,
+      "stepLongest": 5,
+      "rampLongest": 16
     },
     {
       "voltagePct": 100,
@@ -718,7 +882,9 @@
       "stepHitUs": 7.027597937942005,
       "rampHitUs": 49.534736180970924,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 43.75
+      "rampAlarmUs": 43.75,
+      "stepLongest": 5,
+      "rampLongest": 11
     },
     {
       "voltagePct": 101,
@@ -726,7 +892,9 @@
       "stepHitUs": 6.795592752668824,
       "rampHitUs": 47.77066449730455,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 43.125
+      "rampAlarmUs": 43.125,
+      "stepLongest": 4,
+      "rampLongest": 9
     },
     {
       "voltagePct": 102,
@@ -734,7 +902,9 @@
       "stepHitUs": 6.589831621180053,
       "rampHitUs": 46.61917261615031,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 42.5
+      "rampAlarmUs": 42.5,
+      "stepLongest": 4,
+      "rampLongest": 8
     },
     {
       "voltagePct": 103,
@@ -742,7 +912,9 @@
       "stepHitUs": 6.404955762117482,
       "rampHitUs": 45.74623572066599,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 42.5
+      "rampAlarmUs": 42.5,
+      "stepLongest": 4,
+      "rampLongest": 7
     },
     {
       "voltagePct": 104,
@@ -750,7 +922,9 @@
       "stepHitUs": 6.237108703539036,
       "rampHitUs": 45.03246571096781,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 41.875
+      "rampAlarmUs": 41.875,
+      "stepLongest": 3,
+      "rampLongest": 7
     },
     {
       "voltagePct": 105,
@@ -758,7 +932,9 @@
       "stepHitUs": 6.083421229318446,
       "rampHitUs": 44.421275673731486,
       "stepAlarmUs": 4.375,
-      "rampAlarmUs": 41.25
+      "rampAlarmUs": 41.25,
+      "stepLongest": 4,
+      "rampLongest": 7
     },
     {
       "voltagePct": 106,
@@ -766,7 +942,9 @@
       "stepHitUs": 5.941699871059427,
       "rampHitUs": 43.88131930167589,
       "stepAlarmUs": 4.375,
-      "rampAlarmUs": 41.25
+      "rampAlarmUs": 41.25,
+      "stepLongest": 4,
+      "rampLongest": 6
     },
     {
       "voltagePct": 107,
@@ -774,7 +952,9 @@
       "stepHitUs": 5.810229428620914,
       "rampHitUs": 43.39339521567041,
       "stepAlarmUs": 4.375,
-      "rampAlarmUs": 40.625
+      "rampAlarmUs": 40.625,
+      "stepLongest": 4,
+      "rampLongest": 6
     },
     {
       "voltagePct": 108,
@@ -782,7 +962,9 @@
       "stepHitUs": 5.687642858298432,
       "rampHitUs": 42.94488206269051,
       "stepAlarmUs": 4.375,
-      "rampAlarmUs": 40.625
+      "rampAlarmUs": 40.625,
+      "stepLongest": 4,
+      "rampLongest": 5
     },
     {
       "voltagePct": 109,
@@ -790,7 +972,9 @@
       "stepHitUs": 5.572832594360477,
       "rampHitUs": 42.52704037140745,
       "stepAlarmUs": 4.375,
-      "rampAlarmUs": 40
+      "rampAlarmUs": 40,
+      "stepLongest": 3,
+      "rampLongest": 6
     },
     {
       "voltagePct": 110,
@@ -798,7 +982,9 @@
       "stepHitUs": 5.464888521463536,
       "rampHitUs": 42.13357363525603,
       "stepAlarmUs": 4.375,
-      "rampAlarmUs": 40
+      "rampAlarmUs": 40,
+      "stepLongest": 3,
+      "rampLongest": 5
     },
     {
       "voltagePct": 80,
@@ -806,7 +992,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 81,
@@ -814,7 +1002,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 82,
@@ -822,7 +1012,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 83,
@@ -830,7 +1022,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 84,
@@ -838,7 +1032,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 85,
@@ -846,7 +1042,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 86,
@@ -854,7 +1052,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 87,
@@ -862,7 +1062,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 88,
@@ -870,7 +1072,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 89,
@@ -878,7 +1082,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 90,
@@ -886,7 +1092,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": 6.874999999999999,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 3,
+      "rampLongest": 0
     },
     {
       "voltagePct": 91,
@@ -894,7 +1102,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": 6.25,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 6,
+      "rampLongest": 0
     },
     {
       "voltagePct": 92,
@@ -902,7 +1112,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": 6.25,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 7,
+      "rampLongest": 0
     },
     {
       "voltagePct": 93,
@@ -910,7 +1122,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": 6.25,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 10,
+      "rampLongest": 0
     },
     {
       "voltagePct": 94,
@@ -918,7 +1132,9 @@
       "stepHitUs": 13.060696368887934,
       "rampHitUs": null,
       "stepAlarmUs": 5.625,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 13,
+      "rampLongest": 0
     },
     {
       "voltagePct": 95,
@@ -926,7 +1142,9 @@
       "stepHitUs": 10.316623215440472,
       "rampHitUs": null,
       "stepAlarmUs": 5.625,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 9,
+      "rampLongest": 0
     },
     {
       "voltagePct": 96,
@@ -934,7 +1152,9 @@
       "stepHitUs": 9.263809148268079,
       "rampHitUs": null,
       "stepAlarmUs": 5.625,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 7,
+      "rampLongest": 0
     },
     {
       "voltagePct": 97,
@@ -942,7 +1162,9 @@
       "stepHitUs": 8.597877333879469,
       "rampHitUs": null,
       "stepAlarmUs": 5.625,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 6,
+      "rampLongest": 0
     },
     {
       "voltagePct": 98,
@@ -950,7 +1172,9 @@
       "stepHitUs": 8.109046047060815,
       "rampHitUs": null,
       "stepAlarmUs": 5.625,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 5,
+      "rampLongest": 0
     },
     {
       "voltagePct": 99,
@@ -958,7 +1182,9 @@
       "stepHitUs": 7.722334051588859,
       "rampHitUs": 59.447588931504356,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 45
+      "rampAlarmUs": 45,
+      "stepLongest": 6,
+      "rampLongest": 25
     },
     {
       "voltagePct": 100,
@@ -966,7 +1192,9 @@
       "stepHitUs": 7.4022152655578575,
       "rampHitUs": 50.51563700470382,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 44.375
+      "rampAlarmUs": 44.375,
+      "stepLongest": 5,
+      "rampLongest": 11
     },
     {
       "voltagePct": 101,
@@ -974,7 +1202,9 @@
       "stepHitUs": 7.129021954056043,
       "rampHitUs": 48.38451754682268,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 43.75
+      "rampAlarmUs": 43.75,
+      "stepLongest": 5,
+      "rampLongest": 9
     },
     {
       "voltagePct": 102,
@@ -982,7 +1212,9 @@
       "stepHitUs": 6.8907142676115996,
       "rampHitUs": 47.08310595396142,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 43.125
+      "rampAlarmUs": 43.125,
+      "stepLongest": 5,
+      "rampLongest": 8
     },
     {
       "voltagePct": 103,
@@ -990,7 +1222,9 @@
       "stepHitUs": 6.679381303011666,
       "rampHitUs": 46.12665667820977,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 42.5
+      "rampAlarmUs": 42.5,
+      "stepLongest": 4,
+      "rampLongest": 7
     },
     {
       "voltagePct": 104,
@@ -998,7 +1232,9 @@
       "stepHitUs": 6.489543722336464,
       "rampHitUs": 45.3592919952834,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 41.875
+      "rampAlarmUs": 41.875,
+      "stepLongest": 4,
+      "rampLongest": 7
     },
     {
       "voltagePct": 105,
@@ -1006,7 +1242,9 @@
       "stepHitUs": 6.317248104159319,
       "rampHitUs": 44.71085727106015,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 41.875
+      "rampAlarmUs": 41.875,
+      "stepLongest": 4,
+      "rampLongest": 6
     },
     {
       "voltagePct": 106,
@@ -1014,7 +1252,9 @@
       "stepHitUs": 6.159547329912698,
       "rampHitUs": 44.14371165465809,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 41.25
+      "rampAlarmUs": 41.25,
+      "stepLongest": 3,
+      "rampLongest": 6
     },
     {
       "voltagePct": 107,
@@ -1022,7 +1262,9 @@
       "stepHitUs": 6.014184997805501,
       "rampHitUs": 43.63529894585383,
       "stepAlarmUs": 4.375,
-      "rampAlarmUs": 41.25
+      "rampAlarmUs": 41.25,
+      "stepLongest": 4,
+      "rampLongest": 5
     },
     {
       "voltagePct": 108,
@@ -1030,7 +1272,9 @@
       "stepHitUs": 5.8793946711747935,
       "rampHitUs": 43.1710286506231,
       "stepAlarmUs": 4.375,
-      "rampAlarmUs": 40.625
+      "rampAlarmUs": 40.625,
+      "stepLongest": 4,
+      "rampLongest": 6
     },
     {
       "voltagePct": 109,
@@ -1038,7 +1282,9 @@
       "stepHitUs": 5.753767179616034,
       "rampHitUs": 42.74091921344734,
       "stepAlarmUs": 4.375,
-      "rampAlarmUs": 40
+      "rampAlarmUs": 40,
+      "stepLongest": 4,
+      "rampLongest": 6
     },
     {
       "voltagePct": 110,
@@ -1046,7 +1292,9 @@
       "stepHitUs": 5.636160084370374,
       "rampHitUs": 42.3378449315922,
       "stepAlarmUs": 4.375,
-      "rampAlarmUs": 40
+      "rampAlarmUs": 40,
+      "stepLongest": 4,
+      "rampLongest": 5
     },
     {
       "voltagePct": 80,
@@ -1054,7 +1302,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 81,
@@ -1062,7 +1312,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 82,
@@ -1070,7 +1322,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 83,
@@ -1078,7 +1332,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 84,
@@ -1086,7 +1342,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 85,
@@ -1094,7 +1352,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 86,
@@ -1102,7 +1362,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 87,
@@ -1110,7 +1372,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 88,
@@ -1118,7 +1382,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 89,
@@ -1126,7 +1392,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 90,
@@ -1134,7 +1402,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 91,
@@ -1142,7 +1412,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 92,
@@ -1150,7 +1422,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": 6.874999999999999,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 3,
+      "rampLongest": 0
     },
     {
       "voltagePct": 93,
@@ -1158,7 +1432,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": 6.874999999999999,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 5,
+      "rampLongest": 0
     },
     {
       "voltagePct": 94,
@@ -1166,7 +1442,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": 6.25,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 9,
+      "rampLongest": 0
     },
     {
       "voltagePct": 95,
@@ -1174,7 +1452,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": 6.25,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 14,
+      "rampLongest": 0
     },
     {
       "voltagePct": 96,
@@ -1182,7 +1462,9 @@
       "stepHitUs": 12.36070862057062,
       "rampHitUs": null,
       "stepAlarmUs": 6.25,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 11,
+      "rampLongest": 0
     },
     {
       "voltagePct": 97,
@@ -1190,7 +1472,9 @@
       "stepHitUs": 10.436450600639944,
       "rampHitUs": null,
       "stepAlarmUs": 5.625,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 9,
+      "rampLongest": 0
     },
     {
       "voltagePct": 98,
@@ -1198,7 +1482,9 @@
       "stepHitUs": 9.464326879615612,
       "rampHitUs": null,
       "stepAlarmUs": 5.625,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 8,
+      "rampLongest": 0
     },
     {
       "voltagePct": 99,
@@ -1206,7 +1492,9 @@
       "stepHitUs": 8.810656133314582,
       "rampHitUs": null,
       "stepAlarmUs": 5.625,
-      "rampAlarmUs": 46.25
+      "rampAlarmUs": 46.25,
+      "stepLongest": 7,
+      "rampLongest": 11
     },
     {
       "voltagePct": 100,
@@ -1214,7 +1502,9 @@
       "stepHitUs": 8.318145058634343,
       "rampHitUs": 53.10962938997477,
       "stepAlarmUs": 5.625,
-      "rampAlarmUs": 45
+      "rampAlarmUs": 45,
+      "stepLongest": 6,
+      "rampLongest": 14
     },
     {
       "voltagePct": 101,
@@ -1222,7 +1512,9 @@
       "stepHitUs": 7.923157335471557,
       "rampHitUs": 49.80351070450524,
       "stepAlarmUs": 5.625,
-      "rampAlarmUs": 43.75
+      "rampAlarmUs": 43.75,
+      "stepLongest": 5,
+      "rampLongest": 11
     },
     {
       "voltagePct": 102,
@@ -1230,7 +1522,9 @@
       "stepHitUs": 7.593581168619892,
       "rampHitUs": 48.10958197589457,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 43.125
+      "rampAlarmUs": 43.125,
+      "stepLongest": 6,
+      "rampLongest": 9
     },
     {
       "voltagePct": 103,
@@ -1238,7 +1532,9 @@
       "stepHitUs": 7.310941967794236,
       "rampHitUs": 46.94933719815225,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 43.125
+      "rampAlarmUs": 43.125,
+      "stepLongest": 5,
+      "rampLongest": 8
     },
     {
       "voltagePct": 104,
@@ -1246,7 +1542,9 @@
       "stepHitUs": 7.0636341694032,
       "rampHitUs": 46.05574638124182,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 42.5
+      "rampAlarmUs": 42.5,
+      "stepLongest": 5,
+      "rampLongest": 7
     },
     {
       "voltagePct": 105,
@@ -1254,7 +1552,9 @@
       "stepHitUs": 6.843890223675259,
       "rampHitUs": 45.32135487865531,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 41.875
+      "rampAlarmUs": 41.875,
+      "stepLongest": 4,
+      "rampLongest": 7
     },
     {
       "voltagePct": 106,
@@ -1262,7 +1562,9 @@
       "stepHitUs": 6.646255719172701,
       "rampHitUs": 44.69219131881658,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 41.875
+      "rampAlarmUs": 41.875,
+      "stepLongest": 4,
+      "rampLongest": 6
     },
     {
       "voltagePct": 107,
@@ -1270,7 +1572,9 @@
       "stepHitUs": 6.466753527066942,
       "rampHitUs": 44.13732133610125,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 41.25
+      "rampAlarmUs": 41.25,
+      "stepLongest": 4,
+      "rampLongest": 6
     },
     {
       "voltagePct": 108,
@@ -1278,7 +1582,9 @@
       "stepHitUs": 6.3023942264428,
       "rampHitUs": 43.637370909204655,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 40.625
+      "rampAlarmUs": 40.625,
+      "stepLongest": 4,
+      "rampLongest": 6
     },
     {
       "voltagePct": 109,
@@ -1286,7 +1592,9 @@
       "stepHitUs": 6.150873874454987,
       "rampHitUs": 43.179405872641894,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 40.625
+      "rampAlarmUs": 40.625,
+      "stepLongest": 3,
+      "rampLongest": 6
     },
     {
       "voltagePct": 110,
@@ -1294,7 +1602,9 @@
       "stepHitUs": 6.010379094438463,
       "rampHitUs": 42.75436521698367,
       "stepAlarmUs": 4.375,
-      "rampAlarmUs": 40
+      "rampAlarmUs": 40,
+      "stepLongest": 4,
+      "rampLongest": 6
     },
     {
       "voltagePct": 80,
@@ -1302,7 +1612,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 81,
@@ -1310,7 +1622,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 82,
@@ -1318,7 +1632,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 83,
@@ -1326,7 +1642,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 84,
@@ -1334,7 +1652,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 85,
@@ -1342,7 +1662,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 86,
@@ -1350,7 +1672,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 87,
@@ -1358,7 +1682,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 88,
@@ -1366,7 +1692,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 89,
@@ -1374,7 +1702,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 90,
@@ -1382,7 +1712,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 91,
@@ -1390,7 +1722,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 92,
@@ -1398,7 +1732,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 93,
@@ -1406,7 +1742,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 94,
@@ -1414,7 +1752,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 95,
@@ -1422,7 +1762,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": null,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 0,
+      "rampLongest": 0
     },
     {
       "voltagePct": 96,
@@ -1430,7 +1772,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": 7.5,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 5,
+      "rampLongest": 0
     },
     {
       "voltagePct": 97,
@@ -1438,7 +1782,9 @@
       "stepHitUs": null,
       "rampHitUs": null,
       "stepAlarmUs": 6.874999999999999,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 10,
+      "rampLongest": 0
     },
     {
       "voltagePct": 98,
@@ -1446,7 +1792,9 @@
       "stepHitUs": 20.395666631405902,
       "rampHitUs": null,
       "stepAlarmUs": 6.874999999999999,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 23,
+      "rampLongest": 0
     },
     {
       "voltagePct": 99,
@@ -1454,7 +1802,9 @@
       "stepHitUs": 13.164564371204506,
       "rampHitUs": null,
       "stepAlarmUs": 6.25,
-      "rampAlarmUs": null
+      "rampAlarmUs": null,
+      "stepLongest": 13,
+      "rampLongest": 0
     },
     {
       "voltagePct": 100,
@@ -1462,7 +1812,9 @@
       "stepHitUs": 11.361031014697573,
       "rampHitUs": 65.59500402747858,
       "stepAlarmUs": 6.25,
-      "rampAlarmUs": 46.875
+      "rampAlarmUs": 46.875,
+      "stepLongest": 10,
+      "rampLongest": 31
     },
     {
       "voltagePct": 101,
@@ -1470,7 +1822,9 @@
       "stepHitUs": 10.314976578067103,
       "rampHitUs": 53.70292733589963,
       "stepAlarmUs": 6.25,
-      "rampAlarmUs": 45.625
+      "rampAlarmUs": 45.625,
+      "stepLongest": 8,
+      "rampLongest": 14
     },
     {
       "voltagePct": 102,
@@ -1478,7 +1832,9 @@
       "stepHitUs": 9.583254121374695,
       "rampHitUs": 50.651280668219556,
       "stepAlarmUs": 5.625,
-      "rampAlarmUs": 44.375
+      "rampAlarmUs": 44.375,
+      "stepLongest": 8,
+      "rampLongest": 12
     },
     {
       "voltagePct": 103,
@@ -1486,7 +1842,9 @@
       "stepHitUs": 9.023271680046605,
       "rampHitUs": 48.88830606229192,
       "stepAlarmUs": 5.625,
-      "rampAlarmUs": 43.75
+      "rampAlarmUs": 43.75,
+      "stepLongest": 7,
+      "rampLongest": 10
     },
     {
       "voltagePct": 104,
@@ -1494,7 +1852,9 @@
       "stepHitUs": 8.571236927374459,
       "rampHitUs": 47.646979963987235,
       "stepAlarmUs": 5.625,
-      "rampAlarmUs": 43.125
+      "rampAlarmUs": 43.125,
+      "stepLongest": 6,
+      "rampLongest": 9
     },
     {
       "voltagePct": 105,
@@ -1502,7 +1862,9 @@
       "stepHitUs": 8.193179631818737,
       "rampHitUs": 46.68486301737488,
       "stepAlarmUs": 5.625,
-      "rampAlarmUs": 42.5
+      "rampAlarmUs": 42.5,
+      "stepLongest": 6,
+      "rampLongest": 8
     },
     {
       "voltagePct": 106,
@@ -1510,7 +1872,9 @@
       "stepHitUs": 7.8689020533778375,
       "rampHitUs": 45.895097350239666,
       "stepAlarmUs": 5.625,
-      "rampAlarmUs": 42.5
+      "rampAlarmUs": 42.5,
+      "stepLongest": 5,
+      "rampLongest": 7
     },
     {
       "voltagePct": 107,
@@ -1518,7 +1882,9 @@
       "stepHitUs": 7.585437992234461,
       "rampHitUs": 45.22144208032529,
       "stepAlarmUs": 5.625,
-      "rampAlarmUs": 41.875
+      "rampAlarmUs": 41.875,
+      "stepLongest": 5,
+      "rampLongest": 7
     },
     {
       "voltagePct": 108,
@@ -1526,7 +1892,9 @@
       "stepHitUs": 7.333978334773121,
       "rampHitUs": 44.63076443643331,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 41.25
+      "rampAlarmUs": 41.25,
+      "stepLongest": 5,
+      "rampLongest": 7
     },
     {
       "voltagePct": 109,
@@ -1534,7 +1902,9 @@
       "stepHitUs": 7.108271051432667,
       "rampHitUs": 44.10194844025,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 41.25
+      "rampAlarmUs": 41.25,
+      "stepLongest": 5,
+      "rampLongest": 6
     },
     {
       "voltagePct": 110,
@@ -1542,7 +1912,9 @@
       "stepHitUs": 6.903722042593472,
       "rampHitUs": 43.620730535606924,
       "stepAlarmUs": 5,
-      "rampAlarmUs": 40.625
+      "rampAlarmUs": 40.625,
+      "stepLongest": 5,
+      "rampLongest": 6
     }
   ]
 }

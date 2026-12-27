@@ -3,6 +3,9 @@ const fmt=(x,n=2)=>x.toFixed(n)
 let english=new URLSearchParams(location.search).get('lang')==='en'
 const tr=(zh,en)=>english?en:zh
 const strings={
+  trials:['条轨迹','traces'],trade:['多等一个采样点，报警更可靠吗？','Does waiting one more sample help?'],
+  tradeNote:['将上表两种驱动的 372 条轨迹分别送入报警器。选择连续越阈点数，对照 12 个周期内的误报和漏报。分母分别为未触限和已触限的轨迹数。','Replay both drives from the fixed grid. Choose the required streak. False alarms are counted among traces without a stop, misses among traces reaching the stop within twelve cycles.'],
+  tripFile:['报警 CSV','Trip CSV'],
   type:['01 / 微机电系统 · 数值仿真','01 / MEMS · Numerical simulation'],
   title:['静电拉入与电容读出','Pull-in and capacitive sensing'],
   guide:['模型说明','Model'], export:['导出 CSV','Export CSV'],
@@ -104,15 +107,16 @@ function paintMetrics(){
   }else if(view==='sensor'){
     metrics=alert(tr('阶跃报警','Step trip'),a.alarmUs)+alert(tr('斜坡报警','Ramp trip'),b.alarmUs)+
       value(tr('初始电容','Rest capacitance'),fmt(d.c0fF),'fF')+value(tr('报警门槛','Trip level'),fmt(1.5*d.c0fF),'fF')
-    const falseAlarm=[a,b].some(q=>q.alarmUs!==null&&q.hitUs===null)
-    const missed=[a,b].some(q=>q.alarmUs===null&&q.hitUs!==null)
-    title=falseAlarm?tr('报警后仍有轨迹没有触及限位','A trip occurred without reaching the stop'):
-      missed?tr('有轨迹先碰到限位，报警器没来得及动作','A trajectory reached the stop before a trip'):
-      tr('观测窗口内，报警与触限分类一致','Trip and stop classifications agree in this window')
+    const verdict=run=>{
+      if(run.hitUs===null) return run.alarmUs===null?tr('未触限且未报警','no stop or trip'):tr('误报','false alarm')
+      return run.alarmUs===null?tr('漏报','miss'):tr('触限前报警','trip before stop')
+    }
+    title=tr('阶跃','Step')+' · '+verdict(a)+'　 /　 '+tr('斜坡','Ramp')+' · '+verdict(b)
     note=tr('每周期采样 16 次，将 C/C₀ 乘 1024 四舍五入。读数连续达到 1536 才锁存报警。圆点标出首次报警，曲线在最后一个真实采样点终止。','Each cycle has 16 samples. Round 1024 C/C₀ to the nearest integer. A run of codes ≥ 1536 latches the alarm. Markers show first trips. Traces end at the last sampled value.')
   }else{
     metrics=event(tr('阶跃触限','Step stop'),a.hitUs)+event(tr('斜坡触限','Ramp stop'),b.hitUs)+
-      value(tr('阶跃峰值','Step peak'),fmt(a.peak*100),'% g')+value(tr('斜坡峰值','Ramp peak'),fmt(b.peak*100),'% g','clear')
+      value(tr('阶跃峰值','Step peak'),fmt(a.peak*100),'% g',a.hitUs===null?'clear':'warn')+
+      value(tr('斜坡峰值','Ramp peak'),fmt(b.peak*100),'% g',b.hitUs===null?'clear':'warn')
     const both=a.hitUs!==null&&b.hitUs!==null, neither=a.hitUs===null&&b.hitUs===null
     title=both?tr('两条轨迹都触及机械限位','Both drives reach the mechanical stop'):
       neither?tr('两条轨迹在观测窗口内均未触限','Neither drive reaches the stop in this window'):
@@ -148,6 +152,7 @@ function paintTime(){
 function draw(){
   select('views',view)
   select('drive',drive)
+  el('export').title=tr('导出当前视图 · ','Export current view · ')+tr(...names[view])
   el('zoom').hidden=view==='branch'
   text('zoom',detail?tr('全程','Full'):tr('前 2T','2T zoom'))
   chart=plot(result,view,detail)
@@ -170,6 +175,7 @@ function update(next,initial=false){
   text('feedback','')
   paintControls()
   paintMetrics()
+  audit(params.holdSamples)
   draw()
 }
 function preset(p,sensor=false){

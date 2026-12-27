@@ -20,7 +20,9 @@ function plot(result, view, detail) {
   const d=result.device, branch=view==='branch', adc=view==='sensor'
   const total=(detail?2:PERIODS)*d.periodUs
   const width=branch?1.25*d.vpi:total
-  const max=adc?5:0.8
+  const peak=adc?Math.max(...[result.step,result.ramp].flatMap(run=>
+    run.samples.filter(q=>q.us<=total+1e-8).map(q=>q.code/1024))):0
+  const max=adc?Math.min(5,Math.max(2,Math.ceil(peak*1.04))):0.8
   const X=x=>l+x/width*(r-l), Y=y=>b-(b-top)*y/max
   const v=(n)=>n.toFixed(2)
   const s=[]
@@ -51,7 +53,7 @@ function plot(result, view, detail) {
     const precision=width<0.2?3:width<2?2:width<12?2:1
     label(X(x),b+19,String(+x.toFixed(precision)),i===nx?'end':i===0?'start':'middle')
   }
-  for(let i=0,n=adc?5:4;i<=n;i++){
+  for(let i=0,n=adc?max:4;i<=n;i++){
     const y=max*i/n
     line(l,Y(y),r,Y(y),'#254051')
     label(l-8,Y(y)+4,String(Math.round(adc?y:y*100)),'end')

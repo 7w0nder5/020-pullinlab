@@ -128,3 +128,25 @@ dialog code{display:block;white-space:pre-wrap;font:14px/1.8 var(--mono);padding
 #zoom{padding:3px 8px;border:1px solid #385566;font:600 12px var(--mono);color:#c3d8de;min-height:26px;white-space:nowrap}
 #zoom:hover{background:#204456}
 @media(max-width:435px){.view-row .tabs button{font-size:12px;padding-inline:3px}.view-row .tabs{gap:5px}#zoom{font-size:11px;padding:2px 4px}}
+#tripExport{border:1px solid #c6d4d6;font-size:13px;white-space:nowrap}
+.decision{margin-top:20px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(275px,1fr);align-items:center;gap:26px}
+#bars{display:grid;grid-template-columns:repeat(16,1fr);border-bottom:1px solid #c7d8db;gap:2px}
+#bars button{padding:4px 0;font:13px var(--mono);border:1px solid transparent}
+#bars button[aria-pressed=true]{border-color:#519d99;background:#e3f6f2;color:var(--ink)}
+#bars button span{display:flex;align-items:end;height:135px;gap:1px;justify-content:center;margin-bottom:5px;background:linear-gradient(to top,#b9c8c9 1px,transparent 1px);background-size:100% 25%}
+#bars button i{width:30%;background:#008b80}
+#bars button i+i{background:#e68139}
+#barKey,#rates,#replay{display:flex;align-items:center;gap:17px;flex-wrap:wrap}
+#barKey{margin-top:10px;justify-content:center;font-size:13px}
+#barKey span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;background:#008b80}
+#barKey span+span:before{background:#e68139}
+.inspect{border-radius:11px;background:#f1f6f5;padding:18px 20px}
+.inspect h3{margin:0 0 9px;font-size:16px}
+#rates{gap:22px;font-size:13px;color:#445c69}
+#rates b{display:block;font:600 17px var(--mono);color:var(--ink)}
+#replay{gap:8px}
+#replay button{color:var(--teal);padding:6px 3px;font-size:13px}
+@media(max-width:780px){.decision{display:block}.inspect{margin-top:15px}#bars button{font-size:11px}#bars{gap:0}.inspect{padding:13px}}
+.barplot{display:grid;grid-template-columns:36px minmax(0,1fr);gap:3px}
+.scale{height:146px;display:flex;flex-direction:column;justify-content:space-between;align-items:end;color:var(--muted);font:11px/11px var(--mono)}
+@media(max-width:480px){.barplot{grid-template-columns:28px minmax(0,1fr)}.scale{font-size:10px}}

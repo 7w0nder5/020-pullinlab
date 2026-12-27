@@ -1,0 +1,5 @@
+read_verilog -sv rtl/cap_trip.sv
+synth -top cap_trip
+check -assert
+write_verilog -noattr out/trip_netlist.v
+stat

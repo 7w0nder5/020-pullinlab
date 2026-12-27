@@ -1,0 +1,4 @@
+read_verilog -sv rtl/cap_trip.sv
+synth_ice40 -top cap_trip -json out/trip_ice40.json
+check -assert
+stat

@@ -81,17 +81,48 @@ export function equilibria(pct) {
   return [bisect(0, 1 / 3, true), bisect(1 / 3, 1, false)]
 }
 export function monitor(samples, hold) {
-  if (!Number.isInteger(hold) || hold < 1 || hold > 16) throw new RangeError('Invalid holdSamples')
-  let count = 0, alarmUs = null
-  const readings = samples.map(({us, u}) => {
+  const codes = samples.map(({us, u}) => {
     if (!Number.isFinite(us) || us < 0 || !Number.isFinite(u) || u >= 1)
       throw new RangeError('Invalid sensor reading')
     const code = Math.min(8191, Math.max(0, Math.round(1024 / (1 - u))))
-    count = code >= TRIP_CODE ? Math.min(hold, count + 1) : 0
+    return {us, code}
+  })
+  return replayCodes(codes, hold)
+}
+
+export function replayCodes(samples, hold) {
+  if (!Number.isInteger(hold) || hold < 1 || hold > 16) throw new RangeError('Invalid holdSamples')
+  let streak = 0, longest = 0, alarmUs = null, previous = -1
+  const readings = samples.map(({us,code}) => {
+    if (!Number.isFinite(us) || us < 0 || us <= previous || !Number.isInteger(code) || code < 0 || code > 8191)
+      throw new RangeError('Invalid clock or sample code')
+    previous = us
+    streak = code >= TRIP_CODE ? streak + 1 : 0
+    longest = Math.max(longest, streak)
+    const count = Math.min(streak,hold)
     if (count === hold && alarmUs === null) alarmUs = us
     return { us, code, count, alarm: alarmUs !== null }
   })
-  return { samples: readings, alarmUs }
+  return { samples: readings, alarmUs, longest }
+}
+
+export function tripAudit(rows, hold) {
+  if (!Number.isInteger(hold) || hold < 1 || hold > 16) throw new RangeError('Invalid holdSamples')
+  const falseAlarms = [], misses = []
+  let hits = 0, clears = 0
+  for (const row of rows) for (const drive of ['step','ramp']) {
+    const hit = row[drive+'HitUs'] !== null, longest = row[drive+'Longest']
+    if (!Number.isInteger(longest) || longest < 0) throw new Error('Invalid streak')
+    const example = {voltagePct:row.voltagePct, dampingMilli:row.dampingMilli, drive, longest}
+    if (hit) {
+      hits++
+      if (longest < hold) misses.push(example)
+    } else {
+      clears++
+      if (longest >= hold) falseAlarms.push(example)
+    }
+  }
+  return {hold, hits, clears, falseAlarms, misses}
 }
 
 // One fourth-order Runge-Kutta step, with work and dissipation evaluated at
@@ -154,8 +185,7 @@ export function simulate(config, drive, resolution = 512) {
     peak = Math.max(peak, y[0])
     if ((i+1) % (resolution / 128) === 0) record((i + 1)*h, (i+1) % (resolution/SAMPLE_RATE) === 0)
   }
-  const {samples, alarmUs} = monitor(readings, d.holdSamples)
-  return {drive, hitUs, peak, alarmUs, samples, points, largestResidual}
+  return {drive, hitUs, peak, ...monitor(readings, d.holdSamples), points, largestResidual}
 }
 export function experiment(config, resolution = 512) {
   const d = device(config)
@@ -165,7 +195,7 @@ export function experiment(config, resolution = 512) {
 export function summary(result) {
   const brief = r => ({
     hitUs: r.hitUs, peakGapFraction: r.peak, alarmUs: r.alarmUs,
-    sampleCount: r.samples.length, peakCapacitanceFf: capacitance(result.device, r.peak),
+    sampleCount: r.samples.length, longestStreak: r.longest, peakCapacitanceFf: capacitance(result.device, r.peak),
     maxDimensionlessEnergyResidual: r.largestResidual
   })
   const d = result.device
@@ -175,7 +205,28 @@ export function summary(result) {
           observationUs: PERIODS*d.periodUs, stopFraction: STOP,
           equilibria: result.roots, step: brief(result.step), ramp: brief(result.ramp)}
 }
-export function csv(result) {
+export function csv(result, view = 'travel') {
+  if (view === 'sensor') {
+    const rows = ['drive,time_us,code_C_over_C0_Q10,hold_samples,consecutive_saturated,latched,first_alarm']
+    for (const r of [result.step,result.ramp]) for (const p of r.samples) {
+      rows.push([r.drive,p.us,p.code,result.device.holdSamples,p.count,Number(p.alarm),Number(r.alarmUs===p.us)].join(','))
+    }
+    return rows.join('\r\n') + '\r\n'
+  }
+  if (view === 'branch') {
+    const rows = ['voltage_pct,voltage_V,selected,kind,x_over_gap,displacement_um,inside_stop,curvature_over_k,potential_pJ']
+    const d = result.device
+    for(let pct=0;pct<=125;pct++) {
+      const roots=equilibria(pct)
+      const prefix=[pct,d.vpi*pct/100,Number(d.voltagePct===pct)]
+      if(!roots.length)rows.push([...prefix,'none','','','','',''].join(','))
+      for (const r of roots) {
+        rows.push([...prefix,r.kind,r.u,r.u*d.gapUm,Number(r.u<=STOP),r.curvature,r.energy*d.energyPJ].join(','))
+      }
+    }
+    return rows.join('\r\n') + '\r\n'
+  }
+  if (view !== 'travel') throw new RangeError('Invalid CSV view')
   const rows = ['drive,time_us,voltage_V,x_over_gap,displacement_um,capacitance_fF,du_ds,energy_pJ,dissipation_pJ,drive_work_pJ,energy_residual_pJ,stop']
   for (const r of [result.step, result.ramp]) {
     for (const p of r.points) {

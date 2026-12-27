@@ -11,7 +11,8 @@ for (const dampingMilli of [0, 10, 25, 50, 100, 200]) {
     const row = {
       voltagePct, dampingMilli,
       stepHitUs: step.hitUs, rampHitUs: ramp.hitUs,
-      stepAlarmUs: step.alarmUs, rampAlarmUs: ramp.alarmUs
+      stepAlarmUs: step.alarmUs, rampAlarmUs: ramp.alarmUs,
+      stepLongest: step.longest, rampLongest: ramp.longest
     }
     group.push(row)
     rows.push(row)

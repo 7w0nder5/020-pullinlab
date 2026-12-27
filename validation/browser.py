@@ -66,6 +66,18 @@ with sync_playwright() as pw:
             print(lang, '13 widths OK',flush=True)
         page.set_viewport_size({'width':1440,'height':970})
         loc('#lang').click()
+        loc('#bars button').nth(3).click()
+        assert '22 / 202' in loc('#rates').inner_text() and '14 / 170' in loc('#rates').inner_text()
+        snap('grid')
+        loc('#replay button').first.click()
+        assert '误报' in loc('#conclusion').inner_text()
+        loc('#replay button').last.click()
+        assert '漏报' in loc('#conclusion').inner_text()
+        change('voltagePct',98)
+        change('dampingMilli',0)
+        change('holdSamples',8)
+        assert '阶跃 · 漏报' in loc('#conclusion').inner_text() and '斜坡 · 误报' in loc('#conclusion').inner_text()
+        loc('#reset').click()
         select('step')
         change('time',1536)
         assert loc('#state').inner_text()=='触限停帧'
@@ -88,13 +100,20 @@ with sync_playwright() as pw:
         loc('#reset').click()
         with tempfile.TemporaryDirectory() as temp:
             temp=Path(temp)
-            for btn,name in [('export','traces.csv'),('save','settings.json'),('scanExport','grid.csv')]:
+            for btn,name in [('export','traces.csv'),('save','settings.json'),('scanExport','grid.csv'),('tripExport','trips.csv')]:
                 with page.expect_download() as info: loc('#'+btn).click()
                 download=info.value
                 assert download.suggested_filename=='PullInLab-'+name
                 download.save_as(temp/name)
             assert (temp/'traces.csv').read_bytes()==subprocess.check_output(['node','tools/run.mjs','--csv'],cwd=ROOT)
             assert len((temp/'grid.csv').read_text().splitlines())==187
+            assert (temp/'trips.csv').read_text().splitlines()[4]=='4,22,202,14,170'
+            for view in ['branch','sensor']:
+                select(view)
+                with page.expect_download() as info: loc('#export').click()
+                info.value.save_as(temp/(view+'.csv'))
+                assert (temp/(view+'.csv')).read_bytes()==subprocess.check_output(['node','tools/run.mjs','--'+view],cwd=ROOT)
+            select('travel')
             assert json.loads((temp/'settings.json').read_text())==summary['config']
             change('voltagePct',70)
             loc('#file').set_input_files(temp/'settings.json')

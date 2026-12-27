@@ -1,0 +1,16 @@
+{
+  "frames": 5952,
+  "trajectorySamples": 727504,
+  "cycles": 920273,
+  "valid": 729842,
+  "implementations": 2,
+  "mismatches": 0,
+  "ice40": {
+    "SB_DFFESR": 10,
+    "SB_LUT4": 26,
+    "SB_CARRY": 14,
+    "SB_DFFESS": 1
+  },
+  "simulator": "Icarus Verilog 13.0",
+  "synthesis": "Yosys 0.72"
+}

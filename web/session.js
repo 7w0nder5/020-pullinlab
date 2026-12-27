@@ -1,3 +1,62 @@
+const tradeRows=Array.from({length:16},(_,i)=>tripAudit(STUDY.rows,i+1))
+function audit(hold){
+  const nameA=tr('误报','False alarm'),nameB=tr('漏报','Miss')
+  const rows=tradeRows, choice=rows[hold-1]
+  const bars=el('bars')
+  bars.setAttribute('aria-label',tr('连续越阈样本数','Trip persistence'))
+  if(!bars.childElementCount) {
+    for(const r of rows) {
+      const btn=document.createElement('button')
+      btn.type='button'
+      const widthA=r.falseAlarms.length/r.clears*100
+      const widthB=r.misses.length/r.hits*100
+      btn.innerHTML=`<span><i style="height:${widthA}%"></i><i style="height:${widthB}%"></i></span>${r.hold}`
+      btn.onclick=()=>update({...params,holdSamples:r.hold})
+      bars.append(btn)
+    }
+  }
+  rows.forEach((r,i)=>{
+    const btn=bars.children[i]
+    btn.setAttribute('aria-pressed',String(r.hold===hold))
+    btn.title=`N = ${r.hold} · ${nameA} ${r.falseAlarms.length}/${r.clears} · ${nameB} ${r.misses.length}/${r.hits}`
+    btn.setAttribute('aria-label',btn.title)
+  })
+  el('barKey').innerHTML=`<span>${nameA} %</span><span>${nameB} %</span>`
+  text('hold',tr('连续越阈 ','Persistence ')+hold+tr(' 点',' samples'))
+  el('rates').innerHTML=`<span>${nameA} <b>${choice.falseAlarms.length} / ${choice.clears}</b></span><span>${nameB} <b>${choice.misses.length} / ${choice.hits}</b></span>`
+  const prev=rows[hold-2]
+  if(prev){
+    const a=prev.falseAlarms.length-choice.falseAlarms.length
+    const b=choice.misses.length-prev.misses.length
+    text('tradeDetail',tr(`相较 ${hold-1} 点，减少 ${a} 次误报，新增 ${b} 次漏报。`,
+      `Compared with ${hold-1} samples, ${a} fewer false alarms and ${b} more misses.`))
+  } else text('tradeDetail',tr('单个样本越阈即报警。','A single high sample triggers the alarm.'))
+  const replay=el('replay')
+  replay.replaceChildren()
+  for(const [items,action] of [[choice.falseAlarms,tr('回放误报','Replay false alarm')],[choice.misses,tr('回放漏报','Replay miss')]]){
+    if(!items.length) continue
+    const row=items.find(item=>item.longest===hold-1)||items.find(item=>item.longest===hold)||items[0]
+    const btn=document.createElement('button')
+    btn.textContent=action+' ↗'
+    btn.onclick=()=>{
+      drive=row.drive
+      view='sensor'
+      detail=false
+      update({...DEFAULTS,dampingMilli:row.dampingMilli,voltagePct:row.voltagePct,holdSamples:hold})
+      const run=result[drive]
+      if (run.alarmUs===null && run.hitUs===null) throw Error('Expected a trip or stop')
+      range.value=Math.floor((run.alarmUs??run.samples.at(-1).us)/result.device.periodUs*128+1e-8)
+      paintTime()
+      el('time').focus({preventScroll:true})
+      document.querySelector('main').scrollIntoView()
+    }
+    replay.append(btn)
+  }
+}
+el('tripExport').onclick=()=>{
+  const rows=tradeRows.map(r=>[r.hold,r.falseAlarms.length,r.clears,r.misses.length,r.hits].join(','))
+  save('trips.csv',['hold_samples,false_alarms,no_stop_total,misses,stop_total',...rows].join('\r\n')+'\r\n','text/csv')
+}
 const classes=['#a4cac6','#ffb573','#809cbc','#c75640']
 function sweep(){
   const labels=[tr('均未触限','Neither'),tr('仅阶跃','Only step'),tr('仅斜坡','Only ramp'),tr('均触限','Both')]
@@ -54,7 +113,7 @@ function save(name,body,type){
   setTimeout(()=>URL.revokeObjectURL(url),15000)
 }
 el('save').onclick=()=>save('settings.json',JSON.stringify(params,null,2)+'\n','application/json')
-el('export').onclick=()=>save('traces.csv',csv(result),'text/csv')
+el('export').onclick=()=>save((view==='travel'?'traces':view)+'.csv',csv(result,view),'text/csv')
 el('scanExport').onclick=()=>{
   const columns=Object.keys(STUDY.rows[0])
   save('grid.csv',[columns.join(','),...STUDY.rows.map(row=>columns.map(k=>row[k]??'').join(','))].join('\r\n')+'\r\n','text/csv')
@@ -109,6 +168,7 @@ function language(){
   for(const [id,zh,en] of [['presets','实验预设','Presets'],['views','分析视图','View'],['drive','示意图跟踪','Follow drive'],
     ['time','时间游标','Time cursor'],['close','关闭','Close']])el(id).setAttribute('aria-label',tr(zh,en))
   sweep()
+  audit(params.holdSamples)
   paintControls()
   paintMetrics()
   draw()
