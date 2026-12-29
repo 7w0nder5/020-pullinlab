@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import {spawnSync} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
 import {DEFAULTS,csv,experiment} from '../src/lab.mjs'
-import {MEASUREMENT_LIMIT,measurementTable,measurementNumber,readMeasurement,compareMeasurement,measurementDemo,measurementCsv} from '../src/measurement.mjs'
+import {MEASUREMENT_LIMIT,measurementTable,measurementNumber,measurementGapExceeded,readMeasurement,compareMeasurement,measurementDemo,measurementCsv} from '../src/measurement.mjs'
 
 const model=experiment(DEFAULTS)
 const example=measurementDemo()
@@ -228,4 +228,30 @@ test('decimal trigger offsets preserve acquisition boundaries without admitting 
   assert.deepEqual(ms.samples.map(p=>p.us),[0,1])
   const ns=read('a,b\n-1e3,0\n-2.5e2,0',{offsetUs:1,timeUnit:'ns'})
   assert.deepEqual(ns.samples.map(p=>p.us),[0,.75])
+})
+
+test('decimal gap limit remains inclusive beside a large clock value',()=>{
+  assert.equal(measurementGapExceeded(1100.0004,1100.0005,.0001),false)
+  assert.equal(measurementGapExceeded(1100.0004,1100.0004999999999,.0001),false)
+  assert.equal(measurementGapExceeded(1100.0004,1100.0005000000003,.0001),true)
+  assert.equal(measurementGapExceeded(.1,.20000000000000004,.1),true)
+  assert.equal(measurementGapExceeded(-.4,-.3,.1),false)
+})
+
+test('subtract trigger from the original CSV precision even across unit conversions',()=>{
+  for(const [timeUnit,a,b] of [
+    ['us','1000000000.00000017','1000000000.01000017'],
+    ['ms','+1000000.00000000017','1000000.00001000017'],
+    ['s','1.00000000000000017E+3','1.00000000001000017e3'],
+    ['ns','1000000000000.00017','1000000000010.00017']
+  ]){
+    const series=read('a,b\n'+a+',1\n'+b+',1',{timeUnit,offsetUs:-1e9,maxGapUs:.01})
+    assert.deepEqual(series.samples.map(s=>s.us),[.00000017,.01000017])
+    const metrics=compareMeasurement(series,model).metrics
+    assert.equal(metrics.skippedGaps,0)
+    close(metrics.coveredUs,.01)
+  }
+  const padded=read('a,b\n0e99999999,0\n1.'+'0'.repeat(50000)+',0',{offsetUs:1})
+  assert.deepEqual(padded.samples.map(s=>s.us),[1,2])
+  assert.throws(()=>read('a,b\n1.'+'1'.repeat(1024)+',0\n2,0',{offsetUs:1}),{code:'number',line:2})
 })

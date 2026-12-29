@@ -13662,20 +13662,31 @@ function measurementNumber(field,line=0){
   return n
 }
 
-// The offset often cancels a much larger trigger time. Add the canonical
-// decimal inputs before rounding once to microseconds. Work is bounded by
-// the exponent range of a finite Number, even for a very long CSV field.
-function measurementDecimal(value,shift){
-  const [digits,e]=value.toExponential().split('e')
-  const point=digits.indexOf('.')
-  return {n:BigInt(digits.replace('.','')),e:Number(e)+shift-(point<0?0:digits.length-point-1)}
+// Conversion or trigger subtraction can reveal digits lost by rounding the
+// raw clock first. Parse the validated CSV lexeme, then round the sum once.
+function measurementDecimal(value,shift=0,line=0){
+  const [mantissa,exponent='0']=String(value).trim().split(/[eE]/)
+  const point=mantissa.indexOf('.')
+  const fraction=point<0?0:mantissa.length-point-1
+  const digits=mantissa.replace(/^[+-]/,'').replace('.','').replace(/^0+/,'')
+  if(!digits)return {n:0n,e:0}
+  let length=digits.length
+  while(digits[length-1]==='0')length--
+  // Keep both BigInt and power-of-ten work bounded for a 2 MiB CSV field.
+  if(length>1024)measurementFail('number',line)
+  const n=BigInt(digits.slice(0,length))
+  return {n:mantissa[0]==='-'?-n:n,e:Number(exponent)+shift-fraction+digits.length-length}
 }
-function measurementTime(value,shift,offset){
-  if(!offset&&shift===0)return value
-  const v=measurementDecimal(value,shift)
+function measurementAtExponent(v,e){
+  return v.n*10n**BigInt(v.e-e)
+}
+function measurementTime(raw,shift,offset,line){
+  const number=measurementNumber(raw,line)
+  if(!offset&&shift===0)return number
+  const v=measurementDecimal(raw,shift,line)
   if(!offset)return Number(v.n+'e'+v.e)
   const e=Math.min(v.e,offset.e)
-  const sum=v.n*10n**BigInt(v.e-e)+offset.n*10n**BigInt(offset.e-e)
+  const sum=measurementAtExponent(v,e)+measurementAtExponent(offset,e)
   return Number(sum+'e'+e)
 }
 
@@ -13701,7 +13712,7 @@ function readMeasurement(table,mapping){
       if(!['step','ramp'].includes(row[0]))measurementFail('drive',line)
       if(row[0]!==drive)continue
     }
-    const us=measurementTime(measurementNumber(row[timeColumn],line),MEASUREMENT_TIME_EXP[timeUnit],offset)
+    const us=measurementTime(row[timeColumn],MEASUREMENT_TIME_EXP[timeUnit],offset,line)
     const value=measurementNumber(row[valueColumn],line)*scale
     if(!Number.isFinite(us)||Math.abs(us)>1e9||!Number.isFinite(value)||Math.abs(value)>1e12)
       measurementFail('range',line)
@@ -13712,12 +13723,17 @@ function readMeasurement(table,mapping){
   return {drive,offsetUs,quantity,unit,samples,maxGapUs}
 }
 
-// Test the original timestamps. A single subtraction can put e.g. 0.4 - 0.3
-// just above a 0.1 us limit. Allow roundoff, never a material fraction of a gap.
+// Subtraction can round either side of the gap limit. Far away the binary
+// comparison is sufficient. Near the boundary compare the mapped timestamps
+// at a common decimal exponent, including equality without a tolerance band.
 function measurementGapExceeded(a,b,limit){
   if(limit==null)return false
-  const tol=Math.min(limit*1e-9,4*Number.EPSILON*Math.max(Math.abs(a),Math.abs(b)))
-  return b-a>limit+tol
+  const gap=b-a
+  const roundoff=4*Number.EPSILON*Math.max(Math.abs(a),Math.abs(b),limit)
+  if(Math.abs(gap-limit)>roundoff)return gap>limit
+  const left=measurementDecimal(a),right=measurementDecimal(b),bound=measurementDecimal(limit)
+  const e=Math.min(left.e,right.e,bound.e)
+  return measurementAtExponent(right,e)-measurementAtExponent(left,e)>measurementAtExponent(bound,e)
 }
 
 // Merge the knots of both polylines in one pass. Integrating only between
