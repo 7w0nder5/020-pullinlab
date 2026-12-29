@@ -30,6 +30,8 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends iverilog yosys
+          python3 -B fpga/uniform/test_packets.py
+          python3 -B fpga/uniform/build.py rtl
           python3 -B fpga/rate/flow.py ticks
           python3 -B validation/hardware.py
           python3 -B validation/rtl.py --readout --netlist out/trip_netlist.v

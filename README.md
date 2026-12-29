@@ -6,7 +6,9 @@
 
 [在线运行](https://7w0nder5.github.io/7w0nder5/labs/020-pullinlab.html#experiment)或用 Microsoft Edge 打开 `docs/index.html`。离线包入口为 `PullInLab.html`。项目研究静电驱动的 MEMS 极板在什么条件下触限、读出电路能否及时报警，以及切断电源后还会不会碰撞。第 15–19 区复核公开静态测量，动态过程采用仿真。
 
-**断电提前 10 ns 就够吗？** 打开[时钟与断电余量](https://7w0nder5.github.io/7w0nder5/labs/020-rate.html)，点 **+3 ns**。工况 23248 的理想余量为 10.053 ns，调度后仅余 2.675 ns，再加 3 ns 就晚了。新版 [FPGA 回放](fpga/rate/README.md)从 12 MHz 输入产生 54 MHz 时钟，观察窗内平均每秒推进 5,120 万个模型时间步。步间隔有量化误差，未接实板。[离线打开](docs/rate.html)
+**严格等间隔采样时，串口跟得上吗？** [切换传输预算](https://7w0nder5.github.io/7w0nder5/labs/020-uniform.html)。使用外部 51.2 MHz 同步时钟，连续输入版每拍接收一个 13 位数字码，每 512 点发一条首报摘要。固定回放版将 5,120 条结果压成 20,480 字节，再按实验顺序还原并核对全部 81,928 字节。6 Mbaud 下两个版本均无串口溢出。结果来自 RTL 和功能网表仿真，尚未上板。[实现与验证](fpga/uniform/README.md) · [离线实验](docs/uniform.html)
+
+**断电提前 10 ns 就够吗？** 打开[时钟与断电余量](https://7w0nder5.github.io/7w0nder5/labs/020-rate.html)，点 **+3 ns**。工况 23248 的理想余量为 10.053 ns，调度后仅余 2.675 ns，再加 3 ns 就晚了。板载时钟版 [FPGA 回放](fpga/rate/README.md)从 12 MHz 输入产生 54 MHz 时钟，观察窗内平均每秒推进 5,120 万个模型时间步。步间隔有量化误差，未接实板。[离线打开](docs/rate.html)
 
 **14 个点都只差 5 nm，整段波形也只差 5 nm 吗？** 在第 01 区点 **外部波形 → 载入合成示例**。逐点 RMSE 为 5.00 nm，两条折线在 8.125 µs 内的时间 RMSE 为 7.53 nm。把最大间隔设为 0.5 µs，全部 13 段因缺少足够密的采样而排除，逐点结果仍在。用 `node tools/measurement.mjs examples/synthetic-displacement.csv` [复核差异](docs/measurement.md)。
 

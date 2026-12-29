@@ -2,7 +2,9 @@
 
 [源码与验证记录](https://github.com/7w0nder5/020-pullinlab) · [离线复测步骤](docs/verification.md)
 
-先打开[时钟余量实验](docs/rate.html)，将工况 23248 的附加延迟从 0 增至 3 ns。对照[高速实现](fpga/rate/README.md)中的离线结果，区分模型推进速率与外部采样时钟。
+先用[串口预算实验](docs/uniform.html)把 6 Mbaud 降至 3 Mbaud，检查最短窗口会不会溢出。连续输入需要外部 51.2 MHz 参考，详见[时钟和数据接口](fpga/uniform/README.md)。
+
+使用板载 12 MHz 输入时，打开[时钟余量实验](docs/rate.html)，将工况 23248 的附加延迟从 0 增至 3 ns。对照[高速实现](fpga/rate/README.md)中的离线结果，区分模型推进速率与外部采样时钟。
 
 从第 01 区的外部波形开始。先检查单位、触发时刻与最长采样间隔，再看逐点误差和时间积分。带入实验室数据时需要单独说明探头带宽和校准来源。现有样表采用合成偏差，无法验证器件的动态响应。
 

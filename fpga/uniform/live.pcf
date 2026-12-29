@@ -1,0 +1,19 @@
+# iCEBreaker v1.0e, external source clock. Keep the 12 MHz pin unused.
+set_io CLK51 44
+set_frequency CLK51 51.2
+set_io RUN 32
+set_io TX 9
+set_io LEDR_N 11
+set_io ADC[0] 4
+set_io ADC[1] 2
+set_io ADC[2] 47
+set_io ADC[3] 45
+set_io ADC[4] 3
+set_io ADC[5] 48
+set_io ADC[6] 46
+set_io ADC[7] 43
+set_io ADC[8] 38
+set_io ADC[9] 34
+set_io ADC[10] 31
+set_io ADC[11] 42
+set_io ADC[12] 36

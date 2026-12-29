@@ -1,0 +1,498 @@
+{
+  "board": "iCEBreaker v1.0e",
+  "device": "iCE40UP5K-SG48",
+  "externalClockHz": 51200000,
+  "periodFs": 19531250,
+  "physicalBoardTested": false,
+  "analogAdcTested": false,
+  "ioTimingVerified": false,
+  "nominalBaud": 6000000,
+  "results": {
+    "live": {
+      "routes": [
+        {
+          "seed": 1,
+          "timing": {
+            "achieved": 56.65401840209961,
+            "constraint": 51.20065689086914
+          },
+          "utilization": {
+            "ICESTORM_DSP": {
+              "available": 8,
+              "used": 0
+            },
+            "ICESTORM_HFOSC": {
+              "available": 1,
+              "used": 0
+            },
+            "ICESTORM_LC": {
+              "available": 5280,
+              "used": 237
+            },
+            "ICESTORM_LFOSC": {
+              "available": 1,
+              "used": 0
+            },
+            "ICESTORM_PLL": {
+              "available": 1,
+              "used": 0
+            },
+            "ICESTORM_RAM": {
+              "available": 30,
+              "used": 0
+            },
+            "ICESTORM_SPRAM": {
+              "available": 4,
+              "used": 0
+            },
+            "IO_I3C": {
+              "available": 2,
+              "used": 0
+            },
+            "SB_GB": {
+              "available": 8,
+              "used": 1
+            },
+            "SB_I2C": {
+              "available": 2,
+              "used": 0
+            },
+            "SB_IO": {
+              "available": 39,
+              "used": 17
+            },
+            "SB_LEDDA_IP": {
+              "available": 1,
+              "used": 0
+            },
+            "SB_RGBA_DRV": {
+              "available": 1,
+              "used": 0
+            },
+            "SB_SPI": {
+              "available": 2,
+              "used": 0
+            },
+            "SB_WARMBOOT": {
+              "available": 1,
+              "used": 0
+            }
+          }
+        },
+        {
+          "seed": 2,
+          "timing": {
+            "achieved": 58.813148498535156,
+            "constraint": 51.20065689086914
+          },
+          "utilization": {
+            "ICESTORM_DSP": {
+              "available": 8,
+              "used": 0
+            },
+            "ICESTORM_HFOSC": {
+              "available": 1,
+              "used": 0
+            },
+            "ICESTORM_LC": {
+              "available": 5280,
+              "used": 237
+            },
+            "ICESTORM_LFOSC": {
+              "available": 1,
+              "used": 0
+            },
+            "ICESTORM_PLL": {
+              "available": 1,
+              "used": 0
+            },
+            "ICESTORM_RAM": {
+              "available": 30,
+              "used": 0
+            },
+            "ICESTORM_SPRAM": {
+              "available": 4,
+              "used": 0
+            },
+            "IO_I3C": {
+              "available": 2,
+              "used": 0
+            },
+            "SB_GB": {
+              "available": 8,
+              "used": 1
+            },
+            "SB_I2C": {
+              "available": 2,
+              "used": 0
+            },
+            "SB_IO": {
+              "available": 39,
+              "used": 17
+            },
+            "SB_LEDDA_IP": {
+              "available": 1,
+              "used": 0
+            },
+            "SB_RGBA_DRV": {
+              "available": 1,
+              "used": 0
+            },
+            "SB_SPI": {
+              "available": 2,
+              "used": 0
+            },
+            "SB_WARMBOOT": {
+              "available": 1,
+              "used": 0
+            }
+          }
+        },
+        {
+          "seed": 3,
+          "timing": {
+            "achieved": 58.813148498535156,
+            "constraint": 51.20065689086914
+          },
+          "utilization": {
+            "ICESTORM_DSP": {
+              "available": 8,
+              "used": 0
+            },
+            "ICESTORM_HFOSC": {
+              "available": 1,
+              "used": 0
+            },
+            "ICESTORM_LC": {
+              "available": 5280,
+              "used": 237
+            },
+            "ICESTORM_LFOSC": {
+              "available": 1,
+              "used": 0
+            },
+            "ICESTORM_PLL": {
+              "available": 1,
+              "used": 0
+            },
+            "ICESTORM_RAM": {
+              "available": 30,
+              "used": 0
+            },
+            "ICESTORM_SPRAM": {
+              "available": 4,
+              "used": 0
+            },
+            "IO_I3C": {
+              "available": 2,
+              "used": 0
+            },
+            "SB_GB": {
+              "available": 8,
+              "used": 1
+            },
+            "SB_I2C": {
+              "available": 2,
+              "used": 0
+            },
+            "SB_IO": {
+              "available": 39,
+              "used": 17
+            },
+            "SB_LEDDA_IP": {
+              "available": 1,
+              "used": 0
+            },
+            "SB_RGBA_DRV": {
+              "available": 1,
+              "used": 0
+            },
+            "SB_SPI": {
+              "available": 2,
+              "used": 0
+            },
+            "SB_WARMBOOT": {
+              "available": 1,
+              "used": 0
+            }
+          }
+        }
+      ],
+      "rtl": "frames=512 edges=262144 bytes=2048 clocks_per_packet=342 min_idle=170 overruns=0 mismatches=0",
+      "net": "frames=512 edges=262144 bytes=2048 clocks_per_packet=342 min_idle=170 overruns=0 mismatches=0"
+    },
+    "sweep": {
+      "routes": [
+        {
+          "seed": 1,
+          "timing": {
+            "achieved": 58.813148498535156,
+            "constraint": 51.20065689086914
+          },
+          "utilization": {
+            "ICESTORM_DSP": {
+              "available": 8,
+              "used": 0
+            },
+            "ICESTORM_HFOSC": {
+              "available": 1,
+              "used": 0
+            },
+            "ICESTORM_LC": {
+              "available": 5280,
+              "used": 414
+            },
+            "ICESTORM_LFOSC": {
+              "available": 1,
+              "used": 0
+            },
+            "ICESTORM_PLL": {
+              "available": 1,
+              "used": 0
+            },
+            "ICESTORM_RAM": {
+              "available": 30,
+              "used": 8
+            },
+            "ICESTORM_SPRAM": {
+              "available": 4,
+              "used": 0
+            },
+            "IO_I3C": {
+              "available": 2,
+              "used": 0
+            },
+            "SB_GB": {
+              "available": 8,
+              "used": 3
+            },
+            "SB_I2C": {
+              "available": 2,
+              "used": 0
+            },
+            "SB_IO": {
+              "available": 39,
+              "used": 4
+            },
+            "SB_LEDDA_IP": {
+              "available": 1,
+              "used": 0
+            },
+            "SB_RGBA_DRV": {
+              "available": 1,
+              "used": 0
+            },
+            "SB_SPI": {
+              "available": 2,
+              "used": 0
+            },
+            "SB_WARMBOOT": {
+              "available": 1,
+              "used": 0
+            }
+          }
+        },
+        {
+          "seed": 2,
+          "timing": {
+            "achieved": 58.813148498535156,
+            "constraint": 51.20065689086914
+          },
+          "utilization": {
+            "ICESTORM_DSP": {
+              "available": 8,
+              "used": 0
+            },
+            "ICESTORM_HFOSC": {
+              "available": 1,
+              "used": 0
+            },
+            "ICESTORM_LC": {
+              "available": 5280,
+              "used": 414
+            },
+            "ICESTORM_LFOSC": {
+              "available": 1,
+              "used": 0
+            },
+            "ICESTORM_PLL": {
+              "available": 1,
+              "used": 0
+            },
+            "ICESTORM_RAM": {
+              "available": 30,
+              "used": 8
+            },
+            "ICESTORM_SPRAM": {
+              "available": 4,
+              "used": 0
+            },
+            "IO_I3C": {
+              "available": 2,
+              "used": 0
+            },
+            "SB_GB": {
+              "available": 8,
+              "used": 3
+            },
+            "SB_I2C": {
+              "available": 2,
+              "used": 0
+            },
+            "SB_IO": {
+              "available": 39,
+              "used": 4
+            },
+            "SB_LEDDA_IP": {
+              "available": 1,
+              "used": 0
+            },
+            "SB_RGBA_DRV": {
+              "available": 1,
+              "used": 0
+            },
+            "SB_SPI": {
+              "available": 2,
+              "used": 0
+            },
+            "SB_WARMBOOT": {
+              "available": 1,
+              "used": 0
+            }
+          }
+        },
+        {
+          "seed": 3,
+          "timing": {
+            "achieved": 58.813148498535156,
+            "constraint": 51.20065689086914
+          },
+          "utilization": {
+            "ICESTORM_DSP": {
+              "available": 8,
+              "used": 0
+            },
+            "ICESTORM_HFOSC": {
+              "available": 1,
+              "used": 0
+            },
+            "ICESTORM_LC": {
+              "available": 5280,
+              "used": 414
+            },
+            "ICESTORM_LFOSC": {
+              "available": 1,
+              "used": 0
+            },
+            "ICESTORM_PLL": {
+              "available": 1,
+              "used": 0
+            },
+            "ICESTORM_RAM": {
+              "available": 30,
+              "used": 8
+            },
+            "ICESTORM_SPRAM": {
+              "available": 4,
+              "used": 0
+            },
+            "IO_I3C": {
+              "available": 2,
+              "used": 0
+            },
+            "SB_GB": {
+              "available": 8,
+              "used": 3
+            },
+            "SB_I2C": {
+              "available": 2,
+              "used": 0
+            },
+            "SB_IO": {
+              "available": 39,
+              "used": 4
+            },
+            "SB_LEDDA_IP": {
+              "available": 1,
+              "used": 0
+            },
+            "SB_RGBA_DRV": {
+              "available": 1,
+              "used": 0
+            },
+            "SB_SPI": {
+              "available": 2,
+              "used": 0
+            },
+            "SB_WARMBOOT": {
+              "available": 1,
+              "used": 0
+            }
+          }
+        }
+      ],
+      "rtl": "frames=5120 edges=2583040 bytes=20480 clocks_per_packet=342 min_idle=30 overruns=0 mismatches=0",
+      "net": "frames=5120 edges=2583040 bytes=20480 clocks_per_packet=342 min_idle=30 overruns=0 mismatches=0"
+    }
+  },
+  "tools": {
+    "yosys": "Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+    "nextpnr": "\"yowasp-nextpnr-ice40\" -- Next Generation Place and Route (Version nextpnr-0.11.1)"
+  },
+  "sourcesSha256": {
+    "fpga/bench.py": "8cb3cb968671b1e4a44cde2ecda28ad1c2104faa25574c6994729c2ad59255eb",
+    "fpga/generate.mjs": "239c64643c51d20d80e20190f519873c39309d432de2cfcac79e4fdcace3cbbc",
+    "fpga/case_000000009.hex": "a5f903ee2d6de4162a6029d68f4be28192636f9bd6913b4dc254d09eb0f16e60",
+    "fpga/case_000000171.hex": "e023a0b861a52af801872474723fec1bbd09ef2df367c9d6b2b870bc9124dc05",
+    "fpga/case_000000173.hex": "015f477b876e9487a24555bf30c3cdbdfb81822bd8921b566c08e7fc36910769",
+    "fpga/case_000023248.hex": "cbef3d3a9ea201f6595025449646946bcd389b42944a42b8a9b12567db7cb400",
+    "fpga/generated.vh": "fca2256949ced91bff061d21c5a2cba6eea7846a93732d6901b601fd23af541f",
+    "fpga/generation.json": "006cb0151a92da4cee7fecb13403f61a2d8d00f75d5048119c7928885382489c",
+    "fpga/expected.bin": "2ae5cdf6425fdbca81d7d829798af436114abe6b8f78c61dcf5af11a9862e27d",
+    "fpga/uniform/board.sv": "0cafcfe6faf65cbf23972bbf4259632cd9e2b602a8670ef4aadff9ff7299f919",
+    "fpga/uniform/stream.sv": "5c6b9e86540ef3f9b5e351ca5b603fad74d6a21357f1fb53c4da8c8133e04ba7",
+    "fpga/uniform/live.pcf": "7c5bfb2f684f9450c936d4b77ce884e0e0b20273c94d0456dda1ffc244d5c56f",
+    "fpga/uniform/sweep.pcf": "d5fab00e1563c60fbe80182617d5c2e2d9f3eb9c3d0cfed9a187560bc0ad309d",
+    "fpga/uniform/build.py": "a4fd20723da1f0264cfb798a4c2a2a23802b4739d8319c81b89feb433a105dc5",
+    "fpga/uniform/packets.py": "058404602b770ceddcd0adf023bddeadb7c311d6ad81a781dee4fbe54830685e",
+    "fpga/uniform/stream_tb.sv": "22aaf2bb4d300a21bf5b222c5f76912cfa3c6c64931d46cb27b50f75f4ff01fc"
+  },
+  "artifactsSha256": {
+    "live/design.json": "025ac6e05cd307ed950a50dcebb790d267523496caaf1df0e38b58983c2748d7",
+    "live/core.v": "2b1e70c4ad9d7152919247146f40faacf16df88912c832123513cc5ec7a341db",
+    "live/rtl.bin": "bf8872648676fb4e5f5dcbfc45a25808680a94d6178ba4f396038ae8993daa3c",
+    "live/net.bin": "bf8872648676fb4e5f5dcbfc45a25808680a94d6178ba4f396038ae8993daa3c",
+    "live/rtl.log": "3a766f416ed78f52b8373ecb6ebfa3f11669f8c517fb72d75d76e8f057c25500",
+    "live/net.log": "3a766f416ed78f52b8373ecb6ebfa3f11669f8c517fb72d75d76e8f057c25500",
+    "live/seed1.asc": "254b169d83732f278944a4a8ca4279b51b99cd9694025b144cdb5d01894839d1",
+    "live/seed1.bin": "2c39e8c09f3bd882346a139e314a97785649ef8043838da534d85eaef7d7fa39",
+    "live/seed1.json": "5e9820bbe3a0c98c042416a4b752fc1aa85bb511ba9d9e434d55bfc5e6b10d4e",
+    "live/seed1.log": "3e522ce08be557fe07b1ecb14d181712014111582aff74668ec8093fbbc8c8d7",
+    "live/seed2.asc": "9943e454f41320526b3750d1b205280061caebc2a42ce3c7318bc38d5ea408d4",
+    "live/seed2.bin": "713f5e6576af9509253fedabc1e9ab58573db339f1ac7e2bb4f3034c7322e433",
+    "live/seed2.json": "c3055bb2c57edce9fa64b804d986b4c176b8ce7f143940e090f305db16132f73",
+    "live/seed2.log": "ca252b20e3dcd80c6c107dce615f4e3baff08f539f4c82b9777c5efc9fadab22",
+    "live/seed3.asc": "49e83aafe0883c68b907161e7fafd9bd2d718d74a8982c10a6bd48faa5ffa015",
+    "live/seed3.bin": "857d5d347b749b86e5cfba03def345e3eb708f2fc5b262e5a1d4834b36c05b48",
+    "live/seed3.json": "501de71796495c133dff74d4bf912c0a57db8e2b3860812d390980cafbf2fb01",
+    "live/seed3.log": "aa6f0a3766cbb64654062cf2b2514f0875ce2daf52c053cbe3ba054e4a65b0b9",
+    "sweep/design.json": "20f8c4f7a69430a3da02ffc485e440b7f0af8c5e4852185d59928f5a222c1867",
+    "sweep/core.v": "851039d07decfe7360d98308956d3c00aebaf7ca9398e2d89a1a4344b2fa655c",
+    "sweep/rtl.bin": "9efe6f3f061d8e3d50dba80eadbb568a969362dbf971c8ec2138f2313dbd4118",
+    "sweep/net.bin": "9efe6f3f061d8e3d50dba80eadbb568a969362dbf971c8ec2138f2313dbd4118",
+    "sweep/rtl.log": "9cd0ea5f3d8622634bae680eae81e27830607263f3383140ff244462bddaa6aa",
+    "sweep/net.log": "9cd0ea5f3d8622634bae680eae81e27830607263f3383140ff244462bddaa6aa",
+    "sweep/seed1.asc": "c159144b594064eac4e1429de08e59117c7a07af25a75dd03a072ba2dac533bb",
+    "sweep/seed1.bin": "3fd46c150078b7df543e833b34c81f55b24b0cb2a3074a47997bd76360fc0bd8",
+    "sweep/seed1.json": "48b6bddda665e3fc1a216bfd7e55425fe96e4fc25a8e79f905bafd050f81fa45",
+    "sweep/seed1.log": "5a228a3792e20ce1fd679f0b359d7a78fb45d1029f5c99ad16f9e2250e80e83f",
+    "sweep/seed2.asc": "b4924040754f0bc11743a716e0dfd14e7763dc2f998729160d4e521f09e07ad5",
+    "sweep/seed2.bin": "7caa507044fbed9f8bd85b6a1fdcfa8274f7bb4f27a8e5a8a047094aa747ed57",
+    "sweep/seed2.json": "83a08bc2584e4b3b8fc32a3d30880037b83496313eb7791b0eb3b09a8e7af35b",
+    "sweep/seed2.log": "5801e21f54d9cc9fc54ac63a2dbf0bfa3f937503145e7cd7ffa3a5cacf08b809",
+    "sweep/seed3.asc": "02c6a56b701fb555836af22c34fe5dffbc5e56dd42dd061d1c4f961bd08c0ec0",
+    "sweep/seed3.bin": "47b8c2323433153459352c5a2c5c62a80e8e399435ee6c1f28d16dceaf90b9b9",
+    "sweep/seed3.json": "174fdbf7a68d7f64cc87341399a42f7e125d19a3273f5379982697711c264a66",
+    "sweep/seed3.log": "00a2dd315a4078108a18c5b326a5cae184fa82e366abf379b9471a4771f3c9c9"
+  }
+}
