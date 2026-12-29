@@ -6,6 +6,8 @@
 
 [Run the lab](https://7w0nder5.github.io/7w0nder5/labs/020-pullinlab.html#experiment) or open `docs/index.html` in Microsoft Edge and select **EN**. The offline package includes `PullInLab.html`. Explore when a MEMS plate reaches the stop, whether the readout can detect it in time and how stored energy moves the plate after cutoff. Sections 15–19 use published static measurements. Dynamic traces are simulated.
 
+**Is 10 ns of margin enough?** Open the [clock and cutoff experiment](https://7w0nder5.github.io/7w0nder5/labs/020-rate.html?lang=en) and add 3 ns. For case 23248, scheduling cuts 10.053 ns of ideal margin to 2.675 ns. The extra latency crosses the original stop time. The [54 MHz replay](fpga/rate/README.en.md) advances 51.2 million model steps per second on average during a window. Spacing varies. No board test. [Offline view](docs/rate.html?lang=en)
+
 **All 14 readings differ by 5 nm. What happens between them?** In section 01, choose **CSV overlay → Load synthetic data**. Sample RMSE is 5.00 nm. The two linear traces give a time RMSE of 7.53 nm over 8.125 µs. Set the maximum gap to 0.5 µs to exclude all 13 intervals while retaining the sample results. [Check the math](docs/measurement.en.md) or run `node tools/measurement.mjs examples/synthetic-displacement.csv`.
 
 **Try exercise 04C.** Press **Ctrl + K**, choose **Exercises**, type **04C** and press Enter. Keep the offset at 17/32, enter 4.18 and select **Check**. The trip leads the stop by 4.18 ns. Change the offset to 10/32 and check again. The lead increases to 140.90 ns. Move one step left to 9/32 and the trip disappears. The last two settings differ by 19.53 ns. [See the notebook walkthrough](docs/notebook.en.md).
@@ -233,6 +235,6 @@ Append `--csv`, `--sensor` or `--branch` to the run command for motion, quantize
 - [The sampled alarm](rtl/cap_trip.sv) accepts unsigned 13-bit codes, with 1024 representing the rest capacitance. A streak of 1–16 valid readings at or above 1536 sets the latch. Invalid cycles pause the streak.
 - [Digital verification](validation/hardware.json) covers the RTL and the synthesized generic netlist, each over 920,273 clock cycles. With Icarus Verilog and Yosys on PATH, run `python -B validation/hardware.py` for induction checks, synthesis and trace replay.
 
-- The [offline FPGA replay](docs/fpga.en.md) compares 5,120 UART frames in both RTL and a generic netlist and includes three placement and routing reports for a 12 MHz replay clock.
+- The original [offline FPGA replay](docs/fpga.en.md) compares 5,120 UART frames in both RTL and a generic netlist and includes three placement and routing reports for a 12 MHz replay clock.
 
 **Scope.** The dynamic example uses an ideal voltage source during drive, parallel plates, a linear spring and viscous damping. Section 10 adds a discharge resistor and shunt capacitance after switching. Integration ends at 80% travel or twelve periods. A trace that avoids the stop during this window gives no guarantee about later motion. Sections 15 and 16 use published static measurements on separate beams. No mechanical contact, analog front end or FPGA board has been tested in this project.

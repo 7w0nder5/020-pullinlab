@@ -19,6 +19,7 @@ START = """020 · PullInLab
 默认只打开当前区。用箭头切区，浏览器前进或后退可重访。窄屏点“调参”。
 点“外部波形”导入 CSV 或试用合成样表。点“报告”下载 PNG 或独立 HTML。见 docs/measurement.md 与 docs/report.md。
 动态器件与电路采用仿真。第 15–19 区使用文献静态实测值、梁模型与实验设计。来源和许可见 docs/beam.md。
+另开 docs/rate.html，在工况 23248 上检验时钟取整与附加延迟，详见 fpga/rate/README.md。
 源码、复算脚本和验证记录都在本目录。
 
 Extract the package, open PullInLab.html in Microsoft Edge and select EN.
@@ -30,6 +31,7 @@ Press Ctrl + K, choose Exercises, type 04C and press Enter. Vary the offset and 
 See README.en.md for the experiments and commands. Device dynamics and circuits are simulated.
 Sections 15–19 cover published static measurements, beam models and experimental design.
 See docs/beam.en.md for attribution and license.
+Open docs/rate.html for clock rounding and added delay in case 23248. See fpga/rate/README.en.md.
 SHA256SUMS lists all payload files except the manifest itself.
 """
 

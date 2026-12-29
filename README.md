@@ -6,6 +6,8 @@
 
 [在线运行](https://7w0nder5.github.io/7w0nder5/labs/020-pullinlab.html#experiment)或用 Microsoft Edge 打开 `docs/index.html`。离线包入口为 `PullInLab.html`。项目研究静电驱动的 MEMS 极板在什么条件下触限、读出电路能否及时报警，以及切断电源后还会不会碰撞。第 15–19 区复核公开静态测量，动态过程采用仿真。
 
+**断电提前 10 ns 就够吗？** 打开[时钟与断电余量](https://7w0nder5.github.io/7w0nder5/labs/020-rate.html)，点 **+3 ns**。工况 23248 的理想余量为 10.053 ns，调度后仅余 2.675 ns，再加 3 ns 就晚了。新版 [FPGA 回放](fpga/rate/README.md)从 12 MHz 输入产生 54 MHz 时钟，观察窗内平均每秒推进 5,120 万个模型时间步。步间隔有量化误差，未接实板。[离线打开](docs/rate.html)
+
 **14 个点都只差 5 nm，整段波形也只差 5 nm 吗？** 在第 01 区点 **外部波形 → 载入合成示例**。逐点 RMSE 为 5.00 nm，两条折线在 8.125 µs 内的时间 RMSE 为 7.53 nm。把最大间隔设为 0.5 µs，全部 13 段因缺少足够密的采样而排除，逐点结果仍在。用 `node tools/measurement.mjs examples/synthetic-displacement.csv` [复核差异](docs/measurement.md)。
 
 **先试 04C。** 按 **Ctrl + K**，点 **练习**，输入 **04C** 并回车。保持偏移 17/32，填 4.18，点 **核对**。报警比触限早 4.18 ns。把偏移改到 10/32 再核对，提前量为 140.90 ns。再向左移一格到 9/32，报警消失。相邻两格相差 19.53 ns。[查看记录本操作及读数解释](docs/notebook.md)
@@ -290,4 +292,4 @@ node tools/check.mjs --package
 - [四前端独立复算](validation/paired-reference.json)由 `python -B validation/paired.py` 重算。以 `node validation/audit.mjs` 比对各条轨迹的采样码、首次报警记录和统计，检查分发清单及文档链接。无需安装 SciPy 即可运行这项审计。
 - 使用 `python -B tools/package.py` 在 `out/` 生成带源码和 SHA-256 清单的离线压缩包。可在命令末尾指定其他输出目录，脚本保留已有的不同版本文件。使用 `node tools/check.mjs --package` 可一并核对源码、测试、压缩包、解包测试和重建结果，需要 Python 3。
 
-本地版本 0.46.0。动态器件输入均为示例值。第 15–19 区基于文献中的静态梁测量开展建模、验证和实验设计。[FPGA 离线回放](fpga/README.md)覆盖 5,120 帧 RTL 和通用网表 UART 仿真及 3 次布局布线。12 MHz 是数字回放的约束。本项目尚未进行器件或板级实测。
+本地版本 0.46.0。动态器件输入均为示例值。第 15–19 区基于文献中的静态梁测量开展建模、验证和实验设计。[原版 FPGA 离线回放](fpga/README.md)覆盖 5,120 帧 RTL 和通用网表 UART 仿真及 3 次布局布线。12 MHz 是数字回放的约束。本项目尚未进行器件或板级实测。
