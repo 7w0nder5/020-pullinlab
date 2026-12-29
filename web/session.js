@@ -185,7 +185,35 @@ Vπ = √[8kg³ / (27εA)]</code>
 }
 el('help').onclick=()=>{pause();guide()}
 el('close').onclick=()=>el('guide').close()
-function language(){
+
+// Each section reads shared settings directly. Only 08–10 need the finer
+// motion sampled for 07, and 10 uses the switch event computed in 09.
+const labRenderers={
+  experiment(){paintControls();paintMetrics();draw()},
+  sweep(){sweep();paintControls()},
+  audit:()=>audit(params.holdSamples),
+  phaseLab:renderReadout,flips:()=>renderFlips(params.holdSamples),
+  paired:()=>renderPairs(params.holdSamples),design:renderDesign,
+  noise(){prepareDesignInput();renderNoise()},
+  cutoff(){prepareDesignInput();renderCutoff()},
+  discharge(){prepareDesignInput();renderCutoff()},
+  comparison:renderComparison,sensitivity:renderSensitivity,atlas:renderAtlas,uart:renderUart,
+  beam:renderBeam,repeats:renderRepeat,flex:renderFlex,refit:renderRefit,allocation:renderPlan,
+  proofLab:renderProofLab,supply:renderSupply,recovery:renderRecovery,linkLab:renderLink,
+  faultLab:renderFaults,meterLab:renderMeter,loadingLab:renderLoading,dualLab:renderDual,
+  decoderLab:renderDecoder,burstLab:renderBurst,envelopeLab:renderEnvelope,tubeLab:renderTube,
+  observerLab:renderObserver,diagnosisLab:renderDiagnosis,enduranceLab:renderEndurance,
+  spectrumLab:renderSpectrum,ringLab:renderRing,barrierLab:renderBarrier,robustLab:renderRobust,
+  guardLab:renderGuard,foldLab:renderFold,pulseLab:renderPulse,portLab:renderPort,
+  packedLab:renderPacked,gateLab:renderGate,durationLab:renderDuration,ratioLab:renderRatio
+}
+let fullLabsReady=false
+function renderLabSection(id){
+  fullLabsReady=false
+  flipKey=null
+  labRenderers[id](true)
+}
+function language(deferSection=false){
   pause()
   document.documentElement.lang=english?'en':'zh-CN'
   document.title='PullInLab · '+tr(...strings.title)
@@ -195,13 +223,20 @@ function language(){
   for(const b of document.querySelectorAll('[data-name]'))b.textContent=tr(...names[b.dataset.name])
   for(const [id,zh,en] of [['presets','实验预设','Presets'],['views','分析视图','View'],['drive','示意图跟踪','Follow drive'],
     ['time','时间游标','Time cursor'],['close','关闭','Close']])el(id).setAttribute('aria-label',tr(zh,en))
+  bookShowCount()
+  renderProjectNavigation()
+  fullLabsReady=false
+  if(deferSection)return
+  if(singleSection)renderLabSection(currentSection)
+  else ensureFullLabs()
+}
+function ensureFullLabs(){
+  if(fullLabsReady)return
   sweep()
   audit(params.holdSamples)
   paintControls()
   paintMetrics()
   renderReadout()
-  bookShowCount()
-  renderProjectNavigation()
   renderDesign()
   renderComparison()
   renderAtlas()
@@ -233,9 +268,20 @@ function language(){
   renderPlan()
   renderProofLab()
   draw()
+  fullLabsReady=true
 }
 el('lang').onclick=()=>{english=!english;text('feedback','');language()}
 language()
 openLabHash()
-new ResizeObserver(draw).observe(el('chart'))
+// Keep offline archives available for projects, lessons and the notebook.
+// Unpack after initial layout. A direct visit to either panel starts its load
+// immediately, so do not start another copy while that request is pending.
+function loadLabArchives(){
+  if(!atlasPending&&!atlasArchive)inflateAtlas()
+  if(!uartPending&&!uartCapture)loadUart()
+  loadEndurance()
+}
+if(typeof requestIdleCallback==='function')requestIdleCallback(loadLabArchives,{timeout:250})
+else setTimeout(loadLabArchives,0)
+new ResizeObserver(()=>{if(!singleSection||currentSection==='experiment')draw()}).observe(el('chart'))
 document.addEventListener('visibilitychange',()=>{if(document.hidden) pause()})

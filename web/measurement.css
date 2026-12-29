@@ -1,0 +1,34 @@
+#measurementOpen.measurementLoaded{box-shadow:inset 0 -3px var(--teal)}
+#measurementDialog{width:min(860px,96vw);max-width:96vw;max-height:94dvh;padding:22px 26px;overflow-wrap:anywhere;overscroll-behavior:contain}
+#measurementDialog .measurementActions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+#measurementDialog button:not(.dark,.dismiss){border:1px solid #bdced2;color:var(--teal)}
+#measurementDialog .dark{padding:7px 13px}
+#measurementDialog .measurementHint{font-size:13px}
+#measurementMap{background:var(--bg);border:1px solid var(--line);border-radius:10px;margin-top:12px;padding:12px}
+#measurementName{font:600 13px var(--mono)}
+.measurementFields{display:grid;grid-template-columns:1.35fr 1fr 1.35fr 1fr 1fr 1.15fr;gap:9px;margin-top:8px}
+.measurementFields label{min-width:0;font-size:12px;color:var(--muted);display:flex;flex-direction:column;justify-content:end}
+.measurementFields select,.measurementFields input{font:14px "Segoe UI","Microsoft YaHei",sans-serif;min-width:0;width:100%;border:1px solid #bdced2;border-radius:5px;padding:6px;color:var(--ink);background:white;margin-top:3px;min-height:36px}
+#measurementStatus:empty{margin:0}
+#measurementStatus.measurementError{color:#a0341b;font-weight:600}
+#measurementSummary{font-weight:600;color:var(--teal);margin-top:12px}
+#measurementStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 12px;color:var(--muted);font-size:13px}
+#measurementStats strong{display:block;color:var(--ink);font:600 16px/1.5 var(--mono)}
+.measurementPanel{background:var(--dark);color:white;border-radius:12px;padding:12px 16px}
+.measurementLegend{display:flex;justify-content:center;gap:5px 20px;flex-wrap:wrap;color:#d7e6ef;font-size:13px}
+.measurementLegend span:before{content:'';display:inline-block;width:19px;border-top:2px solid var(--aqua);vertical-align:middle;margin-right:6px}
+#measurementOrigin:before{border-top:2px dashed var(--orange)}
+#measurementChart{cursor:crosshair}
+#measurementChart svg{display:block;fill:#cedee8;font:11px var(--mono)}
+#measurementCursor{accent-color:var(--aqua)}
+#measurementReading{display:block;margin-top:5px;font:13px/1.55 var(--mono);color:#d7e6ef}
+#measurementOutput .measurementActions{align-items:center}
+@media(max-width:760px){.measurementFields{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){
+  #measurementDialog{padding:16px 13px}
+  #measurementDialog h2{font-size:19px}
+  #measurementDialog .measurementActions{gap:5px}
+  #measurementDialog button:not(.dismiss){padding:7px 9px;font-size:13px}
+  #measurementStats,.measurementFields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .measurementPanel{padding:12px 9px}
+}

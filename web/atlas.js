@@ -77,9 +77,14 @@ function atlasControls(){
   text('atlasBounds',tr('筛选','Filters')+'　'+bounds.join(' · '))
 }
 
+function decodeOfflineBytes(encoded){
+  if(typeof Uint8Array.fromBase64==='function')return Uint8Array.fromBase64(encoded)
+  const binary=atob(encoded),bytes=new Uint8Array(binary.length)
+  for(let i=0;i<bytes.length;i++)bytes[i]=binary.charCodeAt(i)
+  return bytes
+}
 async function unpackOffline(encoded){
-  const binary=atob(encoded)
-  const bytes=Uint8Array.from(binary,ch=>ch.charCodeAt(0))
+  const bytes=decodeOfflineBytes(encoded)
   const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
   return new Uint8Array(await new Response(stream).arrayBuffer())
 }
@@ -87,7 +92,7 @@ async function inflateAtlas(){
   atlasPending=true
   try{
     atlasArchive=readAtlas(await unpackOffline(ATLAS_DATA))
-    renderAtlas()
+    if(!singleSection||currentSection==='atlas')renderAtlas()
   }catch(error){
     text('atlasStatus',tr('网格数据解压失败，请用新版 Microsoft Edge 打开完整离线包。','Grid decompression failed. Open the complete package in an up-to-date Microsoft Edge.'))
     console.error(error)

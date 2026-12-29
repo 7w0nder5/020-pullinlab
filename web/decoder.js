@@ -19,7 +19,7 @@ const decoderExamples=[
 ]
 const decoderStages={accept:['接收请求','Accept'],join:['分界求交','Intersect'],lower:['下界','Lower'],
   upper:['上界','Upper'],hold:['等待接收','Waiting'],transfer:['交付结果','Transfer'],idle:['可再次请求','Ready again']}
-const decoderSequenceData=decoderSequence(Uint8Array.from(atob(DECODER_DATA),c=>c.charCodeAt(0)))
+const decoderSequenceData=decoderSequence(decodeOfflineBytes(DECODER_DATA))
 let decoderState=decoderSettings(DECODER_DEFAULT),decoderGrid,decoderView,decoderVisible=false,decoderEdge=4
 let decoderFormState
 function changeDecoder(first,second,stalls){

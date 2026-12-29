@@ -9,34 +9,48 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2306303b'/%3E%3Cpath d='M5 16L20 8L35 16L20 24Z' fill='%23ffad60'/%3E%3Cpath d='M5 23L20 31L35 23' stroke='%235ce1d3' stroke-width='3' fill='none'/%3E%3C/svg%3E">
   <style>/*STYLE*/</style>
 </head>
-<body>
+<body class="single-section">
 <header>
   <div class="wrap bar">
     <div class="brand">
       <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b2c3b"/><path d="M5 16L20 8L35 16L20 24Z" fill="#ffb574"/><path d="M5 23L20 31L35 23" stroke="#60e6d5" stroke-width="3" fill="none"/></svg>
       PullInLab <span>020</span>
     </div>
-    <nav>
+    <nav class="tools">
       <button id="help" data-t="guide"></button>
       <button id="lang">EN</button>
-      <button class="dark" id="export"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg><span data-t="export"></span></button>
+      <button id="measurementOpen" data-t="measurementOpen" aria-haspopup="dialog"></button>
+      <button id="projectButton" aria-haspopup="dialog"><span data-t="project"></span> <span id="pinCount"></span></button>
+      <button id="reportOpen" data-t="reportOpen" aria-haspopup="dialog"></button>
     </nav>
   </div>
 </header>
+<div id="rail">
+  <button id="searchRail" aria-haspopup="dialog"><span data-t="shellSearch"></span><kbd>/</kbd></button>
+  <nav id="groups"></nav>
+  <button id="studyRail" data-t="guideRoutes"></button>
+</div>
 <div class="shelf">
   <div class="wrap">
-    <button id="directoryButton" aria-haspopup="dialog"><span aria-hidden="true">☰</span> <span data-t="directory"></span></button>
-    <button id="singleToggle" aria-pressed="false" data-t="singleMode"></button>
+    <button id="directoryButton" aria-haspopup="dialog"><span data-t="directory"></span></button>
     <nav id="chapters"></nav>
     <nav id="singleNav" hidden>
       <button id="sectionBack" aria-keyshortcuts="Shift+PageUp">←</button>
       <span id="sectionIndex" aria-live="polite"></span>
       <button id="sectionNext" aria-keyshortcuts="Shift+PageDown">→</button>
     </nav>
+    <button id="singleToggle" aria-pressed="true" data-t="singleMode"></button>
     <button id="pin" data-t="pin"></button>
-    <button id="projectButton" aria-haspopup="dialog"><span data-t="project"></span> <span id="pinCount"></span></button>
+    <button id="quickSettings" data-t="shellAdjust" aria-haspopup="dialog"></button>
+    <button id="export"><span data-t="export"></span></button>
   </div>
 </div>
+<dialog id="settingsSheet" aria-labelledby="sheetTitle">
+  <button class="dismiss" id="closeSheet">×</button>
+  <h2 id="sheetTitle" data-t="input"></h2>
+  <div id="sheetValues" aria-live="polite"></div>
+</dialog>
+<dialog id="plotDialog" aria-label="PullInLab"></dialog>
 <main class="wrap" id="experiment">
   <div id="lessonBox" hidden aria-labelledby="lessonQuestion" role="region">
     <div class="lesson-prompt">
@@ -63,6 +77,8 @@
   </div>
   <div class="layout">
     <div class="workspace">
+      <div class="summary" id="metrics"></div>
+      <div id="baselineRow" hidden><span id="baselineStats"></span><button id="restoreDevice" data-t="shellRestore"></button><button id="dropDevice" data-t="shellDrop"></button></div>
       <article>
         <div class="monitor">
           <div class="instrument">
@@ -71,7 +87,7 @@
             <div class="readings"><span><small data-t="gap"></small><strong id="gap"></strong></span><span><small data-t="cap"></small><strong id="cap"></strong></span></div>
           </div>
           <div class="scope">
-            <div class="view-row"><div class="tabs" id="views" role="group"></div><button id="zoom"></button></div>
+            <div class="view-row"><div class="tabs" id="views" role="group"></div><button id="zoom"></button><button id="expandScope"></button></div>
             <div id="chart" role="img"></div>
             <div id="legend"></div>
           </div>
@@ -83,7 +99,6 @@
           <output id="clock" for="time"></output>
         </div>
       </article>
-      <div class="summary" id="metrics"></div>
       <div class="note" aria-live="polite"><div id="tag"></div><div><h2 id="conclusion"></h2><p id="explain"></p></div></div>
     </div>
     <aside>
@@ -93,6 +108,7 @@
       <details id="geometry"><summary data-t="geometry"></summary><div id="dims"></div></details>
       <div class="actions"><button id="load" data-t="open"></button><button id="save" data-t="save"></button></div>
       <input hidden id="file" type="file" accept=".json,application/json">
+      <button id="compareDevice" data-t="shellCompare"></button>
       <p id="feedback" role="status"></p>
     </aside>
   </div>
@@ -2072,7 +2088,7 @@
       <div><h3 id="ratioImage"></h3><p data-t="ratioNote"></p></div>
     </div>
   </section>
-  <footer><span>PullInLab　/　0.45.0</span><span data-t="foot"></span></footer>
+  <footer><span>PullInLab　/　0.46.0</span><span data-t="foot"></span></footer>
 </main>
 <dialog id="guide" aria-labelledby="guideTitle">
   <div id="guideHeader"><h2 id="guideTitle" data-t="guideTitle"></h2><button id="close">×</button></div>
@@ -2227,6 +2243,9 @@
 /*LESSONS*/
 /*NOTEBOOK*/
 /*ROUTES*/
+/*MEASUREMENT*/
+/*REPORT*/
+/*SHELL*/
 /*SESSION*/
 </script>
 </body>

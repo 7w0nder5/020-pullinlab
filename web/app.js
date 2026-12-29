@@ -82,6 +82,7 @@ function paintControls(){
   text('voltage',fmt(d.voltage,3)+' V')
   const match=p=>Object.keys(DEFAULTS).every(k=>p[k]===params[k])
   select('presets',Object.keys(CASES).find(k=>match(CASES[k])))
+  if(singleSection&&currentSection!=='sweep')return
   const grid=el('grid')
   for(const b of grid.querySelectorAll('button')){
     const same=match({...DEFAULTS,voltagePct:Number(b.dataset.pct),dampingMilli:Number(b.dataset.damping)})
@@ -165,9 +166,10 @@ function pause(){
   el('play').innerHTML='<svg aria-hidden="true" width="17" height="17" viewBox="0 0 16 16"><path d="M4 2L14 8L4 14Z" fill="currentColor"/></svg>'
   el('play').setAttribute('aria-label',tr('播放轨迹','Play trace'))
 }
-function update(next,initial=false){
+function update(next,initial=false,deferRender=false){
   const checked=validate(next)
   const fresh=experiment(checked)
+  const holdChanged=checked.holdSamples!==params.holdSamples
   pause()
   params=checked
   result=fresh
@@ -175,6 +177,16 @@ function update(next,initial=false){
   text('feedback','')
   paintControls()
   paintMetrics()
+  // A project restore still has to apply its cursor, language and panel.
+  // jumpLab will render the final state after those values are in place.
+  if(deferRender)return
+  if(singleSection){
+    // A project saved before visiting 06 still needs a valid comparison.
+    if(holdChanged&&currentSection!=='paired')normalizePair(params.holdSamples)
+    if(currentSection==='experiment')draw()
+    else if(['phaseLab','paired','audit','noise'].includes(currentSection))renderLabSection(currentSection)
+    return
+  }
   audit(params.holdSamples)
   renderReadout()
   draw()

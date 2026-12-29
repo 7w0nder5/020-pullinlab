@@ -17,7 +17,8 @@ Object.assign(strings,{
 })
 const beamNames={bending:['纯弯曲','Bending'],membrane:['纯张力','Tension'],power:['经验幂律','Power law'],
   stress:['弯曲与张力','Bending + tension'],stretch:['含轴向伸长','With stretching']}
-const beamResults=beamStudy(BEAM_DATA)
+let beamResults
+function getBeamResults(){return beamResults??=beamStudy(BEAM_DATA)}
 const repeatBasis=squaredBeamBasis(BEAM_DATA)
 let beamState={...BEAM_DEFAULT},repeatId=REPEAT_DATA.minId
 el('beamExport').onclick=()=>save('beam.csv',beamCsv(beamResults),'text/csv')
@@ -43,6 +44,7 @@ function showBeamPlot(m,selected){
     groups.map((g,i)=>[g.lengthUm,fmt(g.mean,3),fmt(m.held[i].prediction,3)].join(' / ')).join(' · '))
 }
 function renderBeam(){
+  getBeamResults()
   const {model,lengthUm}=beamState
   const g=beamResults.groups.find(r=>r.lengthUm===lengthUm)
   const selected=beamResults.groups.indexOf(g)

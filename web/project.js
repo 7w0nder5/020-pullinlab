@@ -58,7 +58,7 @@ const labSections=[
   ['时长分界','Time bounds','durationTitle','timing counts rational fraction RC rounding 分界 取整 枚举 序号 脉宽'],
   ['整数比较','Cross products','ratioTitle','product serial FPGA ROM check fault error rank 缩减 分数 页 乘积 误放行 校验']
 ]
-let pins=[], currentSection='experiment',noticeTimer,singleSection=false,topicFilter='all'
+let pins=[], currentSection='experiment',noticeTimer,singleSection=true,topicFilter='all'
 const topicLabels={all:['全部','All'],device:['器件','Device'],readout:['读出','Readout'],
   control:['断电','Switching'],materials:['实测与梁','Beams'],digital:['数字电路','Logic']}
 function updateStudyMode(){
@@ -84,6 +84,7 @@ function updateStudyMode(){
   for(const id of SECTIONS.slice(1))el(id).hidden=singleSection&&id!==currentSection
   el('export').hidden=singleSection&&!first
   renderLesson()
+  syncRail()
 }
 function moveSection(direction){
   const destination=SECTIONS[SECTIONS.indexOf(currentSection)+direction]
@@ -111,6 +112,7 @@ function activeChapter(){
   if(singleSection)return
   const chapter=SECTIONS.filter(id=>el(id).getBoundingClientRect().top<=92).at(-1)??SECTIONS[0]
   currentSection=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2?SECTIONS.at(-1):chapter
+  if(currentSection!==railActive)syncRail()
   for(const a of el('chapters').children){
     if(a.hash==='#'+currentSection){
       if(!a.hasAttribute('aria-current')){
@@ -126,19 +128,28 @@ function activeChapter(){
 let pendingLinkJump=false
 function cancelLinkJump(){pendingLinkJump=false}
 for(const event of ['wheel','pointerdown','keydown'])window.addEventListener(event,cancelLinkJump,{passive:true})
+let applyingLabHash=false
 function jumpLab(id,control=null){
   if(!SECTIONS.includes(id))return
   pendingLinkJump=['linkLab','faultLab','meterLab','loadingLab','dualLab','decoderLab','burstLab','envelopeLab','tubeLab','observerLab','diagnosisLab','enduranceLab','spectrumLab','ringLab','barrierLab','robustLab','guardLab','foldLab','pulseLab','portLab','packedLab','gateLab','durationLab','ratioLab'].includes(id)&&!singleSection&&!uartCapture?id:false
   if(singleSection&&id!=='experiment')pause()
+  dockSettings()
+  if(!applyingLabHash&&location.hash!=='#'+id&&(location.hash||id!=='experiment')){
+    history.pushState(null,'','#'+id)
+  }
   currentSection=id
   updateStudyMode()
+  if(singleSection)renderLabSection(id)
+  else ensureFullLabs()
   // Resolve preceding lazy panels before measuring the scroll destination.
   const panels={supply:renderSupply,recovery:renderRecovery,linkLab:renderLink,faultLab:renderFaults,meterLab:renderMeter,loadingLab:renderLoading,dualLab:renderDual,decoderLab:renderDecoder,burstLab:renderBurst,envelopeLab:renderEnvelope,tubeLab:renderTube,observerLab:renderObserver,diagnosisLab:renderDiagnosis,enduranceLab:renderEndurance,spectrumLab:renderSpectrum,ringLab:renderRing,barrierLab:renderBarrier,robustLab:renderRobust,guardLab:renderGuard,foldLab:renderFold,pulseLab:renderPulse,portLab:renderPort,packedLab:renderPacked,gateLab:renderGate,durationLab:renderDuration,ratioLab:renderRatio}
   for(const [key,render] of Object.entries(panels))
-    if(id===key||(!singleSection&&SECTIONS.indexOf(key)<SECTIONS.indexOf(id)))render(true)
+    if(!singleSection&&SECTIONS.indexOf(key)<=SECTIONS.indexOf(id))render(true)
   const section=el(id)
   section.tabIndex=-1
-  ;(control?el(control):section).focus({preventScroll:true})
+  const focusTarget=control?el(control):section
+  const hiddenPanel=settingsPanel.contains(focusTarget)&&!focusTarget.getClientRects().length
+  ;(hiddenPanel?el('quickSettings'):focusTarget).focus({preventScroll:true})
   if(singleSection)window.scrollTo(0,0)
   else {
     section.scrollIntoView()
@@ -218,6 +229,11 @@ function snapshotProject(){
     comparison:{profile:pairFront,change:pairKind,index:pairCursor},pins},PAIR_DATA)
 }
 function restoreProject(data,origin=null){
+  // A restored project changes the reference used for residuals. Retire any
+  // open snapshots before replacing the model. The source samples stay local.
+  el('reportDialog').close()
+  el('measurementDialog')?.close()
+  el('plotDialog').close()
   if(el('project').open)el('project').close()
   pause()
   lessonId=data.lesson??null
@@ -280,17 +296,22 @@ function restoreProject(data,origin=null){
   pairKind=data.comparison.change
   pairCursor=data.comparison.index
   flipKey=null
-  loadProbe(data.readout)
+  loadProbe(data.readout,true)
   range.value=data.display.tick
-  language()
+  language(true)
   jumpLab(data.section)
 }
 function openLabHash(){
+  applyingLabHash=true
+  try{applyLabFragment()}finally{applyingLabHash=false}
+}
+function applyLabFragment(){
   const hash=location.hash
   if(hash.startsWith('#project=')){
     try{restoreProject(parseFragment(hash,PAIR_DATA))}
     catch{notifyLab(tr('项目链接无效，当前设置已保留。','Invalid link. Current settings retained.'))}
   }else if(SECTIONS.includes(hash.slice(1)))jumpLab(hash.slice(1))
+  else if(!hash&&currentSection!=='experiment')jumpLab('experiment')
 }
 function renderPins(){
   const board=el('pinBoard')

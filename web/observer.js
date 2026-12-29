@@ -16,7 +16,8 @@ const observerNames={
 const observerStatuses=[
   ['可行','Feasible'],['越界','Out of range'],['冲突','Conflict'],['先前已拒绝','Blocked']
 ]
-const observerData=prepareObserver(Uint8Array.from(atob(OBSERVER_DATA),c=>c.charCodeAt(0)))
+let observerData
+function getObserverData(){return observerData??=prepareObserver(decodeOfflineBytes(OBSERVER_DATA))}
 let observerState=observerSettings(OBSERVER_DEFAULT),observerView,observerFormState
 function setObserver(s){
   observerState=observerSettings(s)
@@ -68,7 +69,7 @@ function drawObserver(row,hole){
 }
 function renderObserver(){
   const {id,edit,code,reopen}=observerState
-  observerView=observerStudy(observerData,observerState)
+  observerView=observerStudy(getObserverData(),observerState)
   const {selected:r,hole,changes,wire,computed}=observerView
   el('observerExamples').setAttribute('aria-label',tr('观测器示例','Observer examples'))
   for(const b of el('observerExamples').children){

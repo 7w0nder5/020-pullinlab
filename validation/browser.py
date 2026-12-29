@@ -59,7 +59,7 @@ with sync_playwright() as pw:
             page.goto(start.as_uri()+'#experiment')
             page.reload()
             if lang=='en':loc('#lang').click()
-            loc('#singleToggle').click()
+            assert loc('#singleToggle').get_attribute('aria-pressed')=='true'
             active(0)
             for index in range(1,len(ids)):
                 loc('#sectionNext').click()
@@ -72,9 +72,9 @@ with sync_playwright() as pw:
             active(1)
             loc('#grid button').first.click()
             active(0)
-            assert loc('#voltagePct').evaluate('e=>e===document.activeElement')
+            assert loc('#voltagePct' if width>990 else '#quickSettings').evaluate('e=>e===document.activeElement')
             page.keyboard.press('/')
-            if loc('#directory').is_hidden():loc('#directoryButton').click()
+            if loc('#directory').is_hidden():loc('#searchRail' if width>=1210 else '#directoryButton').click()
             selectors=loc('#labTopics button')
             assert selectors.count()==6
             groups=[]
@@ -151,9 +151,14 @@ with sync_playwright() as pw:
             page.wait_for_function('()=>Boolean(atlasArchive&&uartCapture)')
             if lang=='en':loc('#lang').click()
             change('voltagePct',88)
-            loc('#pin').click()
+            if loc('#pin').is_visible():
+                loc('#pin').click()
+            else:
+                loc('#projectButton').click()
+                loc('#pinInProject').click()
+                page.keyboard.press('Escape')
             before=page.evaluate('snapshotProject()')
-            loc('#directoryButton').click()
+            loc('#searchRail' if width>=1210 else '#directoryButton').click()
             loc('#lessonList').click()
             assert loc('#labResults button').count()==len(readings)
             loc('#labTopics [data-topic="digital"]').click()
@@ -200,7 +205,7 @@ with sync_playwright() as pw:
             assert loc('#lessonAdvance').is_hidden()
             loc('#lessonUndo').click()
             assert page.evaluate('snapshotProject()')==before
-            loc('#directoryButton').click()
+            loc('#searchRail' if width>=1210 else '#directoryButton').click()
             loc('#lessonList').click()
             loc('#findLab').fill('04C')
             loc('#findLab').press('Enter')
@@ -227,7 +232,7 @@ with sync_playwright() as pw:
             page.wait_for_function('()=>Boolean(atlasArchive&&uartCapture&&supplyResult)')
             page.wait_for_timeout(120)
             assert page.evaluate('currentSection')=='supply'
-            loc('#singleToggle').click()
+            assert loc('#singleToggle').get_attribute('aria-pressed')=='true'
             loc('#supplyExamples [data-example="residual"]').click()
             assert '7.1842' in loc('#supplyMetrics').inner_text()
             assert loc('#supplyCursor').input_value()=='352'
@@ -281,7 +286,7 @@ with sync_playwright() as pw:
             page.wait_for_function('()=>Boolean(atlasArchive&&uartCapture&&recoveryPoint)')
             page.wait_for_timeout(120)
             assert page.evaluate('currentSection')=='recovery'
-            loc('#singleToggle').click()
+            assert loc('#singleToggle').get_attribute('aria-pressed')=='true'
             loc('#recoveryExamples [data-example="safe"]').click()
             assert loc('#recoveryStats b').all_text_contents()==['0–42','0–25','25 / 32','0 / 32']
             assert '7.1289 µs' in loc('#recoveryDetail').inner_text()
@@ -344,7 +349,7 @@ with sync_playwright() as pw:
             page.wait_for_function('()=>Boolean(atlasArchive&&uartCapture&&linkResult)')
             page.wait_for_timeout(120)
             assert page.evaluate('currentSection')=='linkLab'
-            loc('#singleToggle').click()
+            assert loc('#singleToggle').get_attribute('aria-pressed')=='true'
             assert loc('#linkSummary b').all_text_contents()==['81,928','81,928','1','0','5,120','1']
             assert loc('#linkStages b').all_text_contents()==['2778','2886','2887']
             loc('#linkBefore').click()
@@ -420,6 +425,7 @@ with sync_playwright() as pw:
               Response.prototype.arrayBuffer=async function(){await gate;return load.call(this)}
             })()""")
             delayed.goto(start.as_uri()+'#linkLab')
+            delayed.locator('#singleToggle').click()
             assert delayed.evaluate('pendingLinkJump')
             delayed.keyboard.press('Alt+2')
             delayed.evaluate('resumeInflate()')
@@ -434,7 +440,7 @@ with sync_playwright() as pw:
             page.wait_for_function('()=>Boolean(atlasArchive&&uartCapture&&faultTable)')
             page.wait_for_timeout(120)
             assert page.evaluate('currentSection')=='faultLab'
-            loc('#singleToggle').click()
+            assert loc('#singleToggle').get_attribute('aria-pressed')=='true'
             assert loc('#faultMap button').count()==128
             assert loc('#faultMap .fault-pass').count()==8
             assert loc('#faultMap button[aria-pressed=true]').inner_text()=='4820'
@@ -492,10 +498,10 @@ with sync_playwright() as pw:
         for width,lang in [(1440,'zh-CN'),(320,'en')]:
             page.set_viewport_size({'width':width,'height':1100})
             page.goto(start.as_uri()+'?lang='+lang+'#meterLab')
-            page.wait_for_function('()=>Boolean(atlasArchive&&uartCapture&&faultTable)')
+            page.wait_for_function("()=>Boolean(atlasArchive&&uartCapture&&el('meterResult').textContent)")
             page.wait_for_timeout(120)
             assert page.evaluate('currentSection')=='meterLab'
-            loc('#singleToggle').click()
+            assert loc('#singleToggle').get_attribute('aria-pressed')=='true'
             assert loc('#meterRanges button').count()==2
             assert loc('#meterStats dd').all_text_contents()==['0.519665','1142.815 → 968.899','119  (1024–1142)']
             assert '0.299868  /  0.668830' in loc('#meterCenters').text_content()
@@ -543,10 +549,10 @@ with sync_playwright() as pw:
         for width,lang in [(1440,'zh-CN'),(320,'en')]:
             page.set_viewport_size({'width':width,'height':1170})
             page.goto(start.as_uri()+'?lang='+lang+'#loadingLab')
-            page.wait_for_function('()=>Boolean(atlasArchive&&uartCapture&&faultTable&&loadingResult)')
+            page.wait_for_function('()=>Boolean(atlasArchive&&uartCapture&&loadingResult)')
             page.wait_for_timeout(120)
             assert page.evaluate('currentSection')=='loadingLab'
-            loc('#singleToggle').click()
+            assert loc('#singleToggle').get_attribute('aria-pressed')=='true'
             def example(key):
                 loc('#loadingCases [data-example="'+key+'"]').click()
             example('induced')
@@ -604,10 +610,10 @@ with sync_playwright() as pw:
         for width,lang in [(1440,'zh-CN'),(320,'en')]:
             page.set_viewport_size({'width':width,'height':1060})
             page.goto(start.as_uri()+'?lang='+lang+'#dualLab')
-            page.wait_for_function('()=>Boolean(atlasArchive&&uartCapture&&faultTable&&dualView)')
+            page.wait_for_function('()=>Boolean(atlasArchive&&uartCapture&&dualView)')
             page.wait_for_timeout(120)
             assert page.evaluate('currentSection')=='dualLab'
-            loc('#singleToggle').click()
+            assert loc('#singleToggle').get_attribute('aria-pressed')=='true'
             assert loc('#dualPlan option').count()==256
             assert loc('#dualPlot rect').count()==31
             assert loc('#dualPlot circle').count()==226
@@ -667,7 +673,7 @@ with sync_playwright() as pw:
             page.goto(start.as_uri()+'?lang='+lang+'#experiment')
             page.reload()
             page.wait_for_function('()=>Boolean(uartCapture&&atlasArchive&&enduranceView)')
-            loc('#singleToggle').click()
+            assert loc('#singleToggle').get_attribute('aria-pressed')=='true'
             change('voltagePct',92)
             before=page.evaluate('snapshotProject()')
             def routes():
@@ -792,7 +798,7 @@ with sync_playwright() as pw:
             page.wait_for_function('()=>Boolean(uartCapture&&atlasArchive&&ratioView)')
             page.wait_for_timeout(220)
             assert page.evaluate('currentSection')=='ratioLab'
-            loc('#singleToggle').click()
+            assert loc('#singleToggle').get_attribute('aria-pressed')=='true'
             def example(name):
                 loc(f'#ratioExamples [data-example="{name}"]').click()
             def bit(i):
@@ -860,7 +866,7 @@ with sync_playwright() as pw:
             page.wait_for_function('()=>Boolean(uartCapture&&atlasArchive&&durationView)')
             page.wait_for_timeout(210)
             assert page.evaluate('currentSection')=='durationLab'
-            loc('#singleToggle').click()
+            assert loc('#singleToggle').get_attribute('aria-pressed')=='true'
             def example(name):
                 loc(f'#durationExamples [data-key="{name}"]').click()
             def group(name):
@@ -929,7 +935,7 @@ with sync_playwright() as pw:
             page.wait_for_function('()=>Boolean(uartCapture&&atlasArchive&&gateView)')
             page.wait_for_timeout(210)
             assert page.evaluate('currentSection')=='gateLab'
-            loc('#singleToggle').click()
+            assert loc('#singleToggle').get_attribute('aria-pressed')=='true'
             def example(name):
                 loc(f'#gateExamples [data-example="{name}"]').click()
             def limit(key):
@@ -994,7 +1000,7 @@ with sync_playwright() as pw:
             page.wait_for_function('()=>Boolean(uartCapture&&atlasArchive&&packedView)')
             page.wait_for_timeout(210)
             assert page.evaluate('currentSection')=='packedLab'
-            loc('#singleToggle').click()
+            assert loc('#singleToggle').get_attribute('aria-pressed')=='true'
             def example(name):
                 loc(f'#packedExamples [data-example="{name}"]').click()
             example('edge')
@@ -1054,7 +1060,7 @@ with sync_playwright() as pw:
             page.wait_for_function('()=>Boolean(uartCapture&&atlasArchive&&portView)')
             page.wait_for_timeout(210)
             assert page.evaluate('currentSection')=='portLab'
-            loc('#singleToggle').click()
+            assert loc('#singleToggle').get_attribute('aria-pressed')=='true'
             def example(name):
                 loc(f'#portExamples [data-example="{name}"]').click()
             def div(n):
@@ -1123,7 +1129,7 @@ with sync_playwright() as pw:
             page.wait_for_function('()=>Boolean(uartCapture&&atlasArchive&&pulseView)')
             page.wait_for_timeout(210)
             assert page.evaluate('currentSection')=='pulseLab'
-            loc('#singleToggle').click()
+            assert loc('#singleToggle').get_attribute('aria-pressed')=='true'
             def example(name):
                 loc(f'#pulseExamples [data-example="{name}"]').click()
             def limits():
@@ -1186,7 +1192,7 @@ with sync_playwright() as pw:
             page.wait_for_function('()=>Boolean(uartCapture&&atlasArchive&&foldView)')
             page.wait_for_timeout(210)
             assert page.evaluate('currentSection')=='foldLab'
-            loc('#singleToggle').click()
+            assert loc('#singleToggle').get_attribute('aria-pressed')=='true'
             def example(name):
                 loc(f'#foldExamples [data-example="{name}"]').click()
             def field(key):
@@ -1253,7 +1259,7 @@ with sync_playwright() as pw:
             page.wait_for_function('()=>Boolean(uartCapture&&atlasArchive&&guardView)')
             page.wait_for_timeout(190)
             assert page.evaluate('currentSection')=='guardLab'
-            loc('#singleToggle').click()
+            assert loc('#singleToggle').get_attribute('aria-pressed')=='true'
             def example(name):
                 loc(f'#guardExamples [data-example="{name}"]').click()
             def bit(pos):
@@ -1321,7 +1327,7 @@ with sync_playwright() as pw:
             page.wait_for_function('()=>Boolean(uartCapture&&atlasArchive&&robustView)')
             page.wait_for_timeout(190)
             assert page.evaluate('currentSection')=='robustLab'
-            loc('#singleToggle').click()
+            assert loc('#singleToggle').get_attribute('aria-pressed')=='true'
             def example(name):
                 loc(f'#robustExamples [data-example="{name}"]').click()
             def limits():
@@ -1384,7 +1390,7 @@ with sync_playwright() as pw:
             page.wait_for_function('()=>Boolean(uartCapture&&atlasArchive&&barrierView)')
             page.wait_for_timeout(160)
             assert page.evaluate('currentSection')=='barrierLab'
-            loc('#singleToggle').click()
+            assert loc('#singleToggle').get_attribute('aria-pressed')=='true'
             def example(name):
                 loc(f'#barrierExamples [data-example="{name}"]').click()
             def verdict():
@@ -1446,7 +1452,7 @@ with sync_playwright() as pw:
             page.wait_for_function('()=>Boolean(uartCapture&&atlasArchive&&ringView)')
             page.wait_for_timeout(200)
             assert page.evaluate('currentSection')=='ringLab'
-            loc('#singleToggle').click()
+            assert loc('#singleToggle').get_attribute('aria-pressed')=='true'
             def example(name):
                 loc(f'#ringExamples [data-example="{name}"]').click()
             example('split')
@@ -1506,7 +1512,7 @@ with sync_playwright() as pw:
             page.wait_for_function('()=>Boolean(uartCapture&&atlasArchive&&spectrumView)')
             page.wait_for_timeout(180)
             assert page.evaluate('currentSection')=='spectrumLab'
-            loc('#singleToggle').click()
+            assert loc('#singleToggle').get_attribute('aria-pressed')=='true'
             def example(name):
                 loc(f'#spectrumExamples [data-example="{name}"]').click()
             def signals():
@@ -1567,7 +1573,7 @@ with sync_playwright() as pw:
             page.wait_for_function('()=>Boolean(uartCapture&&atlasArchive&&enduranceView)')
             page.wait_for_timeout(150)
             assert page.evaluate('currentSection')=='enduranceLab'
-            loc('#singleToggle').click()
+            assert loc('#singleToggle').get_attribute('aria-pressed')=='true'
             def example(name):
                 loc(f'#enduranceExamples [data-example="{name}"]').click()
             def sampled():
@@ -1718,7 +1724,7 @@ with sync_playwright() as pw:
             page.wait_for_function('()=>Boolean(uartCapture&&atlasArchive&&diagnosisView)')
             page.wait_for_timeout(150)
             assert page.evaluate('currentSection')=='diagnosisLab'
-            loc('#singleToggle').click()
+            assert loc('#singleToggle').get_attribute('aria-pressed')=='true'
             def example(name):
                 loc(f'#diagnosisExamples [data-example="{name}"]').click()
             def verdict():
@@ -1788,7 +1794,7 @@ with sync_playwright() as pw:
             page.wait_for_function('()=>Boolean(uartCapture&&atlasArchive&&observerView)')
             page.wait_for_timeout(150)
             assert page.evaluate('currentSection')=='observerLab'
-            loc('#singleToggle').click()
+            assert loc('#singleToggle').get_attribute('aria-pressed')=='true'
             def example(name):
                 loc(f'#observerExamples [data-example="{name}"]').click()
             def status():
@@ -1853,7 +1859,7 @@ with sync_playwright() as pw:
             page.wait_for_function('()=>Boolean(uartCapture&&atlasArchive&&tubeView)')
             page.wait_for_timeout(150)
             assert page.evaluate('currentSection')=='tubeLab'
-            loc('#singleToggle').click()
+            assert loc('#singleToggle').get_attribute('aria-pressed')=='true'
             def example(name):
                 loc(f'#tubeExamples [data-example="{name}"]').click()
             def outcomes():
@@ -1910,10 +1916,10 @@ with sync_playwright() as pw:
         for width,lang in [(1440,'zh-CN'),(320,'en')]:
             page.set_viewport_size({'width':width,'height':1160})
             page.goto(start.as_uri()+'?lang='+lang+'#envelopeLab')
-            page.wait_for_function('()=>Boolean(atlasArchive&&uartCapture&&faultTable&&envelopeView)')
+            page.wait_for_function('()=>Boolean(atlasArchive&&uartCapture&&envelopeView)')
             page.wait_for_timeout(120)
             assert page.evaluate('currentSection')=='envelopeLab'
-            loc('#singleToggle').click()
+            assert loc('#singleToggle').get_attribute('aria-pressed')=='true'
             def example(name):
                 loc(f'#envelopeExamples [data-example="{name}"]').click()
             example('ramp')
@@ -1968,10 +1974,10 @@ with sync_playwright() as pw:
         for width,lang in [(1440,'zh-CN'),(320,'en')]:
             page.set_viewport_size({'width':width,'height':1160})
             page.goto(start.as_uri()+'?lang='+lang+'#burstLab')
-            page.wait_for_function('()=>Boolean(atlasArchive&&uartCapture&&faultTable&&burstView)')
+            page.wait_for_function('()=>Boolean(atlasArchive&&uartCapture&&burstView)')
             page.wait_for_timeout(120)
             assert page.evaluate('currentSection')=='burstLab'
-            loc('#singleToggle').click()
+            assert loc('#singleToggle').get_attribute('aria-pressed')=='true'
             def example(name):
                 loc(f'#burstExamples [data-example="{name}"]').click()
             example('ramp')
@@ -2032,10 +2038,10 @@ with sync_playwright() as pw:
         for width,lang in [(1440,'zh-CN'),(320,'en')]:
             page.set_viewport_size({'width':width,'height':1120})
             page.goto(start.as_uri()+'?lang='+lang+'#decoderLab')
-            page.wait_for_function('()=>Boolean(atlasArchive&&uartCapture&&faultTable&&decoderView)')
+            page.wait_for_function('()=>Boolean(atlasArchive&&uartCapture&&decoderView)')
             page.wait_for_timeout(120)
             assert page.evaluate('currentSection')=='decoderLab'
-            loc('#singleToggle').click()
+            assert loc('#singleToggle').get_attribute('aria-pressed')=='true'
             assert loc('#decoderRanks dd').last.inner_text()=='322'
             assert '#3606' in loc('#decoderRecord').inner_text()
             def example(i):
@@ -2092,6 +2098,11 @@ with sync_playwright() as pw:
             print(lang,'decoder handshakes, stalls, rounding, records and CSV passed',flush=True)
     def verify_base():
         page.goto(start.as_uri())
+        check()
+        assert loc('#sectionIndex b').inner_text()=='01 / 46'
+        # Keep the full-page regression, now reached via the explicit mode switch.
+        loc('#singleToggle').click()
+        assert loc('#singleNav').is_hidden()
         check()
         ids=page.locator('[id]').evaluate_all('nodes=>nodes.map(n=>n.id)')
         assert len(ids)==len(set(ids)),[key for key in set(ids) if ids.count(key)>1]
@@ -2888,12 +2899,7 @@ with sync_playwright() as pw:
                         script=sha256(Path(__file__).read_bytes()).hexdigest())
         binding=identity()
         base=out/'browser-base.json'
-        if mode=='labs':
-            record=json.loads(base.read_bytes())
-            if record['binding']!=binding:
-                raise ValueError('Base checks used different HTML, test source or Edge')
-            exercise_count=record['exerciseCount']
-        else:
+        if mode!='labs':
             exercise_count=verify_base()
             if identity()!=binding or errors:
                 raise ValueError('Base suite changed during validation or logged errors')
@@ -2931,6 +2937,12 @@ with sync_playwright() as pw:
         verify_routes()
         if identity()!=binding or errors:
             raise ValueError('Lab suite changed during validation or logged errors')
+        # Independent runs can overlap. Combine only once the identical base suite has passed.
+        if mode=='labs':
+            record=json.loads(base.read_bytes())
+            if record['binding']!=binding:
+                raise ValueError('Base checks used different HTML, test source or Edge')
+            exercise_count=record['exerciseCount']
         evidence = dict(htmlSha256=binding['html'],edge=b.version,
                         languages=LANGUAGES,widths=WIDTHS,offline=True,errors=errors,
                         pairedReplayWidths=[1440,390,320],pairedCsvMatches=True,

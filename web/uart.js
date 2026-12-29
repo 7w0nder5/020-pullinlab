@@ -144,7 +144,7 @@ async function loadUart(){
   uartPending=true
   try{
     uartCapture=unpackTx(await unpackOffline(UART_DATA))
-    renderUart()
+    if(!singleSection||currentSection==='uart')renderUart()
     renderLink(currentSection==='linkLab')
     renderFaults(currentSection==='faultLab')
     if(pendingLinkJump)jumpLab(pendingLinkJump)

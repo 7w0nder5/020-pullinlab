@@ -108,15 +108,19 @@ function showDesignScore(){
   renderDesignProbe()
 }
 
-function renderDesignProbe(){
-  const {config,phase,drive:wave}=probeData()
-  const {profile,leadUs}=designState
-  const n=+el('designHold').value,threshold=+el('designCode').value
+function prepareDesignInput(){
+  const {config,drive:wave}=probeData()
   const key=JSON.stringify([config,wave])
   if(designMotionKey!==key){
     designMeasure=prepareReadout(config,wave,DESIGN_RESOLUTION)
     designMotionKey=key
   }
+}
+function renderDesignProbe(){
+  const {config,phase,drive:wave}=probeData()
+  const {profile,leadUs}=designState
+  const n=+el('designHold').value,threshold=+el('designCode').value
+  prepareDesignInput()
   const current=designMeasure(FRONTS[profile],n)
   const series=current.phases[phase].samples
   const {clock,alarmUs,warningUs,verdict}=designReplay(series,current.hitUs,threshold,n,leadUs)
@@ -127,6 +131,7 @@ function renderDesignProbe(){
   if(clock>=0)parts.push('#'+(clock+1)+' @ '+fmt(alarmUs,4)+' µs')
   if(warningUs!==null)parts.push(tr('提前 ','Lead ')+fmt(warningUs,4)+' µs')
   text('designProbe',parts.join(' · '))
+  if(singleSection)return
   renderNoise()
   renderCutoff()
 }

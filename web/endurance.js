@@ -270,4 +270,3 @@ async function loadEndurance(){
     console.error(error)
   }
 }
-loadEndurance()

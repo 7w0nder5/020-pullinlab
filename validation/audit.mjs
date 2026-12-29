@@ -632,6 +632,36 @@ function verifyDistribution(){
   const html=text('docs/index.html')
   const browser=data('validation/browser.json')
   assert.equal(browser.htmlSha256,digest(bytes('docs/index.html')),'Rerun Edge checks, then review out/browser.json')
+  const shell=data('validation/shell-browser.json')
+  const measurement=data('validation/measurement-browser.json')
+  const report=data('validation/report-browser.json')
+  for(const record of [shell,measurement,report]){
+    assert.equal(record.htmlSha256,browser.htmlSha256,'Browser checks must cover the same page')
+    assert.equal(record.edge,browser.edge,'Browser checks must use the same Edge build')
+  }
+  for(const record of [shell,measurement]){
+    assert.equal(record.offline,true)
+    assert.deepEqual(record.errors,[])
+  }
+  for(const feature of ['history','baseline','expanded','mobile'])assert.equal(shell[feature],true)
+  assert.equal(new Set(shell.widths).size,14)
+  assert.equal(shell.layouts.length,shell.widths.length*browser.languages.length)
+  for(const lang of browser.languages){
+    for(const width of shell.widths)
+      assert.ok(shell.layouts.some(([l,w,h])=>l===lang&&w===width&&h>0))
+    const entry=measurement.cases.find(c=>c.language===lang)
+    assert.equal(entry.travelRoundTrip,true)
+    assert.equal(entry.synthetic.source,'synthetic')
+    assert.equal(entry.synthetic.matched,14)
+    assert.ok(Math.abs(entry.synthetic.rmse-0.005)<1e-9)
+    assert.equal(entry.mapped.source,'file')
+    assert.equal(entry.mapped.matched,3)
+  }
+  assert.equal(report.sections,46)
+  assert.deepEqual(report.languages,browser.languages)
+  assert.deepEqual(report.widths,[1400,390])
+  assert.equal(report.htmlPngBytes.length,2)
+  for(const [htmlSize,pngSize] of report.htmlPngBytes)assert.ok(htmlSize>pngSize&&pngSize>0)
   assert.deepEqual(browser.languages,['zh-CN','en'])
   assert.deepEqual(browser.errors,[])
   assert.equal(new Set(browser.widths).size,13)

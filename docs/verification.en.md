@@ -4,6 +4,32 @@
 
 Start with the result you want to check. The browser combines embedded data with local computation. Inspecting saved records, rerunning numerical solvers and simulating circuits require different tools.
 
+## Retest of 0.46.0
+
+Go from section 01 to 02 and use browser Back. In section 01, [import a trace and inspect the residuals](measurement.en.md), then [save a PNG or a standalone HTML report](report.en.md). The example adds 5 nm to simulated motion to exercise conversion and comparison. Synchronized measurements of motion, readout and cutoff and a physical board test remain outstanding.
+
+Each viewport ran five rounds in offline Microsoft Edge 159.0.4402.78 with rotating order and a fresh context for each page. The table shows group medians from [30 runs](../validation/experience.json). Dimensions are CSS pixels on a desktop. Paint measures first contentful paint. Load end uses `loadEventEnd`. Language timing runs from the click to the second animation frame callback. These timings do not measure how long a person needs to finish an experiment.
+
+| Viewport | Project | Height | Paint ms | Load end ms | Language ms |
+|---|---|---:|---:|---:|---:|
+| 1366 × 768 | 018 | 1,246 | 560 | 525.1 | 49.6 |
+| 1366 × 768 | 019 | 999 | 140 | 114.9 | 47.9 |
+| 1366 × 768 | **020** | **908** | **116** | **423.6** | **52.7** |
+| 390 × 844 | 018 | 1,941 | 516 | 493.8 | 38.6 |
+| 390 × 844 | 019 | 987 | 92 | 75.4 | 34.7 |
+| 390 × 844 | **020** | **974** | **88** | **390.9** | **43.0** |
+
+With one section visible by default, 020 had the shortest page and earliest paint at both sizes. Loading finished before 018 and after 019. Language switching took the longest. The initial desktop page still contains 4,314 elements compared with 314 for 018 and 433 for 019.
+
+With Python Playwright installed, run these commands at the repository root. Set `$edge` to the full path of Microsoft Edge's `msedge.exe`. The last command requires local copies of both comparison projects.
+
+```powershell
+python -B -X utf8 validation/shell_browser.py $edge docs/index.html
+python -B -X utf8 validation/measurement_browser.py $edge docs/index.html
+python -B -X utf8 validation/report_browser.py $edge docs/index.html
+python -B -X utf8 validation/experience.py $edge ../018-echoloom/docs/index.html ../019-lanescope/docs/index.html docs/index.html --trials 5
+```
+
 ## Review of 0.45.0
 
 **Measurements.** EchoLoom (018) reconstructs an image from 324 measured steel waveforms. LaneScope (019) tests insertion loss fits on 17 measured paths. PullInLab uses [45 static voltage readings for nine beam lengths](beam.en.md). Synchronized measurements of motion, readout and cutoff remain outstanding. The [FPGA replay](fpga.en.md) does not route `cut_active` to an external pin.
@@ -18,7 +44,7 @@ Start with the result you want to check. The browser combines embedded data with
 | 019 | 999 px | 123 ms | 987 px | 76 ms |
 | 020 | 36,327 px | 1,875 ms | 66,677 px | 1,850 ms |
 
-PullInLab opens all sections by default. **Focus** reduces section 01 to 970 px on the desktop viewport. Going from 01 to 02 this way leaves the URL and browser history length unchanged. Use the arrow beside the section number to return. Save the project and notebook separately before closing. Both 018 and 019 export PNG images of the current view. PullInLab exports data but lacks direct plot export and an external waveform importer.
+Version 0.45.0 opened all sections by default. Manually focusing section 01 reduced the desktop height to 970 px. Changing sections left the URL and browser history unchanged. PNG export and external waveform import were missing.
 
 **Clean checkout.** [.gitattributes](../.gitattributes) preserves 16 Windows validation records byte for byte. Changing CRLF to LF in `validation/readout.json` breaks the threshold circuit evidence check. Run `node tools/check.mjs --package` from a fresh checkout to verify the archive and rebuild.
 

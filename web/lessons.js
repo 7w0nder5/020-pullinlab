@@ -5,7 +5,10 @@ Object.assign(strings,{
 let lessonId=null,lessonOrigin=null,browsingLessons=false
 const lessonData={study:STUDY,phases:PHASE_DATA,paired:PAIR_DATA,design:DESIGN_DATA,
   get atlas(){return atlasArchive},get uart(){return uartCapture},
-  beam:beamResults,basis:repeatBasis,flex:FLEX_DATA,refit:REFIT_DATA,barrier:BARRIER_DATA,robust:ROBUST_DATA,pulse:PULSE_DATA,packed:PACKED_DATA,proof:WITNESS_DATA,tube:tubeData,observer:observerData,diagnosis:diagnosisData}
+  get beam(){return getBeamResults()},basis:repeatBasis,flex:FLEX_DATA,refit:REFIT_DATA,
+  barrier:BARRIER_DATA,robust:ROBUST_DATA,pulse:PULSE_DATA,packed:PACKED_DATA,proof:WITNESS_DATA,
+  get tube(){return getTubeData()},get observer(){return getObserverData()},
+  get diagnosis(){return getDiagnosisData()}}
 function setDirectoryView(useLessons){
   browsingLessons=useLessons
   text('sectionList',tr('实验区','Sections')+' · '+SECTIONS.length)

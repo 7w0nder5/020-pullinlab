@@ -8,7 +8,13 @@ Open `docs/index.html` in Microsoft Edge and select **EN**. The extracted offlin
 
 **Try exercise 04C.** Press **Ctrl + K**, choose **Exercises**, type **04C** and press Enter. Keep the offset at 17/32, enter 4.18 and select **Check**. The trip leads the stop by 4.18 ns. Change the offset to 10/32 and check again. The lead increases to 140.90 ns. Move one step left to 9/32 and the trip disappears. The last two settings differ by 19.53 ns. [See the notebook walkthrough](docs/notebook.en.md).
 
-To explore freely, select **Focus** and press **Ctrl + K**. Choose **Readout**, type **ADC** and press Enter to open section 04. Press **Shift + PageDown** to open 05. Select a trace that changes verdict and check its sampling times back in 04. Use the toolbar arrows to step between sections. Select **Focus** again to show the full page.
+The lab starts with one section. Use the sidebar or press **/** or **Ctrl + K** to find a section or exercise. Step between sections with the arrows, or use browser Back and Forward to revisit recent sections. **Show all** opens the long view. On narrow screens select **Tune** for live readings and controls.
+
+**Compare two runs.** In section 01, select **Set baseline** and adjust the drive voltage. Compare the two stop times and select **Restore** to return to the saved settings. Expand the chart using the corner icon and press Esc to return.
+
+**Bring your own data.** In [CSV overlay](docs/measurement.en.md), choose the time and reading columns and their units. Compare the trace with the simulation and export residuals. The synthetic example adds a 5 nm bias. [Report](docs/report.en.md) exports a PNG or standalone HTML document for any section. Save projects, external data and the notebook separately.
+
+![The device, response and settings in the first section](docs/overview.png)
 
 ## What can we say beyond the first four periods?
 

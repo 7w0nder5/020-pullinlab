@@ -28,8 +28,17 @@ for(const [id,step] of [['pairBack',-1],['pairNext',1]]) el(id).onclick=()=>{
   showPair()
 }
 
+const pairSummaries=new Map()
+function normalizePair(n){
+  if(!pairSummaries.has(n))pairSummaries.set(n,pairedAudit(PAIR_DATA,n))
+  const summary=pairSummaries.get(n)
+  const s=summary.stats[pairFront]
+  if(!s[pairKind])pairKind=Object.keys(changeNames).find(k=>s[k])
+  pairCursor=Math.min(pairCursor,s[pairKind]-1)
+  return summary
+}
 function renderPairs(n){
-  const {hits,clears,stats}=pairedAudit(PAIR_DATA,n)
+  const {hits,clears,stats}=normalizePair(n)
   el('pairHold').value=n
   text('pairN',n)
   text('pairTotals',tr('触限 '+hits+' 组 · 未触限 '+clears+' 组',hits+' stops · '+clears+' without a stop'))
@@ -63,7 +72,6 @@ function renderPairs(n){
     option.disabled=!s[key]
     select.add(option)
   }
-  if(!s[pairKind]) pairKind=Object.keys(changeNames).find(k=>s[k])
   select.value=pairKind
   collectPairs()
 }

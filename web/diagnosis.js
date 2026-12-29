@@ -14,8 +14,9 @@ const diagnosisNames={
 }
 const diagnosisColors=['#a8baca','#ffb56a','#c8acff','#56dec6']
 const diagnosisLabels=[['未触发','No alarm'],['多处可改','Several indices'],['只确定位置','Index only'],['唯一修复','Unique fix']]
-const diagnosisData=prepareDiagnosis(TUBE_DATA)
-const diagnosisBytes=Uint8Array.from(atob(DIAGNOSIS_MAP),c=>c.charCodeAt(0))
+let diagnosisData
+function getDiagnosisData(){return diagnosisData??=prepareDiagnosis(TUBE_DATA)}
+const diagnosisBytes=decodeOfflineBytes(DIAGNOSIS_MAP)
 const diagnosisGrids={AB:diagnosisBytes.subarray(0,4992),BA:diagnosisBytes.subarray(4992)}
 let diagnosisState=diagnosisSettings(DIAGNOSIS_DEFAULT),diagnosisView,diagnosisFormState
 let diagnosisSelection=0,diagnosisTop=0
@@ -121,7 +122,7 @@ function renderDiagnosis(){
   const {id,order,code}=diagnosisState
   const changed=diagnosisFormState!==diagnosisState
   if(changed){
-    diagnosisView=diagnosisStudy(diagnosisData,diagnosisState)
+    diagnosisView=diagnosisStudy(getDiagnosisData(),diagnosisState)
     el('diagnosisCode').value=code
     diagnosisSelection=0
     diagnosisFormState=diagnosisState

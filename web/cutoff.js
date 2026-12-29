@@ -69,7 +69,7 @@ function renderCutoff(){
     .map(label=>'<span>'+label+'</span>').join('')
   drawCutoff()
   renderCutStats()
-  renderDischarge()
+  if(!singleSection||currentSection==='discharge')renderDischarge()
 }
 
 function drawCutoff(){

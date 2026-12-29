@@ -12,7 +12,7 @@ Object.assign(strings,{
   guardTriples:['同址三错 · 4,495 种组合','Same-address triples · 4,495 patterns'],
   guardScope:['仅限理想阶跃的模型判据。存储字单错可纠正，双错被拦截。三错可能被误判为单错。地址比较要求请求端保持正确。串口记录来自 RTL 与通用综合网表仿真，未连接实物。','For the ideal step model only. The code corrects a single word error and blocks double errors. Three errors can look like one. Tag checks require an intact request. Serial data comes from RTL and generic netlist simulations. No hardware measurements.']
 })
-const guardArchive=prepareGuard(ROBUST_DATA,Uint8Array.from(atob(GUARD_DATA),c=>c.charCodeAt(0)))
+const guardArchive=prepareGuard(ROBUST_DATA,decodeOfflineBytes(GUARD_DATA))
 let guardState={...GUARD_DEFAULT},guardView=null
 const guardNames={
   clean:['原始记录','Clean'],next:['多 1 mV','Add 1 mV'],single:['一位错','One flip'],

@@ -23,13 +23,13 @@ const probeData=()=>({config:params,drive:probeDrive,phase:+el('phaseIndex').val
 const changing=hold=>PHASE_DATA.traces.filter(t=>Math.min(...t.longest)<hold && Math.max(...t.longest)>=hold)
 const opposite=(t,n)=>t.longest.findIndex(x=>(x>=n)!==(t.longest[0]>=n))
 
-function loadProbe(data){
+function loadProbe(data,deferRender=false){
   const {config,front,drive:which,phase}=readoutSetup(data)
   probeDrive=which
   el('phaseIndex').value=phase
   el('parasiticPct').value=front.parasiticPct
   el('bandwidthRatio').value=front.bandwidthRatio
-  update(config,true)
+  update(config,true,deferRender)
 }
 createGroup('phaseDrive',['step','ramp'],which=>{probeDrive=which;renderReadout()})
 for(const f of BANDWIDTHS)el('bandwidthRatio').add(new Option('',String(f)))
@@ -143,8 +143,9 @@ function renderReadout(){
     `下排为相位编号。零相位最长连续 ${zero} 点，当前相位 ${phase}/32 共采到 ${p.samples.length} 点，最长连续 ${p.longest} 点。深色格表示达到 N = ${n}。触限时不补采。`,
     `Lower row shows phase indices. Zero phase has a longest streak of ${zero}. Phase ${phase}/32 gives ${p.samples.length} samples and a longest streak of ${p.longest}. Dark cells reach N = ${n}. No extra clock at the stop.`))
   renderWitness(explainSwitch(phases,phase,n))
-  if(designReady)renderDesignProbe()
   drawProbe()
+  if(singleSection)return
+  if(designReady)renderDesignProbe()
   renderSupply()
   renderRecovery()
   renderMeter()

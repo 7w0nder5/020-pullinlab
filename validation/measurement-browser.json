@@ -1,0 +1,86 @@
+{
+  "edge": "159.0.4402.78",
+  "htmlSha256": "15b062e8facfce5f6e5906a4f8648761c7fcb4aeef41f5bb11e1905d1c07e550",
+  "offline": true,
+  "cases": [
+    {
+      "width": 1366,
+      "language": "zh-CN",
+      "synthetic": {
+        "source": "synthetic",
+        "drive": "step",
+        "quantity": "displacement",
+        "unit": "µm",
+        "count": 14,
+        "matched": 14,
+        "excluded": 0,
+        "offsetUs": 0,
+        "startUs": 0,
+        "endUs": 8.125,
+        "rmse": 0.0050000001180462135,
+        "mae": 0.005000000118046205,
+        "bias": 0.005000000118046205,
+        "maxAbs": 0.005000000493362133,
+        "peakErrorUs": 3.75
+      },
+      "mapped": {
+        "source": "file",
+        "drive": "step",
+        "quantity": "displacement",
+        "unit": "µm",
+        "count": 3,
+        "matched": 3,
+        "excluded": 0,
+        "offsetUs": 0,
+        "startUs": 0,
+        "endUs": 0.65,
+        "rmse": 0.01303304062900194,
+        "mae": 0.010619410961072452,
+        "bias": -0.009952744294405786,
+        "maxAbs": 0.0194580850301067,
+        "peakErrorUs": 0.65
+      },
+      "travelRoundTrip": true
+    },
+    {
+      "width": 320,
+      "language": "en",
+      "synthetic": {
+        "source": "synthetic",
+        "drive": "step",
+        "quantity": "displacement",
+        "unit": "µm",
+        "count": 14,
+        "matched": 14,
+        "excluded": 0,
+        "offsetUs": 0,
+        "startUs": 0,
+        "endUs": 8.125,
+        "rmse": 0.0050000001180462135,
+        "mae": 0.005000000118046205,
+        "bias": 0.005000000118046205,
+        "maxAbs": 0.005000000493362133,
+        "peakErrorUs": 3.75
+      },
+      "mapped": {
+        "source": "file",
+        "drive": "step",
+        "quantity": "displacement",
+        "unit": "µm",
+        "count": 3,
+        "matched": 3,
+        "excluded": 0,
+        "offsetUs": 0,
+        "startUs": 0,
+        "endUs": 0.65,
+        "rmse": 0.01303304062900194,
+        "mae": 0.010619410961072452,
+        "bias": -0.009952744294405786,
+        "maxAbs": 0.0194580850301067,
+        "peakErrorUs": 0.65
+      },
+      "travelRoundTrip": true
+    }
+  ],
+  "errors": []
+}

@@ -37,7 +37,7 @@ if(phases.count!==PHASES || phases.traces.length!==study.rows.length*2 ||
      t.longest[0]!==study.rows[i>>1][t.drive+'Longest'])) throw Error('Regenerate validation/phases.json')
 if (JSON.stringify(study.defaults)!==JSON.stringify(DEFAULTS) || study.stopFraction!==STOP ||
     study.cycles!==PERIODS || study.rows.length!==186) throw Error('Regenerate validation/study.json')
-const modules=['lab','readout','paired','design','noise','cutoff','discharge','population','comparison','sensitivity','atlas','uart','beam','beam-spread','flex','flex-study','refit','allocation','witness','supply','recovery','link','faults','meter','loading','dual','decoder','decoder-study','burst','envelope','tube','observer','diagnosis','stress','endurance','prefix','spectrum','ring','barrier','robust','../guard/model','guard','../fold/model','fold','pulse','port','../packed/model','packed','../gate/model','gate','duration','../ratio/model','ratio','lessons','project','notebook','routes']
+const modules=['lab','readout','paired','design','noise','cutoff','discharge','population','comparison','sensitivity','atlas','uart','beam','beam-spread','flex','flex-study','refit','allocation','witness','supply','recovery','link','faults','meter','loading','dual','decoder','decoder-study','burst','envelope','tube','observer','diagnosis','stress','endurance','prefix','spectrum','ring','barrier','robust','../guard/model','guard','../fold/model','fold','pulse','port','../packed/model','packed','../gate/model','gate','duration','../ratio/model','ratio','lessons','project','notebook','routes','measurement','report']
 function inlineModule(name,i){
   const code=text('src/'+name+'.mjs').replace(/^import .* from '(?:\.\/([a-z0-9_-]+)|(\.\.\/(?:guard|fold|packed|gate|ratio)\/model))\.mjs'$/gm,(_,local,external)=>{
     const dependency=local??external
@@ -50,7 +50,7 @@ function inlineModule(name,i){
 const enduranceAsset=suffix=>JSON.stringify(Object.fromEntries(['main','control'].map(profile=>
   [profile,readFileSync(resolve(root,'stress/'+profile+suffix)).toString('base64')])))
 const pieces={
-  STYLE:['style','readout','paired','project','design','noise','cutoff','discharge','comparison','sensitivity','atlas','uart','beam','flex','refit','witness','supply','recovery','link','faults','meter','loading','dual','decoder','burst','envelope','tube','observer','diagnosis','endurance','prefix','spectrum','ring','barrier','robust','guard','fold','pulse','port','packed','gate','duration','ratio','notebook','routes'].map(name=>text('web/'+name+'.css')).join('\n'),
+  STYLE:['style','readout','paired','project','design','noise','cutoff','discharge','comparison','sensitivity','atlas','uart','beam','flex','refit','witness','supply','recovery','link','faults','meter','loading','dual','decoder','burst','envelope','tube','observer','diagnosis','endurance','prefix','spectrum','ring','barrier','robust','guard','fold','pulse','port','packed','gate','duration','ratio','notebook','routes','shell','measurement','report'].map(name=>text('web/'+name+'.css')).join('\n'),
   CORE:"'use strict'\n"+modules.map(inlineModule).join('\n'),
   CUTDATA:'const CUT_DATA = '+JSON.stringify(cutoff).replaceAll('<','\\u003c'),
   CUTOFF:text('web/cutoff.js'),
@@ -127,9 +127,13 @@ const pieces={
   STUDY:'const STUDY = '+JSON.stringify(study).replaceAll('<','\\u003c'),
   DEVICE:text('web/plate.js'), PLOT:text('web/plot.js'), APP:text('web/app.js'),
   ROUTES:text('web/routes.js'),
+  SHELL:text('web/shell.js'),
+  MEASUREMENT:text('web/measurement.js'),
+  REPORT:text('web/report.js'),
   SESSION:text('web/session.js')
 }
-let html=text('web/index.html')
+// Exclude the 45 inactive panels from layout before the inline solver starts.
+let html=text('web/index.html').replaceAll('<section class="scan','<section hidden class="scan')
 const templateIds=new Set()
 for(const [,id] of html.matchAll(/\sid="([^"]+)"/g)){
   if(templateIds.has(id))throw Error('Duplicate template id '+id)

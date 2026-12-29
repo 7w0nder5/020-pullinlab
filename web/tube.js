@@ -12,7 +12,8 @@ Object.assign(strings,{
 const tubeNames={missed:['拍间超限','Between ticks'],reverse:['交换顺序','Reverse order'],boundary:['区间跨界','Boundary'],
   limit:['每拍 500 ppm','500 ppm'],largest:['最大差值','Largest gap'],close:['最小差值','Smallest gap']}
 const tubeWords={within:['未超限','Within'],over:['超限','Over'],boundary:['跨界','Boundary']}
-const tubeData={AB:tubeSummary(TUBE_DATA.AB),BA:tubeSummary(TUBE_DATA.BA)}
+let tubeData
+function getTubeData(){return tubeData??={AB:tubeSummary(TUBE_DATA.AB),BA:tubeSummary(TUBE_DATA.BA)}}
 let tubeState=tubeSettings(TUBE_DEFAULT),tubeView,tubePoint=0,tubeNear=true,tubeWindow=[0,128],tubeShown
 let tubeFormState
 const tubeBracket=(bounds,scale=1e6)=>bounds.map(x=>(x/scale).toFixed(6)).join(' – ')
@@ -57,7 +58,7 @@ function tubePeakPoint(){
 function renderTube(){
   const {order,index,cap}=tubeState
   const next=order+'/'+index
-  tubeView=tubeStudy(tubeData,tubeState)
+  tubeView=tubeStudy(getTubeData(),tubeState)
   if(tubeShown!==next){
     tubeShown=next
     tubePoint=tubePeakPoint()

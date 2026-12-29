@@ -16,11 +16,16 @@ START = """020 · PullInLab
 点“载入参数”可选择 examples 中的 JSON。README.md 介绍实验，NEXT.md 记录续做位置。
 在“模型说明”里选“学习路线”，可按问题顺序浏览 46 个实验区。
 按 Ctrl + K，点“练习”，输入 04C 后回车。调整采样偏移，再点“核对”。
+默认只打开当前区。用箭头切区，浏览器前进或后退可重访。窄屏点“调参”。
+点“外部波形”导入 CSV 或试用合成样表。点“报告”下载 PNG 或独立 HTML。见 docs/measurement.md 与 docs/report.md。
 动态器件与电路采用仿真。第 15–19 区使用文献静态实测值、梁模型与实验设计。来源和许可见 docs/beam.md。
 源码、复算脚本和验证记录都在本目录。
 
 Extract the package, open PullInLab.html in Microsoft Edge and select EN.
 Choose Model, then Study routes to follow a question across the 46 sections.
+Use the arrows to switch sections and Tune to adjust settings on a small screen.
+Open CSV overlay to import data or try the synthetic sample. Report saves PNG and standalone HTML.
+See docs/measurement.en.md and docs/report.en.md.
 Press Ctrl + K, choose Exercises, type 04C and press Enter. Vary the offset and click Check.
 See README.en.md for the experiments and commands. Device dynamics and circuits are simulated.
 Sections 15–19 cover published static measurements, beam models and experimental design.

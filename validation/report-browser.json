@@ -1,0 +1,23 @@
+{
+  "edge": "159.0.4402.78",
+  "htmlSha256": "15b062e8facfce5f6e5906a4f8648761c7fcb4aeef41f5bb11e1905d1c07e550",
+  "sections": 46,
+  "widths": [
+    1400,
+    390
+  ],
+  "languages": [
+    "zh-CN",
+    "en"
+  ],
+  "htmlPngBytes": [
+    [
+      464009,
+      345171
+    ],
+    [
+      489348,
+      364133
+    ]
+  ]
+}

@@ -1,0 +1,9 @@
+#reportDialog{width:min(840px,94vw);padding:clamp(15px,3vw,28px);max-height:92dvh;overflow:auto}
+#reportDialog h2{font-size:clamp(17px,2.4vw,24px);margin:0 40px 12px 0}
+#reportDialog p{font-size:14px;color:#385560;line-height:1.6;overflow-wrap:anywhere}
+#reportPreview{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;vertical-align:middle}
+#reportDialog .reportActions{position:sticky;bottom:0;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;background:white;padding-block:10px;border-top:1px solid var(--line)}
+#reportPng{border:1px solid #9ebcbb}
+#reportDialog button:disabled{opacity:.5;cursor:default}
+#reportClose{position:absolute;top:12px;right:12px;width:36px;height:36px;font-size:24px;padding:0}
+@media(max-width:480px){#reportDialog .reportActions{justify-content:stretch;gap:6px}#reportDialog .reportActions button{flex:auto;font-size:13px;padding:7px}}

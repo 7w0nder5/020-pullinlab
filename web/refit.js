@@ -67,7 +67,7 @@ function renderRefit(){
 
 function activePlan(){
   const {noise}=planView
-  if(!planProblems.has(noise))planProblems.set(noise,planSolve(REFIT_DATA.scenarios,beamResults.groups,noise))
+  if(!planProblems.has(noise))planProblems.set(noise,planSolve(REFIT_DATA.scenarios,getBeamResults().groups,noise))
   return planProblems.get(noise)
 }
 for(let i=0;i<9;i++)for(const id of ['planFrom','planTo'])
