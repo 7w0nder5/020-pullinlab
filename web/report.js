@@ -233,6 +233,9 @@ function reportCanvas(report,root){
   if(report.section==='design')summary.unshift(tr('阈值 1152–2176，步长 32 · 斜纹超过上限 · 白点为自动选择','Threshold 1152–2176, step 32 · hatched cells exceed the cap · dot marks the automatic choice'))
   if(report.measurement){
     const m=report.measurement
+    summary.unshift(tr('时间 RMSE ','Time RMSE ')+measurementLabel(m.timeRmse)+' '+m.unit+' · '+
+      tr('覆盖 ','Covered ')+measurementLabel(100*m.coverage)+'% · '+tr('间隔上限 ','Max gap ')+
+      (m.maxGapUs===null?tr('不限','None'):measurementLabel(m.maxGapUs)+' µs'))
     summary.unshift(tr('波形对照','Trace comparison')+' · '+m.source+' · '+m.drive+' · '+m.matched+'/'+m.count+' · RMSE '+(m.rmse===null?'—':Number(m.rmse).toPrecision(5)+' '+m.unit))
   }
   for(let i=0;i<Math.min(summary.length,5);i++){
@@ -257,7 +260,7 @@ function reportCapture(overlay=false){
   if(overlay){
     report.title=tr('外部波形与仿真对照','External trace and simulation')
     report.source=tr('docs/measurement.md','docs/measurement.en.md')
-    report.readings=['measurementOrigin','measurementSummary','measurementStats']
+    report.readings=['measurementOrigin','measurementSummary','measurementStats','measurementIntegral','measurementCoverage']
     report.settings={config:project.readout.config}
     report.scope+=' '+tr('图中包含输入波形。原始表格和文件名未写入。','The image shows the imported trace. The source table and filename are omitted.')
   }

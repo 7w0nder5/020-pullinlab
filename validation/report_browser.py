@@ -61,6 +61,7 @@ def check_downloads(page):
     assert overlay_name == 'PullInLab-01-overlay.html'
     assert overlay_image.encode() in overlay_html and b'synthetic-displacement.csv' not in overlay_html
     assert b'measurement.' in overlay_html and b'<script' not in overlay_html
+    assert all(key in overlay_html for key in [b'timeRmse', b'skippedGaps', b'coverage', b'timePeakUs'])
     page.locator('#reportClose').click()
     page.wait_for_selector('#measurementDialog', state='visible')
     page.keyboard.press('Escape')

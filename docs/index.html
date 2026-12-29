@@ -2218,14 +2218,15 @@ body:has(dialog[open]){overflow:hidden}
 #measurementDialog .measurementHint{font-size:13px}
 #measurementMap{background:var(--bg);border:1px solid var(--line);border-radius:10px;margin-top:12px;padding:12px}
 #measurementName{font:600 13px var(--mono)}
-.measurementFields{display:grid;grid-template-columns:1.35fr 1fr 1.35fr 1fr 1fr 1.15fr;gap:9px;margin-top:8px}
+.measurementFields{display:grid;grid-template-columns:1.35fr 1fr 1.35fr 1fr 1fr 1.15fr 1.15fr;gap:9px;margin-top:8px}
 .measurementFields label{min-width:0;font-size:12px;color:var(--muted);display:flex;flex-direction:column;justify-content:end}
 .measurementFields select,.measurementFields input{font:14px "Segoe UI","Microsoft YaHei",sans-serif;min-width:0;width:100%;border:1px solid #bdced2;border-radius:5px;padding:6px;color:var(--ink);background:white;margin-top:3px;min-height:36px}
 #measurementStatus:empty{margin:0}
 #measurementStatus.measurementError{color:#a0341b;font-weight:600}
 #measurementSummary{font-weight:600;color:var(--teal);margin-top:12px}
-#measurementStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 12px;color:var(--muted);font-size:13px}
-#measurementStats strong{display:block;color:var(--ink);font:600 16px/1.5 var(--mono)}
+#measurementStats,#measurementIntegral{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0 10px;color:var(--muted);font-size:13px}
+#measurementStats strong,#measurementIntegral strong{display:block;color:var(--ink);font:600 16px/1.5 var(--mono)}
+#measurementIntegral{border-left:3px solid var(--teal);background:var(--bg);padding:6px 8px}
 .measurementPanel{background:var(--dark);color:white;border-radius:12px;padding:12px 16px}
 .measurementLegend{display:flex;justify-content:center;gap:5px 20px;flex-wrap:wrap;color:#d7e6ef;font-size:13px}
 .measurementLegend span:before{content:'';display:inline-block;width:19px;border-top:2px solid var(--aqua);vertical-align:middle;margin-right:6px}
@@ -2241,7 +2242,7 @@ body:has(dialog[open]){overflow:hidden}
   #measurementDialog h2{font-size:19px}
   #measurementDialog .measurementActions{gap:5px}
   #measurementDialog button:not(.dismiss){padding:7px 9px;font-size:13px}
-  #measurementStats,.measurementFields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #measurementStats,#measurementIntegral,.measurementFields{grid-template-columns:repeat(2,minmax(0,1fr))}
   .measurementPanel{padding:12px 9px}
 }
 
@@ -13589,7 +13590,7 @@ function routeProgress(route,rows){
 const MEASUREMENT_LIMIT=2*1024*1024
 const MEASUREMENT_ROWS=50000
 const MEASUREMENT_TRACES='drive,time_us,voltage_V,x_over_gap,displacement_um,capacitance_fF,du_ds,energy_pJ,dissipation_pJ,drive_work_pJ,energy_residual_pJ,stop'
-const MEASUREMENT_TIME={s:1e6,ms:1e3,us:1,ns:1e-3}
+const MEASUREMENT_TIME_EXP={s:6,ms:3,us:0,ns:-3}
 const MEASUREMENT_UNITS={
   um:['displacement','µm',1],nm:['displacement','µm',1e-3],m:['displacement','µm',1e6],
   fF:['capacitance','fF',1],pF:['capacitance','fF',1e3],F:['capacitance','fF',1e15],
@@ -13661,14 +13662,38 @@ function measurementNumber(field,line=0){
   return n
 }
 
+// The offset often cancels a much larger trigger time. Add the canonical
+// decimal inputs before rounding once to microseconds. Work is bounded by
+// the exponent range of a finite Number, even for a very long CSV field.
+function measurementDecimal(value,shift){
+  const [digits,e]=value.toExponential().split('e')
+  const point=digits.indexOf('.')
+  return {n:BigInt(digits.replace('.','')),e:Number(e)+shift-(point<0?0:digits.length-point-1)}
+}
+function measurementTime(value,shift,offset){
+  if(!offset&&shift===0)return value
+  const v=measurementDecimal(value,shift)
+  if(!offset)return Number(v.n+'e'+v.e)
+  const e=Math.min(v.e,offset.e)
+  const sum=v.n*10n**BigInt(v.e-e)+offset.n*10n**BigInt(offset.e-e)
+  return Number(sum+'e'+e)
+}
+
 function readMeasurement(table,mapping){
   const {headers,rows,traces}=table
-  const {timeColumn,valueColumn,timeUnit,valueUnit,drive,offsetUs}=mapping
+  const keys=['timeColumn','valueColumn','timeUnit','valueUnit','drive','offsetUs']
+  if(!mapping||typeof mapping!=='object'||Array.isArray(mapping)||
+      !keys.every(k=>Object.hasOwn(mapping,k))||
+      Object.keys(mapping).some(k=>k!=='maxGapUs'&&!keys.includes(k)))measurementFail('mapping')
+  const {timeColumn,valueColumn,timeUnit,valueUnit,drive,offsetUs,maxGapUs=null}=mapping
   if(![timeColumn,valueColumn].every(i=>Number.isInteger(i)&&i>=0&&i<headers.length)||
-      timeColumn===valueColumn||!Object.hasOwn(MEASUREMENT_TIME,timeUnit)||
+      timeColumn===valueColumn||typeof timeUnit!=='string'||typeof valueUnit!=='string'||
+      !Object.hasOwn(MEASUREMENT_TIME_EXP,timeUnit)||
       !Object.hasOwn(MEASUREMENT_UNITS,valueUnit)||!['step','ramp'].includes(drive))measurementFail('mapping')
   if(!Number.isFinite(offsetUs)||Math.abs(offsetUs)>1e9)measurementFail('offset')
+  if(maxGapUs!==null&&(!Number.isFinite(maxGapUs)||maxGapUs<=0))measurementFail('gap')
   const [quantity,unit,scale]=MEASUREMENT_UNITS[valueUnit]
+  const offset=offsetUs===0?null:measurementDecimal(offsetUs,0)
   const samples=[]
   for(const [index,row] of rows.entries()){
     const line=index+2
@@ -13676,7 +13701,7 @@ function readMeasurement(table,mapping){
       if(!['step','ramp'].includes(row[0]))measurementFail('drive',line)
       if(row[0]!==drive)continue
     }
-    const us=measurementNumber(row[timeColumn],line)*MEASUREMENT_TIME[timeUnit]+offsetUs
+    const us=measurementTime(measurementNumber(row[timeColumn],line),MEASUREMENT_TIME_EXP[timeUnit],offset)
     const value=measurementNumber(row[valueColumn],line)*scale
     if(!Number.isFinite(us)||Math.abs(us)>1e9||!Number.isFinite(value)||Math.abs(value)>1e12)
       measurementFail('range',line)
@@ -13684,7 +13709,55 @@ function readMeasurement(table,mapping){
     samples.push({us,value,line})
   }
   if(samples.length<2)measurementFail('rows')
-  return {drive,offsetUs,quantity,unit,samples}
+  return {drive,offsetUs,quantity,unit,samples,maxGapUs}
+}
+
+// Test the original timestamps. A single subtraction can put e.g. 0.4 - 0.3
+// just above a 0.1 us limit. Allow roundoff, never a material fraction of a gap.
+function measurementGapExceeded(a,b,limit){
+  if(limit==null)return false
+  const tol=Math.min(limit*1e-9,4*Number.EPSILON*Math.max(Math.abs(a),Math.abs(b)))
+  return b-a>limit+tol
+}
+
+// Merge the knots of both polylines in one pass. Integrating only between
+// residual samples misses any model peak between two external readings.
+function measurementTimeStats(rows,reference,maxGapUs){
+  let cursor=0,coveredUs=0,skippedGaps=0,largestGapUs=null
+  let timeMaxAbs=null,timePeakUs=null,area=0,absolute=0,squares=0
+  function accumulate(start,a,end,b){
+    const dt=end-start,x=Math.abs(a),y=Math.abs(b)
+    if(timeMaxAbs===null||x>timeMaxAbs){timeMaxAbs=x;timePeakUs=start}
+    if(y>timeMaxAbs){timeMaxAbs=y;timePeakUs=end}
+    area+=dt*(a+b)/2
+    squares+=dt*((a+b)**2+a*a+b*b)/6
+    // A zero crossing splits the absolute-error trapezoid into two triangles.
+    const meanAbs=(a<0&&b>0)||(a>0&&b<0)?(x*x+y*y)/(x+y)/2:(x+y)/2
+    absolute+=dt*meanAbs
+  }
+  for(let i=1;i<rows.length;i++){
+    const left=rows[i-1],right=rows[i]
+    if(left.error===null||right.error===null)continue
+    const gap=right.us-left.us
+    largestGapUs=Math.max(largestGapUs??0,gap)
+    if(measurementGapExceeded(left.us,right.us,maxGapUs)){skippedGaps++;continue}
+    coveredUs+=gap
+    while(cursor<reference.length&&reference[cursor].us<=left.us)cursor++
+    let start=left.us,err=left.error
+    while(cursor<reference.length&&reference[cursor].us<right.us){
+      const p=reference[cursor++]
+      const e=left.value+(right.value-left.value)*((p.us-left.us)/gap)-p.value
+      accumulate(start,err,p.us,e)
+      start=p.us
+      err=e
+    }
+    accumulate(start,err,right.us,right.error)
+  }
+  const windowUs=reference.at(-1).us-reference[0].us
+  return {maxGapUs,largestGapUs,skippedGaps,coveredUs,windowUs,
+    coverage:Math.min(1,coveredUs/windowUs),
+    timeBias:coveredUs?area/coveredUs:null,timeMae:coveredUs?absolute/coveredUs:null,
+    timeRmse:coveredUs?Math.sqrt(squares/coveredUs):null,timeMaxAbs,timePeakUs}
 }
 
 // Compare at imported timestamps. Never hold a terminal event past the stop.
@@ -13716,7 +13789,8 @@ function compareMeasurement(input,model){
   const count=rows.length
   const metrics={drive,quantity,unit,count,matched,excluded:count-matched,offsetUs,
     startUs:rows[0].us,endUs:rows.at(-1).us,rmse:matched?Math.sqrt(squares/matched):null,
-    mae:matched?absolute/matched:null,bias:matched?sum/matched:null,maxAbs,peakErrorUs}
+    mae:matched?absolute/matched:null,bias:matched?sum/matched:null,maxAbs,peakErrorUs,
+    ...measurementTimeStats(rows,reference,input.maxGapUs??null)}
   return {metrics,reference,rows}
 }
 
@@ -13821,11 +13895,13 @@ function reportContext(project,external=null){
   let measurement=null
   if(n===1&&external){
     measurement={}
-    for(const key of ['source','drive','quantity','unit','count','matched','excluded','startUs','endUs','rmse','mae','bias','maxAbs','peakErrorUs','offsetUs']){
+    for(const key of ['source','drive','quantity','unit','count','matched','excluded','startUs','endUs','rmse','mae','bias','maxAbs','peakErrorUs','offsetUs',
+      'maxGapUs','largestGapUs','skippedGaps','coveredUs','windowUs','coverage','timeBias','timeMae','timeRmse','timeMaxAbs','timePeakUs']){
       const v=external[key]
       if(v===null||Number.isFinite(v)||typeof v==='string')measurement[key]=v
     }
     scope+=' '+t('误差按重叠区内的外部值减仿真值计算，不外推。外部 CSV 来源未经验证。合成示例不能作为实测。项目不保存原始数据。','Errors use external minus simulated values over the overlap only, without extrapolation. External CSV provenance is unverified. Synthetic examples are not measurements. Projects omit raw samples.')
+    scope+=' '+t('逐点统计按样本等权。时间统计只积分窗口内相邻有效点之间的折线，跳过超过间隔上限的区间。覆盖率以整个仿真时窗为分母。插值峰值不能证明真实峰值。','Sample statistics give each reading one vote. Time statistics integrate linear traces between adjacent in-window readings within the gap limit. Coverage uses the full simulation window. Interpolated peaks do not establish physical peaks.')
   }
   return {section,number:String(n).padStart(2,'0'),format,language,settings,source,scope,measurement,readings:readings.split(' '),grid}
 }
@@ -21729,17 +21805,25 @@ function measurementPlot(comparison,index){
   svg.push(path(reference,MINT,''))
   // Retain first, last and the two extrema of each occupied pixel column.
   const shown=[]
+  let penUp=true
   for(let i=0;i<rows.length;){
     let min=i,max=i,j=i+1
     while(j<rows.length&&Math.floor(x(rows[j].us))===Math.floor(x(rows[i].us))){
+      if(measurementGapExceeded(rows[j-1].us,rows[j].us,metrics.maxGapUs))break
       if(rows[j].value<rows[min].value)min=j
       if(rows[j].value>rows[max].value)max=j
       j++
     }
-    for(const k of new Set([i,Math.min(min,max),Math.max(min,max),j-1]))shown.push(rows[k])
+    const disconnected=penUp
+    for(const k of new Set([i,Math.min(min,max),Math.max(min,max),j-1])){
+      shown.push((penUp?'M':'L')+position(rows[k]))
+      penUp=false
+    }
+    penUp=j<rows.length&&measurementGapExceeded(rows[j-1].us,rows[j].us,metrics.maxGapUs)
+    if(disconnected&&(penUp||j===rows.length)&&j===i+1&&rows.length>100)shown.push('h0.01')
     i=j
   }
-  svg.push(path(shown,ORANGE,'stroke-dasharray="5 4"'))
+  svg.push('<path d="'+shown.join(' ')+'" fill="none" stroke="'+ORANGE+'" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 4"/>')
   if(rows.length<=100)for(const p of rows)
     svg.push('<circle cx="'+x(p.us)+'" cy="'+y(p.value)+'" fill="'+ORANGE+'" r="2.7"/>')
   const p=rows[index]
@@ -21765,6 +21849,7 @@ function measurementMessage(error){
     range:['换算后的时间或读数超出范围。','Converted time or reading is out of range.'],
     order:['时间必须严格递增。','Times must strictly increase.'],
     offset:['时间平移量限于 ±10⁹ µs。','Time shift must be within ±10⁹ µs.'],
+    gap:['最大间隔须为正数，留空表示不限。','Enter a positive gap limit or leave it blank.'],
     drive:['驱动列只接受 step 或 ramp。','Drive must be step or ramp.'],
     mapping:['请指定两个不同的列和对应的单位。','Choose two different columns and their units.']
   }
@@ -21799,6 +21884,7 @@ el('measurementOpen').onclick=()=>{
         <label>${tr('读数单位','Signal unit')}<select id="measurementValueUnit"></select></label>
         <label>${tr('仿真驱动','Model drive')}<select id="measurementDrive"><option value="step">${tr(...names.step)}</option><option value="ramp">${tr(...names.ramp)}</option></select></label>
         <label>${tr('时间平移','Time shift')} (µs)<input id="measurementOffset" inputmode="decimal" value="0"></label>
+        <label>${tr('最大间隔','Max gap')} (µs)<input id="measurementGap" inputmode="decimal" placeholder="${tr('不限','No limit')}"></label>
       </div>
       <div class="measurementActions">
         <button class="dark" id="measurementApply" type="submit">${tr('应用并复算','Apply and compare')}</button>
@@ -21808,14 +21894,18 @@ el('measurementOpen').onclick=()=>{
     <p id="measurementStatus" role="status"></p>
     <div id="measurementOutput" hidden>
       <p id="measurementSummary"></p>
+      <b>${tr('逐点统计','By sample')}</b>
       <div id="measurementStats"></div>
+      <b>${tr('按时间积分','By duration')}</b>
+      <div id="measurementIntegral"></div>
+      <p id="measurementCoverage" class="measurementHint"></p>
       <div class="measurementPanel">
         <div class="measurementLegend"><span>${tr('仿真','Simulation')}</span><span id="measurementOrigin"></span></div>
         <div id="measurementChart" role="img"></div>
         <input type="range" id="measurementCursor" min="0" step="1" aria-label="${tr('输入数据行','Source sample')}">
         <output id="measurementReading" for="measurementCursor"></output>
       </div>
-      <p>${tr('误差为输入减仿真。按平移后的时间线性插值，忽略仿真区间外的点。修改第 01 区参数后重新打开即可复算。','Error is input minus simulation. Linear interpolation uses shifted times inside the simulation window only. Reopen after changing section 01 to recalculate.')}</p>
+      <p>${tr('误差为输入减仿真。逐点统计只看采样时刻。时间统计在窗口内对两条折线积分，超过最大间隔就断开。插值峰值不代表实测峰值。','Errors are input minus simulation. Samples count equally above. Duration metrics integrate both linear traces inside the window, breaking at gaps above the limit. Interpolated peaks are estimates.')}</p>
       <div class="measurementActions">
         <button id="measurementDownload">${tr('下载逐点误差 CSV','Download residual CSV')}</button>
         <button class="dark" id="measurementReport" aria-haspopup="dialog">${tr('导出波形对照图与报告','Export overlay and report')}</button>
@@ -21850,8 +21940,15 @@ el('measurementOpen').onclick=()=>{
     text('measurementSummary',summary+(m.matched?'':tr(' · 时间无重叠',' · No overlap')))
     text('measurementOrigin',origin)
     el('measurementChart').setAttribute('aria-label',origin+' · '+summary)
-    el('measurementStats').innerHTML=[['RMSE',m.rmse],['MAE',m.mae],[tr('平均偏差','Bias'),m.bias],
-      [tr('最大绝对误差','Peak |error|'),m.maxAbs]].map(([k,v])=>'<div>'+k+'<strong>'+measurementLabel(v)+'</strong></div>').join('')
+    const stats=(rmse,mae,bias,peak)=>[['RMSE',rmse],['MAE',mae],[tr('平均偏差','Bias'),bias],
+      [tr('最大绝对误差','Peak |error|'),peak]].map(([k,v])=>'<div>'+k+'<strong>'+measurementLabel(v)+'</strong></div>').join('')
+    el('measurementStats').innerHTML=stats(m.rmse,m.mae,m.bias,m.maxAbs)
+    el('measurementIntegral').innerHTML=stats(m.timeRmse,m.timeMae,m.timeBias,m.timeMaxAbs)
+    const f=measurementLabel
+    text('measurementCoverage',tr('覆盖时长 ','Duration ')+f(m.coveredUs)+' / '+f(m.windowUs)+' µs ('+f(100*m.coverage)+'%) · '+
+      tr('窗口内最长间隔 ','Largest in-window gap ')+f(m.largestGapUs)+' µs · '+tr('跳过 ','Gaps skipped ')+m.skippedGaps+
+      (m.coveredUs?tr(' · 插值误差峰值时刻 ',' · Peak error at ')+f(m.timePeakUs)+' µs':
+        tr(' · 无可用相邻点，无法积分',' · No eligible sample pair to integrate')))
     el('measurementOutput').hidden=false
     cursor.max=m.count-1
     cursor.value=Math.max(0,comparison.rows.findIndex(p=>p.us===m.peakErrorUs))
@@ -21887,6 +21984,7 @@ el('measurementOpen').onclick=()=>{
     choices('measurementValueUnit',[['um','µm'],['nm','nm'],['m','m'],['fF','fF'],['pF','pF'],['F','F'],['ratio','x/g'],['percent','% g']],mapping?.valueUnit)
     el('measurementDrive').value=mapping?.drive??'step'
     el('measurementOffset').value=mapping?.offsetUs??0
+    el('measurementGap').value=mapping?.maxGapUs??''
   }
   function dirty(){
     comparison=null
@@ -21899,7 +21997,8 @@ el('measurementOpen').onclick=()=>{
     try{
       const mapping={timeColumn:col('measurementTimeColumn'),valueColumn:col('measurementValueColumn'),
         timeUnit:el('measurementTimeUnit').value,valueUnit:el('measurementValueUnit').value,
-        drive:el('measurementDrive').value,offsetUs:measurementNumber(el('measurementOffset').value)}
+        drive:el('measurementDrive').value,offsetUs:measurementNumber(el('measurementOffset').value),
+        maxGapUs:el('measurementGap').value.trim()===''?null:measurementNumber(el('measurementGap').value)}
       const input=readMeasurement(pending.table,mapping)
       measurementActive={...pending,mapping,input}
       pending=measurementActive
@@ -22195,6 +22294,9 @@ function reportCanvas(report,root){
   if(report.section==='design')summary.unshift(tr('阈值 1152–2176，步长 32 · 斜纹超过上限 · 白点为自动选择','Threshold 1152–2176, step 32 · hatched cells exceed the cap · dot marks the automatic choice'))
   if(report.measurement){
     const m=report.measurement
+    summary.unshift(tr('时间 RMSE ','Time RMSE ')+measurementLabel(m.timeRmse)+' '+m.unit+' · '+
+      tr('覆盖 ','Covered ')+measurementLabel(100*m.coverage)+'% · '+tr('间隔上限 ','Max gap ')+
+      (m.maxGapUs===null?tr('不限','None'):measurementLabel(m.maxGapUs)+' µs'))
     summary.unshift(tr('波形对照','Trace comparison')+' · '+m.source+' · '+m.drive+' · '+m.matched+'/'+m.count+' · RMSE '+(m.rmse===null?'—':Number(m.rmse).toPrecision(5)+' '+m.unit))
   }
   for(let i=0;i<Math.min(summary.length,5);i++){
@@ -22219,7 +22321,7 @@ function reportCapture(overlay=false){
   if(overlay){
     report.title=tr('外部波形与仿真对照','External trace and simulation')
     report.source=tr('docs/measurement.md','docs/measurement.en.md')
-    report.readings=['measurementOrigin','measurementSummary','measurementStats']
+    report.readings=['measurementOrigin','measurementSummary','measurementStats','measurementIntegral','measurementCoverage']
     report.settings={config:project.readout.config}
     report.scope+=' '+tr('图中包含输入波形。原始表格和文件名未写入。','The image shows the imported trace. The source table and filename are omitted.')
   }

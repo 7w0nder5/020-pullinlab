@@ -4,7 +4,9 @@
 
 [English](README.en.md) · [打开单文件实验台](docs/index.html) · [模型与误差](docs/model.md) · [核验指南](docs/verification.md) · [开发进度](NEXT.md)
 
-下载后用 Microsoft Edge 打开 `docs/index.html`。离线包也可直接打开解压目录中的 `PullInLab.html`。页面内置中英文、数值计算和扫描表，运行时无需服务器、账户或安装依赖。
+[在线运行](https://7w0nder5.github.io/7w0nder5/labs/020-pullinlab.html#experiment)或用 Microsoft Edge 打开 `docs/index.html`。离线包入口为 `PullInLab.html`。项目研究静电驱动的 MEMS 极板在什么条件下触限、读出电路能否及时报警，以及切断电源后还会不会碰撞。第 15–19 区复核公开静态测量，动态过程采用仿真。
+
+**14 个点都只差 5 nm，整段波形也只差 5 nm 吗？** 在第 01 区点 **外部波形 → 载入合成示例**。逐点 RMSE 为 5.00 nm，两条折线在 8.125 µs 内的时间 RMSE 为 7.53 nm。把最大间隔设为 0.5 µs，全部 13 段因缺少足够密的采样而排除，逐点结果仍在。用 `node tools/measurement.mjs examples/synthetic-displacement.csv` [复核差异](docs/measurement.md)。
 
 **先试 04C。** 按 **Ctrl + K**，点 **练习**，输入 **04C** 并回车。保持偏移 17/32，填 4.18，点 **核对**。报警比触限早 4.18 ns。把偏移改到 10/32 再核对，提前量为 140.90 ns。再向左移一格到 9/32，报警消失。相邻两格相差 19.53 ns。[查看记录本操作及读数解释](docs/notebook.md)
 

@@ -763,6 +763,7 @@ web/style.css
 web/shell.css
 web/shell.js
 src/measurement.mjs
+tools/measurement.mjs
 web/measurement.css
 web/measurement.js
 examples/synthetic-displacement.csv

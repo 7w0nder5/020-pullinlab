@@ -1,6 +1,8 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
+import {spawnSync} from 'node:child_process'
+import {fileURLToPath} from 'node:url'
 import {DEFAULTS,csv,experiment} from '../src/lab.mjs'
 import {MEASUREMENT_LIMIT,measurementTable,measurementNumber,readMeasurement,compareMeasurement,measurementDemo,measurementCsv} from '../src/measurement.mjs'
 
@@ -10,6 +12,97 @@ const input=measurementTable(example)
 const config=input.mapping
 const read=(body,options={})=>readMeasurement(measurementTable(body),{...config,...options})
 const close=(a,b,tolerance=1e-12)=>assert.ok(Math.abs(a-b)<tolerance,a+' vs '+b)
+
+test('CLI and offline UI share metrics, gap handling and residual rows',()=>{
+  const run=(...args)=>spawnSync(process.execPath,['tools/measurement.mjs','examples/synthetic-displacement.csv',...args],
+    {cwd:fileURLToPath(new URL('../',import.meta.url)),encoding:'utf8'})
+  const original=compareMeasurement(read(example),model)
+  assert.deepEqual(JSON.parse(run().stdout),original.metrics)
+  assert.equal(JSON.parse(run('--max-gap-us','0.5').stdout).timeRmse,null)
+  assert.equal(run('--csv').stdout,measurementCsv(original))
+  for(const args of [['--max-gap-us','0'],['--csv','--csv'],['--mapping'],['--unknown']]){
+    const invalid=run(...args)
+    assert.equal(invalid.status,2)
+    assert.equal(invalid.stdout,'')
+  }
+})
+
+function polyline(rows,knots,limits={}){
+  const series=read('a,b\n'+rows.map(row=>row.join(',')).join('\n'),limits)
+  return compareMeasurement(series,{
+    device:{gapUm:1},step:{points:knots.map(([us,u])=>({us,u}))}
+  }).metrics
+}
+
+test('duration metrics see the peak between two exact readings',()=>{
+  const m=polyline([[0,0],[4,0]],[[0,0],[1,1],[4,0]])
+  assert.equal(m.rmse,0)
+  assert.equal(m.timePeakUs,1)
+  assert.equal(m.timeMaxAbs,1)
+  assert.equal(m.timeBias,-0.5)
+  assert.equal(m.timeMae,0.5)
+  assert.equal(m.coverage,1)
+  close(m.timeRmse,Math.sqrt(1/3))
+})
+
+test('adding knots on one side changes point bias but not the integral across zero',()=>{
+  const ref=[[0,0],[3,0]]
+  const a=polyline([[0,-1],[3,2]],ref)
+  const b=polyline([[0,-1],[.25,-.75],[.5,-.5],[1,0],[3,2]],ref)
+  assert.notEqual(a.bias,b.bias)
+  for(const m of [a,b]){
+    close(m.timeBias,.5)
+    close(m.timeMae,5/6)
+    close(m.timeRmse,1)
+    assert.equal(m.timeMaxAbs,2)
+  }
+})
+
+test('gap limit skips missing support, never clips a post-stop sample back into the window',()=>{
+  const knots=[[0,0],[2,0],[4,1],[6,0],[10,0]]
+  const data=[[-1,100],[0,1],[1,1],[7,2],[9,2],[11,999]]
+  const m=polyline(data,knots,{maxGapUs:2})
+  assert.equal(m.matched,4)
+  assert.equal(m.largestGapUs,6)
+  assert.equal(m.skippedGaps,1)
+  assert.equal(m.coveredUs,3)
+  close(m.coverage,.3)
+  close(m.timeBias,5/3)
+  close(m.timeRmse,Math.sqrt(3))
+  const single=polyline([[-1,6],[3,2],[11,0]],knots)
+  assert.equal(single.matched,1)
+  assert.equal(single.coverage,0)
+  for(const key of ['timeMae','timeRmse','timeBias','timeMaxAbs','timePeakUs','largestGapUs'])assert.equal(single[key],null)
+  assert.equal(polyline([[.3,0],[.4,1]],knots,{maxGapUs:.1}).skippedGaps,0)
+  for(const maxGapUs of [0,-1,NaN,Infinity,'0.1'])assert.throws(()=>read(example,{maxGapUs}),{code:'gap'})
+})
+
+test('independent quadrature at the union of trace knots reproduces RMS and bias',()=>{
+  const input=read(example),m=compareMeasurement(input,model).metrics
+  const ext=input.samples.map(p=>[p.us,p.value])
+  const ref=model.step.points.map(p=>[p.us,p.u*DEFAULTS.gapUm])
+  function sample(t,points){
+    const i=points.findIndex(([at])=>at>=t)
+    if(points[i][0]===t)return points[i][1]
+    const [a,x]=points[i-1],[b,y]=points[i]
+    return ((b-t)*x+(t-a)*y)/(b-a)
+  }
+  const knots=[...new Set([...ext,...ref].map(p=>p[0]).filter(t=>t<=ext.at(-1)[0]))].sort((a,b)=>a-b)
+  let area=0,power=0
+  for(let i=1;i<knots.length;i++){
+    const a=knots[i-1],b=knots[i]
+    for(const sign of [-1,1]){
+      const t=(a+b)/2+sign*(b-a)/(2*Math.sqrt(3))
+      const e=sample(t,ext)-sample(t,ref)
+      area+=e*(b-a)/2
+      power+=e*e*(b-a)/2
+    }
+  }
+  close(m.timeRmse,Math.sqrt(power/8.125))
+  close(m.timeBias,area/8.125)
+  close(m.timePeakUs,7.8125)
+  close(m.timeMaxAbs,0.02077694217040671)
+})
 
 test('synthetic CSV reproduces the positive 5 nm bias on 14 default samples',()=>{
   assert.equal(readFileSync(new URL('../examples/synthetic-displacement.csv',import.meta.url),'utf8').replaceAll('\r\n','\n'),example)
@@ -46,6 +139,8 @@ test('section 01 travel export round trips both drives and all three observables
     assert.equal(metrics.count,model[drive].points.length)
     assert.equal(metrics.excluded,0)
     assert.equal(metrics.rmse,0)
+    assert.equal(metrics.timeRmse,0)
+    close(metrics.coverage,1)
   }
   table.rows.at(-1)[0]='invalid'
   assert.throws(()=>readMeasurement(table,table.mapping),{code:'drive'})
@@ -106,10 +201,31 @@ test('malformed records and ambiguous times fail with a line number',()=>{
 })
 
 test('mapping errors, sample and byte limits are rejected',()=>{
+  for(const mapping of [null,{},[],{...config,maxGapUS:.5},{...config,timeUnit:['us']},{...config,valueUnit:['um']}]){
+    assert.throws(()=>readMeasurement(input,mapping),{code:'mapping'})
+  }
   for(const options of [{timeColumn:1},{timeColumn:-1},{valueColumn:2},{valueColumn:.5},
     {drive:'Step'},{timeUnit:'US'},{valueUnit:'pf'},{valueUnit:'toString'},{timeUnit:'__proto__'}])
     assert.throws(()=>read(example,options),{code:'mapping'})
   for(const offsetUs of [NaN,1e10,-Infinity])assert.throws(()=>read(example,{offsetUs}),{code:'offset'})
   assert.throws(()=>measurementTable('x'.repeat(MEASUREMENT_LIMIT+1)),{code:'size'})
   assert.throws(()=>measurementTable('a,b\n'+'1,1\n'.repeat(50001)),{code:'rows'})
+})
+
+test('decimal trigger offsets preserve acquisition boundaries without admitting a late sample',()=>{
+  const shifted=read('a,b\n1000,0\n1000.1,0\n1000.2,0',{offsetUs:-1000,maxGapUs:.1})
+  const base=read('a,b\n0,0\n0.1,0\n0.2,0',{maxGapUs:.1})
+  assert.deepEqual(shifted.samples,base.samples)
+  const m=compareMeasurement(shifted,model).metrics
+  assert.equal(m.skippedGaps,0)
+  assert.equal(m.coveredUs,.2)
+  const ramp=read('a,b\n9.002,0\n128.002,0\n128.0020000001,0',{offsetUs:-8.002,drive:'ramp'})
+  const run=compareMeasurement(ramp,model)
+  assert.equal(run.metrics.matched,2)
+  assert.equal(run.metrics.coveredUs,119)
+  assert.equal(run.rows.at(-1).error,null)
+  const ms=read('a,b\n0.000021,0\n0.001021,0',{offsetUs:-.021,timeUnit:'ms'})
+  assert.deepEqual(ms.samples.map(p=>p.us),[0,1])
+  const ns=read('a,b\n-1e3,0\n-2.5e2,0',{offsetUs:1,timeUnit:'ns'})
+  assert.deepEqual(ns.samples.map(p=>p.us),[0,.75])
 })

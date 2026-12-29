@@ -82,11 +82,13 @@ export function reportContext(project,external=null){
   let measurement=null
   if(n===1&&external){
     measurement={}
-    for(const key of ['source','drive','quantity','unit','count','matched','excluded','startUs','endUs','rmse','mae','bias','maxAbs','peakErrorUs','offsetUs']){
+    for(const key of ['source','drive','quantity','unit','count','matched','excluded','startUs','endUs','rmse','mae','bias','maxAbs','peakErrorUs','offsetUs',
+      'maxGapUs','largestGapUs','skippedGaps','coveredUs','windowUs','coverage','timeBias','timeMae','timeRmse','timeMaxAbs','timePeakUs']){
       const v=external[key]
       if(v===null||Number.isFinite(v)||typeof v==='string')measurement[key]=v
     }
     scope+=' '+t('误差按重叠区内的外部值减仿真值计算，不外推。外部 CSV 来源未经验证。合成示例不能作为实测。项目不保存原始数据。','Errors use external minus simulated values over the overlap only, without extrapolation. External CSV provenance is unverified. Synthetic examples are not measurements. Projects omit raw samples.')
+    scope+=' '+t('逐点统计按样本等权。时间统计只积分窗口内相邻有效点之间的折线，跳过超过间隔上限的区间。覆盖率以整个仿真时窗为分母。插值峰值不能证明真实峰值。','Sample statistics give each reading one vote. Time statistics integrate linear traces between adjacent in-window readings within the gap limit. Coverage uses the full simulation window. Interpolated peaks do not establish physical peaks.')
   }
   return {section,number:String(n).padStart(2,'0'),format,language,settings,source,scope,measurement,readings:readings.split(' '),grid}
 }

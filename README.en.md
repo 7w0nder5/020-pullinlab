@@ -4,7 +4,9 @@
 
 **Why does a step reach the stop while a ramp to the same 4.967 V only travels 28% of the gap?**
 
-Open `docs/index.html` in Microsoft Edge and select **EN**. The extracted offline package also contains `PullInLab.html` at the top level. Everything runs locally, including the solver. No server or package installation is needed to explore the lab.
+[Run the lab](https://7w0nder5.github.io/7w0nder5/labs/020-pullinlab.html#experiment) or open `docs/index.html` in Microsoft Edge and select **EN**. The offline package includes `PullInLab.html`. Explore when a MEMS plate reaches the stop, whether the readout can detect it in time and how stored energy moves the plate after cutoff. Sections 15–19 use published static measurements. Dynamic traces are simulated.
+
+**All 14 readings differ by 5 nm. What happens between them?** In section 01, choose **CSV overlay → Load synthetic data**. Sample RMSE is 5.00 nm. The two linear traces give a time RMSE of 7.53 nm over 8.125 µs. Set the maximum gap to 0.5 µs to exclude all 13 intervals while retaining the sample results. [Check the math](docs/measurement.en.md) or run `node tools/measurement.mjs examples/synthetic-displacement.csv`.
 
 **Try exercise 04C.** Press **Ctrl + K**, choose **Exercises**, type **04C** and press Enter. Keep the offset at 17/32, enter 4.18 and select **Check**. The trip leads the stop by 4.18 ns. Change the offset to 10/32 and check again. The lead increases to 140.90 ns. Move one step left to 9/32 and the trip disappears. The last two settings differ by 19.53 ns. [See the notebook walkthrough](docs/notebook.en.md).
 

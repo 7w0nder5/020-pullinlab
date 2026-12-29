@@ -654,6 +654,11 @@ function verifyDistribution(){
     assert.equal(entry.synthetic.source,'synthetic')
     assert.equal(entry.synthetic.matched,14)
     assert.ok(Math.abs(entry.synthetic.rmse-0.005)<1e-9)
+    assert.ok(Math.abs(entry.synthetic.timeRmse-0.00753324706739)<1e-10)
+    assert.equal(entry.synthetic.coveredUs,8.125)
+    assert.equal(entry.synthetic.largestGapUs,0.625)
+    assert.equal(entry.synthetic.skippedGaps,0)
+    assert.equal(entry.synthetic.timePeakUs,7.8125)
     assert.equal(entry.mapped.source,'file')
     assert.equal(entry.mapped.matched,3)
   }

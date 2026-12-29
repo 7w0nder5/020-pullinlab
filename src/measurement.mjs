@@ -5,7 +5,7 @@ import {DEFAULTS,simulate} from './lab.mjs'
 export const MEASUREMENT_LIMIT=2*1024*1024
 const MEASUREMENT_ROWS=50000
 const MEASUREMENT_TRACES='drive,time_us,voltage_V,x_over_gap,displacement_um,capacitance_fF,du_ds,energy_pJ,dissipation_pJ,drive_work_pJ,energy_residual_pJ,stop'
-const MEASUREMENT_TIME={s:1e6,ms:1e3,us:1,ns:1e-3}
+const MEASUREMENT_TIME_EXP={s:6,ms:3,us:0,ns:-3}
 const MEASUREMENT_UNITS={
   um:['displacement','µm',1],nm:['displacement','µm',1e-3],m:['displacement','µm',1e6],
   fF:['capacitance','fF',1],pF:['capacitance','fF',1e3],F:['capacitance','fF',1e15],
@@ -77,14 +77,38 @@ export function measurementNumber(field,line=0){
   return n
 }
 
+// The offset often cancels a much larger trigger time. Add the canonical
+// decimal inputs before rounding once to microseconds. Work is bounded by
+// the exponent range of a finite Number, even for a very long CSV field.
+function measurementDecimal(value,shift){
+  const [digits,e]=value.toExponential().split('e')
+  const point=digits.indexOf('.')
+  return {n:BigInt(digits.replace('.','')),e:Number(e)+shift-(point<0?0:digits.length-point-1)}
+}
+function measurementTime(value,shift,offset){
+  if(!offset&&shift===0)return value
+  const v=measurementDecimal(value,shift)
+  if(!offset)return Number(v.n+'e'+v.e)
+  const e=Math.min(v.e,offset.e)
+  const sum=v.n*10n**BigInt(v.e-e)+offset.n*10n**BigInt(offset.e-e)
+  return Number(sum+'e'+e)
+}
+
 export function readMeasurement(table,mapping){
   const {headers,rows,traces}=table
-  const {timeColumn,valueColumn,timeUnit,valueUnit,drive,offsetUs}=mapping
+  const keys=['timeColumn','valueColumn','timeUnit','valueUnit','drive','offsetUs']
+  if(!mapping||typeof mapping!=='object'||Array.isArray(mapping)||
+      !keys.every(k=>Object.hasOwn(mapping,k))||
+      Object.keys(mapping).some(k=>k!=='maxGapUs'&&!keys.includes(k)))measurementFail('mapping')
+  const {timeColumn,valueColumn,timeUnit,valueUnit,drive,offsetUs,maxGapUs=null}=mapping
   if(![timeColumn,valueColumn].every(i=>Number.isInteger(i)&&i>=0&&i<headers.length)||
-      timeColumn===valueColumn||!Object.hasOwn(MEASUREMENT_TIME,timeUnit)||
+      timeColumn===valueColumn||typeof timeUnit!=='string'||typeof valueUnit!=='string'||
+      !Object.hasOwn(MEASUREMENT_TIME_EXP,timeUnit)||
       !Object.hasOwn(MEASUREMENT_UNITS,valueUnit)||!['step','ramp'].includes(drive))measurementFail('mapping')
   if(!Number.isFinite(offsetUs)||Math.abs(offsetUs)>1e9)measurementFail('offset')
+  if(maxGapUs!==null&&(!Number.isFinite(maxGapUs)||maxGapUs<=0))measurementFail('gap')
   const [quantity,unit,scale]=MEASUREMENT_UNITS[valueUnit]
+  const offset=offsetUs===0?null:measurementDecimal(offsetUs,0)
   const samples=[]
   for(const [index,row] of rows.entries()){
     const line=index+2
@@ -92,7 +116,7 @@ export function readMeasurement(table,mapping){
       if(!['step','ramp'].includes(row[0]))measurementFail('drive',line)
       if(row[0]!==drive)continue
     }
-    const us=measurementNumber(row[timeColumn],line)*MEASUREMENT_TIME[timeUnit]+offsetUs
+    const us=measurementTime(measurementNumber(row[timeColumn],line),MEASUREMENT_TIME_EXP[timeUnit],offset)
     const value=measurementNumber(row[valueColumn],line)*scale
     if(!Number.isFinite(us)||Math.abs(us)>1e9||!Number.isFinite(value)||Math.abs(value)>1e12)
       measurementFail('range',line)
@@ -100,7 +124,55 @@ export function readMeasurement(table,mapping){
     samples.push({us,value,line})
   }
   if(samples.length<2)measurementFail('rows')
-  return {drive,offsetUs,quantity,unit,samples}
+  return {drive,offsetUs,quantity,unit,samples,maxGapUs}
+}
+
+// Test the original timestamps. A single subtraction can put e.g. 0.4 - 0.3
+// just above a 0.1 us limit. Allow roundoff, never a material fraction of a gap.
+export function measurementGapExceeded(a,b,limit){
+  if(limit==null)return false
+  const tol=Math.min(limit*1e-9,4*Number.EPSILON*Math.max(Math.abs(a),Math.abs(b)))
+  return b-a>limit+tol
+}
+
+// Merge the knots of both polylines in one pass. Integrating only between
+// residual samples misses any model peak between two external readings.
+function measurementTimeStats(rows,reference,maxGapUs){
+  let cursor=0,coveredUs=0,skippedGaps=0,largestGapUs=null
+  let timeMaxAbs=null,timePeakUs=null,area=0,absolute=0,squares=0
+  function accumulate(start,a,end,b){
+    const dt=end-start,x=Math.abs(a),y=Math.abs(b)
+    if(timeMaxAbs===null||x>timeMaxAbs){timeMaxAbs=x;timePeakUs=start}
+    if(y>timeMaxAbs){timeMaxAbs=y;timePeakUs=end}
+    area+=dt*(a+b)/2
+    squares+=dt*((a+b)**2+a*a+b*b)/6
+    // A zero crossing splits the absolute-error trapezoid into two triangles.
+    const meanAbs=(a<0&&b>0)||(a>0&&b<0)?(x*x+y*y)/(x+y)/2:(x+y)/2
+    absolute+=dt*meanAbs
+  }
+  for(let i=1;i<rows.length;i++){
+    const left=rows[i-1],right=rows[i]
+    if(left.error===null||right.error===null)continue
+    const gap=right.us-left.us
+    largestGapUs=Math.max(largestGapUs??0,gap)
+    if(measurementGapExceeded(left.us,right.us,maxGapUs)){skippedGaps++;continue}
+    coveredUs+=gap
+    while(cursor<reference.length&&reference[cursor].us<=left.us)cursor++
+    let start=left.us,err=left.error
+    while(cursor<reference.length&&reference[cursor].us<right.us){
+      const p=reference[cursor++]
+      const e=left.value+(right.value-left.value)*((p.us-left.us)/gap)-p.value
+      accumulate(start,err,p.us,e)
+      start=p.us
+      err=e
+    }
+    accumulate(start,err,right.us,right.error)
+  }
+  const windowUs=reference.at(-1).us-reference[0].us
+  return {maxGapUs,largestGapUs,skippedGaps,coveredUs,windowUs,
+    coverage:Math.min(1,coveredUs/windowUs),
+    timeBias:coveredUs?area/coveredUs:null,timeMae:coveredUs?absolute/coveredUs:null,
+    timeRmse:coveredUs?Math.sqrt(squares/coveredUs):null,timeMaxAbs,timePeakUs}
 }
 
 // Compare at imported timestamps. Never hold a terminal event past the stop.
@@ -132,7 +204,8 @@ export function compareMeasurement(input,model){
   const count=rows.length
   const metrics={drive,quantity,unit,count,matched,excluded:count-matched,offsetUs,
     startUs:rows[0].us,endUs:rows.at(-1).us,rmse:matched?Math.sqrt(squares/matched):null,
-    mae:matched?absolute/matched:null,bias:matched?sum/matched:null,maxAbs,peakErrorUs}
+    mae:matched?absolute/matched:null,bias:matched?sum/matched:null,maxAbs,peakErrorUs,
+    ...measurementTimeStats(rows,reference,input.maxGapUs??null)}
   return {metrics,reference,rows}
 }
 

@@ -42,17 +42,25 @@ function measurementPlot(comparison,index){
   svg.push(path(reference,MINT,''))
   // Retain first, last and the two extrema of each occupied pixel column.
   const shown=[]
+  let penUp=true
   for(let i=0;i<rows.length;){
     let min=i,max=i,j=i+1
     while(j<rows.length&&Math.floor(x(rows[j].us))===Math.floor(x(rows[i].us))){
+      if(measurementGapExceeded(rows[j-1].us,rows[j].us,metrics.maxGapUs))break
       if(rows[j].value<rows[min].value)min=j
       if(rows[j].value>rows[max].value)max=j
       j++
     }
-    for(const k of new Set([i,Math.min(min,max),Math.max(min,max),j-1]))shown.push(rows[k])
+    const disconnected=penUp
+    for(const k of new Set([i,Math.min(min,max),Math.max(min,max),j-1])){
+      shown.push((penUp?'M':'L')+position(rows[k]))
+      penUp=false
+    }
+    penUp=j<rows.length&&measurementGapExceeded(rows[j-1].us,rows[j].us,metrics.maxGapUs)
+    if(disconnected&&(penUp||j===rows.length)&&j===i+1&&rows.length>100)shown.push('h0.01')
     i=j
   }
-  svg.push(path(shown,ORANGE,'stroke-dasharray="5 4"'))
+  svg.push('<path d="'+shown.join(' ')+'" fill="none" stroke="'+ORANGE+'" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 4"/>')
   if(rows.length<=100)for(const p of rows)
     svg.push('<circle cx="'+x(p.us)+'" cy="'+y(p.value)+'" fill="'+ORANGE+'" r="2.7"/>')
   const p=rows[index]
@@ -78,6 +86,7 @@ function measurementMessage(error){
     range:['换算后的时间或读数超出范围。','Converted time or reading is out of range.'],
     order:['时间必须严格递增。','Times must strictly increase.'],
     offset:['时间平移量限于 ±10⁹ µs。','Time shift must be within ±10⁹ µs.'],
+    gap:['最大间隔须为正数，留空表示不限。','Enter a positive gap limit or leave it blank.'],
     drive:['驱动列只接受 step 或 ramp。','Drive must be step or ramp.'],
     mapping:['请指定两个不同的列和对应的单位。','Choose two different columns and their units.']
   }
@@ -112,6 +121,7 @@ el('measurementOpen').onclick=()=>{
         <label>${tr('读数单位','Signal unit')}<select id="measurementValueUnit"></select></label>
         <label>${tr('仿真驱动','Model drive')}<select id="measurementDrive"><option value="step">${tr(...names.step)}</option><option value="ramp">${tr(...names.ramp)}</option></select></label>
         <label>${tr('时间平移','Time shift')} (µs)<input id="measurementOffset" inputmode="decimal" value="0"></label>
+        <label>${tr('最大间隔','Max gap')} (µs)<input id="measurementGap" inputmode="decimal" placeholder="${tr('不限','No limit')}"></label>
       </div>
       <div class="measurementActions">
         <button class="dark" id="measurementApply" type="submit">${tr('应用并复算','Apply and compare')}</button>
@@ -121,14 +131,18 @@ el('measurementOpen').onclick=()=>{
     <p id="measurementStatus" role="status"></p>
     <div id="measurementOutput" hidden>
       <p id="measurementSummary"></p>
+      <b>${tr('逐点统计','By sample')}</b>
       <div id="measurementStats"></div>
+      <b>${tr('按时间积分','By duration')}</b>
+      <div id="measurementIntegral"></div>
+      <p id="measurementCoverage" class="measurementHint"></p>
       <div class="measurementPanel">
         <div class="measurementLegend"><span>${tr('仿真','Simulation')}</span><span id="measurementOrigin"></span></div>
         <div id="measurementChart" role="img"></div>
         <input type="range" id="measurementCursor" min="0" step="1" aria-label="${tr('输入数据行','Source sample')}">
         <output id="measurementReading" for="measurementCursor"></output>
       </div>
-      <p>${tr('误差为输入减仿真。按平移后的时间线性插值，忽略仿真区间外的点。修改第 01 区参数后重新打开即可复算。','Error is input minus simulation. Linear interpolation uses shifted times inside the simulation window only. Reopen after changing section 01 to recalculate.')}</p>
+      <p>${tr('误差为输入减仿真。逐点统计只看采样时刻。时间统计在窗口内对两条折线积分，超过最大间隔就断开。插值峰值不代表实测峰值。','Errors are input minus simulation. Samples count equally above. Duration metrics integrate both linear traces inside the window, breaking at gaps above the limit. Interpolated peaks are estimates.')}</p>
       <div class="measurementActions">
         <button id="measurementDownload">${tr('下载逐点误差 CSV','Download residual CSV')}</button>
         <button class="dark" id="measurementReport" aria-haspopup="dialog">${tr('导出波形对照图与报告','Export overlay and report')}</button>
@@ -163,8 +177,15 @@ el('measurementOpen').onclick=()=>{
     text('measurementSummary',summary+(m.matched?'':tr(' · 时间无重叠',' · No overlap')))
     text('measurementOrigin',origin)
     el('measurementChart').setAttribute('aria-label',origin+' · '+summary)
-    el('measurementStats').innerHTML=[['RMSE',m.rmse],['MAE',m.mae],[tr('平均偏差','Bias'),m.bias],
-      [tr('最大绝对误差','Peak |error|'),m.maxAbs]].map(([k,v])=>'<div>'+k+'<strong>'+measurementLabel(v)+'</strong></div>').join('')
+    const stats=(rmse,mae,bias,peak)=>[['RMSE',rmse],['MAE',mae],[tr('平均偏差','Bias'),bias],
+      [tr('最大绝对误差','Peak |error|'),peak]].map(([k,v])=>'<div>'+k+'<strong>'+measurementLabel(v)+'</strong></div>').join('')
+    el('measurementStats').innerHTML=stats(m.rmse,m.mae,m.bias,m.maxAbs)
+    el('measurementIntegral').innerHTML=stats(m.timeRmse,m.timeMae,m.timeBias,m.timeMaxAbs)
+    const f=measurementLabel
+    text('measurementCoverage',tr('覆盖时长 ','Duration ')+f(m.coveredUs)+' / '+f(m.windowUs)+' µs ('+f(100*m.coverage)+'%) · '+
+      tr('窗口内最长间隔 ','Largest in-window gap ')+f(m.largestGapUs)+' µs · '+tr('跳过 ','Gaps skipped ')+m.skippedGaps+
+      (m.coveredUs?tr(' · 插值误差峰值时刻 ',' · Peak error at ')+f(m.timePeakUs)+' µs':
+        tr(' · 无可用相邻点，无法积分',' · No eligible sample pair to integrate')))
     el('measurementOutput').hidden=false
     cursor.max=m.count-1
     cursor.value=Math.max(0,comparison.rows.findIndex(p=>p.us===m.peakErrorUs))
@@ -200,6 +221,7 @@ el('measurementOpen').onclick=()=>{
     choices('measurementValueUnit',[['um','µm'],['nm','nm'],['m','m'],['fF','fF'],['pF','pF'],['F','F'],['ratio','x/g'],['percent','% g']],mapping?.valueUnit)
     el('measurementDrive').value=mapping?.drive??'step'
     el('measurementOffset').value=mapping?.offsetUs??0
+    el('measurementGap').value=mapping?.maxGapUs??''
   }
   function dirty(){
     comparison=null
@@ -212,7 +234,8 @@ el('measurementOpen').onclick=()=>{
     try{
       const mapping={timeColumn:col('measurementTimeColumn'),valueColumn:col('measurementValueColumn'),
         timeUnit:el('measurementTimeUnit').value,valueUnit:el('measurementValueUnit').value,
-        drive:el('measurementDrive').value,offsetUs:measurementNumber(el('measurementOffset').value)}
+        drive:el('measurementDrive').value,offsetUs:measurementNumber(el('measurementOffset').value),
+        maxGapUs:el('measurementGap').value.trim()===''?null:measurementNumber(el('measurementGap').value)}
       const input=readMeasurement(pending.table,mapping)
       measurementActive={...pending,mapping,input}
       pending=measurementActive

@@ -20,7 +20,23 @@ Use UTF-8 with an optional BOM, comma separators, and LF or CRLF line endings. E
 - Both selected fields must contain finite decimal numbers. Scientific notation is accepted. Each selected trace needs at least two points. The time shift is added after converting times to µs. Both shifted times and the shift must be within ±10⁹ µs. Times must strictly increase and can start below zero. Converted readings are limited to ±10¹². Error line numbers count the header as line 1.
 - A failed import preserves the last applied data. Choose **Discard changes** to restore that mapping and its results. Closing discards pending edits. Raw waveforms stay in this tab, outside project JSON, notebooks and replay links. Switching projects compares the same input against the new model. Remove old data before changing specimens. Save the original file, mappings, units, time shift and project separately before reloading or closing the page.
 
-## What the comparison covers
+## What happens between samples
+
+The synthetic trace adds 5 nm every 0.625 µs. Its sample RMSE is 5 nm. The simulated plate accelerates between readings. A straight line joining the sparse inputs differs from the denser reference by 20.777 nm at 7.8125 µs. Time RMSE is 7.533 nm. The peak belongs to the interpolants. Establishing a physical peak would require additional observations.
+
+Split the two linear traces at every knot of either trace. On a segment of length h with endpoint errors a and b, the signed integral is h(a+b)/2 and the squared integral is h(a²+ab+b²)/3. For opposite signs, the integral of the absolute error is the sum of two triangles, h(a²+b²)/(2(|a|+|b|)). Otherwise use a trapezoid. Divide each sum by covered time and take the square root for RMS. A separate two-point Gaussian quadrature test checks the result.
+
+Both input endpoints must lie inside the model window. **Max gap** defaults to unlimited. At 0.5 µs all 13 intervals are skipped, the trace breaks and duration metrics become unavailable while sample metrics remain. At 0.625 µs the example covers 8.125 µs out of 8.4612 µs, or 96.03% of the model window. Choose the limit with acquisition bandwidth and dropped records in mind.
+
+```sh
+node tools/measurement.mjs examples/synthetic-displacement.csv
+node tools/measurement.mjs examples/synthetic-displacement.csv --max-gap-us 0.5
+node tools/measurement.mjs examples/synthetic-displacement.csv --csv
+```
+
+Use `--config` for a section 01 device JSON file. For custom headers supply `--mapping` with a JSON file such as `{"timeColumn":0,"valueColumn":1,"timeUnit":"us","valueUnit":"um","drive":"step","offsetUs":0}`. Column indices start at zero. JSON includes duration metrics. The CSV export preserves source rows. Inspect `excluded`, `coverage` and `skippedGaps` when a simulation hits its stop early.
+
+## What the point comparison covers
 
 The [section 01 model](../src/lab.mjs) supplies displacement, travel ratio or ideal device capacitance. Linear interpolation between adjacent output points gives the reference at each input time. Only points from time zero through the first stop or observation end are compared. Each point has equal weight regardless of sampling interval. Error equals input minus simulation. Bias is the signed mean. MAE averages absolute errors. RMSE is the square root of the mean squared error. The cursor starts at the first largest absolute error, or the first record if there is no overlap. The chart retains endpoints and extrema in each pixel column for dense inputs. Calculations and exports use all selected rows.
 

@@ -38,6 +38,22 @@ def check(page, width, language):
     original = report()
     assert original['source'] == 'synthetic' and original['matched'] == 14
     assert abs(original['rmse'] - .005) < 1e-9
+    assert abs(original['timeRmse'] - .00753324706739) < 1e-10
+    assert original['coveredUs'] == 8.125 and original['largestGapUs'] == .625
+    assert '0.00753325' in loc('#measurementIntegral').inner_text()
+    loc('#measurementGap').fill('0.5')
+    loc('#measurementApply').click()
+    assert report()['timeRmse'] is None and report()['skippedGaps'] == 13
+    assert report()['matched'] == 14 and report()['coveredUs'] == 0
+    assert loc('#measurementChart path[stroke-dasharray]').get_attribute('d').count('M') == 14
+    loc('#measurementGap').fill('0')
+    loc('#measurementApply').click()
+    assert loc('#measurementStatus.measurementError').is_visible()
+    loc('#measurementDiscard').click()
+    assert loc('#measurementGap').input_value() == '0.5'
+    loc('#measurementGap').fill('')
+    loc('#measurementApply').click()
+    assert report() == original
     layout()
     loc('#measurementCursor').press('Home')
     assert loc('#measurementCursor').input_value() == '0'
@@ -116,6 +132,7 @@ def check(page, width, language):
     loc('#measurementDrive').select_option('ramp')
     loc('#measurementApply').click()
     assert report()['rmse'] == 0 and report()['drive'] == 'ramp'
+    assert report()['timeRmse'] == 0 and abs(report()['coverage'] - 1) < 1e-12
     layout()
     loc('#measurementRemove').click()
     close()
