@@ -1,0 +1,13 @@
+#prefixLab{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+#prefixLab summary{font-weight:600;color:#075a57}
+#prefixLab p{font-size:14px;line-height:1.6}
+.prefix-switches{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;margin:12px 0}
+.prefix-switches label{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}
+.prefix-switches input{height:18px;width:18px;accent-color:#006a62;flex-shrink:0}
+#prefixRows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(134px,100%),1fr));gap:8px;margin-top:10px}
+#prefixRows button{text-align:left;display:grid;gap:3px;font-size:13px}
+#prefixRows b{font:600 15px var(--mono);color:#065d56}
+#prefixRows meter{width:100%;min-width:0}
+#prefixResult{display:block;color:#103b46}
+#prefixLab #prefixPrices{font:13px/1.65 var(--mono);color:#325660;overflow-wrap:anywhere}
+@media(max-width:440px){#prefixRows{grid-template-columns:1fr 1fr}}

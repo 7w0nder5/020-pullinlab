@@ -1,14 +1,24 @@
 {
   "name": "pullinlab",
-  "version": "0.1.0",
+  "version": "0.45.0",
   "private": true,
   "type": "module",
   "description": "Parallel-plate MEMS transient and capacitive trip experiments",
   "engines": {"node": ">=22"},
   "scripts": {
-    "test": "node --test",
+    "test": "node tools/run-tests.mjs",
+    "check": "node tools/check.mjs",
+    "audit": "node validation/audit.mjs",
+    "design": "node tools/design.mjs --check",
+    "noise": "node tools/noise.mjs --check",
+    "cutoff": "node tools/cutoff.mjs --check",
+    "discharge": "node tools/discharge.mjs --check",
+    "compare": "node tools/comparison.mjs",
+    "sensitivity": "node tools/sensitivity.mjs",
     "build": "node tools/build.mjs",
     "demo": "node tools/run.mjs examples/step.json",
-    "study": "node tools/study.mjs"
+    "study": "node tools/study.mjs",
+    "phases": "node tools/phases.mjs --check",
+    "paired": "node tools/paired.mjs --check"
   }
 }

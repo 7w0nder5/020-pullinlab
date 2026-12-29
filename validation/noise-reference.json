@@ -1,0 +1,784 @@
+{
+  "schema": "pullinlab-noise-independent-v1",
+  "generatedAtUtc": "2026-12-28T12:29:44.087468Z",
+  "commands": {
+    "write": "python -B validation/noise.py --write",
+    "check": "python -B validation/noise.py"
+  },
+  "sourceSha256": {
+    "src/lab.mjs": "5b075693e29090e646ef008a452970cdf11f1395ec065dc7f923c77ad530804c",
+    "src/readout.mjs": "488392b0f64f330d498e5e757ed385ad627619f73a52159602a5fc67d0079b38",
+    "src/paired.mjs": "16653a48aa20a95a0c18afe291cdb43980128b9e0c49b4e68b6ceae45ca482be",
+    "src/design.mjs": "c0171f18843cc48f1d2fbf2a810c3dfea5f0a8c3a8b9b457ae90223ac4eade62",
+    "src/noise.mjs": "ca8995824c2b04996cf910ac60a6b6af9fdb33c4bc3ce898215d2a63a58d5049",
+    "validation/noise.json": "772eec4ef6fa2986841e1582e31067048c9e724b8147d538d106b0b237fdb07d"
+  },
+  "decision": {
+    "hypothesis": "An unmerged integer-offset Markov implementation reproduces all archived conditional first-trip statistics.",
+    "acceptance": "All 60 rows and four examples differ by at most 5e-09.",
+    "outcome": "pass"
+  },
+  "result": {
+    "coverage": {
+      "cases": 310,
+      "sequences": 9920,
+      "rawCodes": 1206549,
+      "rules": 4,
+      "amplitudes": 5,
+      "retentions": 3,
+      "statisticalRows": 60,
+      "hits": 4512,
+      "clears": 5408
+    },
+    "method": {
+      "rawReadout": "Node prepareReadout at 1024 steps per natural period",
+      "probability": "direct integer-offset Markov states without comparator-class merging",
+      "offsetPrior": "uniform over every integer in [-amplitude, amplitude]",
+      "comparisonTolerance": 5e-09
+    },
+    "comparison": {
+      "maxArchivedRowAbsoluteDifference": 7.73070496506989e-12,
+      "maxArchivedExampleAbsoluteDifference": 6.661338147750939e-16,
+      "rowsWithinTolerance": 60,
+      "examplesWithinTolerance": 4
+    },
+    "hashes": {
+      "rawNdjsonSha256": "b8f11a75aa72769cf32164c70970fba152116b34c2a9e144cb4d72a3bd44f6c6",
+      "rawCodesSha256": "76f309c07deaeaccf4821c2504e60ce088232bcf2d4c37770532cf2c72b48f79"
+    },
+    "rows": [
+      {
+        "threshold": 1504,
+        "n": 1,
+        "amplitude": 0,
+        "retention": 0,
+        "onTime": 3868.0,
+        "late": 644.0,
+        "miss": 0.0,
+        "falseAlarm": 256.0,
+        "ambiguous": 0
+      },
+      {
+        "threshold": 1504,
+        "n": 1,
+        "amplitude": 0,
+        "retention": 0.875,
+        "onTime": 3868.0,
+        "late": 644.0,
+        "miss": 0.0,
+        "falseAlarm": 256.0,
+        "ambiguous": 0
+      },
+      {
+        "threshold": 1504,
+        "n": 1,
+        "amplitude": 0,
+        "retention": 1,
+        "onTime": 3868.0,
+        "late": 644.0,
+        "miss": 0.0,
+        "falseAlarm": 256.0,
+        "ambiguous": 0
+      },
+      {
+        "threshold": 1504,
+        "n": 1,
+        "amplitude": 1,
+        "retention": 0,
+        "onTime": 3868.3333333333326,
+        "late": 643.6666666666667,
+        "miss": 0.0,
+        "falseAlarm": 258.0,
+        "ambiguous": 6
+      },
+      {
+        "threshold": 1504,
+        "n": 1,
+        "amplitude": 1,
+        "retention": 0.875,
+        "onTime": 3868.3333333333326,
+        "late": 643.6666666666667,
+        "miss": 0.0,
+        "falseAlarm": 258.0,
+        "ambiguous": 6
+      },
+      {
+        "threshold": 1504,
+        "n": 1,
+        "amplitude": 1,
+        "retention": 1,
+        "onTime": 3868.3333333333326,
+        "late": 643.6666666666667,
+        "miss": 0.0,
+        "falseAlarm": 258.0,
+        "ambiguous": 6
+      },
+      {
+        "threshold": 1504,
+        "n": 1,
+        "amplitude": 8,
+        "retention": 0,
+        "onTime": 3868.588235294117,
+        "late": 643.4117647058824,
+        "miss": 0.0,
+        "falseAlarm": 286.6782006920415,
+        "ambiguous": 64
+      },
+      {
+        "threshold": 1504,
+        "n": 1,
+        "amplitude": 8,
+        "retention": 0.875,
+        "onTime": 3868.588235294117,
+        "late": 643.4117647058824,
+        "miss": 0.0,
+        "falseAlarm": 281.09212802768167,
+        "ambiguous": 64
+      },
+      {
+        "threshold": 1504,
+        "n": 1,
+        "amplitude": 8,
+        "retention": 1,
+        "onTime": 3868.588235294117,
+        "late": 643.4117647058824,
+        "miss": 0.0,
+        "falseAlarm": 280.2941176470588,
+        "ambiguous": 64
+      },
+      {
+        "threshold": 1504,
+        "n": 1,
+        "amplitude": 32,
+        "retention": 0,
+        "onTime": 3865.615384615385,
+        "late": 645.7538461538463,
+        "miss": 0.6307692307692309,
+        "falseAlarm": 338.2716734270286,
+        "ambiguous": 229
+      },
+      {
+        "threshold": 1504,
+        "n": 1,
+        "amplitude": 32,
+        "retention": 0.875,
+        "onTime": 3865.615384615385,
+        "late": 645.7538461538463,
+        "miss": 0.6307692307692307,
+        "falseAlarm": 299.4215050594414,
+        "ambiguous": 229
+      },
+      {
+        "threshold": 1504,
+        "n": 1,
+        "amplitude": 32,
+        "retention": 1,
+        "onTime": 3865.615384615385,
+        "late": 645.7538461538463,
+        "miss": 0.6307692307692307,
+        "falseAlarm": 288.09230769230766,
+        "ambiguous": 229
+      },
+      {
+        "threshold": 1504,
+        "n": 1,
+        "amplitude": 64,
+        "retention": 0,
+        "onTime": 3855.9385253290075,
+        "late": 651.3715521903734,
+        "miss": 4.689922480620155,
+        "falseAlarm": 418.0446702564984,
+        "ambiguous": 418
+      },
+      {
+        "threshold": 1504,
+        "n": 1,
+        "amplitude": 64,
+        "retention": 0.875,
+        "onTime": 3855.598904813414,
+        "late": 651.7111727059674,
+        "miss": 4.689922480620155,
+        "falseAlarm": 336.46215306722814,
+        "ambiguous": 418
+      },
+      {
+        "threshold": 1504,
+        "n": 1,
+        "amplitude": 64,
+        "retention": 1,
+        "onTime": 3855.5503875968993,
+        "late": 651.7596899224808,
+        "miss": 4.689922480620155,
+        "falseAlarm": 302.8062015503877,
+        "ambiguous": 418
+      },
+      {
+        "threshold": 1504,
+        "n": 4,
+        "amplitude": 0,
+        "retention": 0,
+        "onTime": 866.0,
+        "late": 588.0,
+        "miss": 3058.0,
+        "falseAlarm": 244.0,
+        "ambiguous": 0
+      },
+      {
+        "threshold": 1504,
+        "n": 4,
+        "amplitude": 0,
+        "retention": 0.875,
+        "onTime": 866.0,
+        "late": 588.0,
+        "miss": 3058.0,
+        "falseAlarm": 244.0,
+        "ambiguous": 0
+      },
+      {
+        "threshold": 1504,
+        "n": 4,
+        "amplitude": 0,
+        "retention": 1,
+        "onTime": 866.0,
+        "late": 588.0,
+        "miss": 3058.0,
+        "falseAlarm": 244.0,
+        "ambiguous": 0
+      },
+      {
+        "threshold": 1504,
+        "n": 4,
+        "amplitude": 1,
+        "retention": 0,
+        "onTime": 865.0,
+        "late": 591.9999999999999,
+        "miss": 3054.9999999999995,
+        "falseAlarm": 244.0,
+        "ambiguous": 23
+      },
+      {
+        "threshold": 1504,
+        "n": 4,
+        "amplitude": 1,
+        "retention": 0.875,
+        "onTime": 865.0,
+        "late": 591.9999999999999,
+        "miss": 3054.9999999999995,
+        "falseAlarm": 244.0,
+        "ambiguous": 23
+      },
+      {
+        "threshold": 1504,
+        "n": 4,
+        "amplitude": 1,
+        "retention": 1,
+        "onTime": 865.0,
+        "late": 591.9999999999999,
+        "miss": 3054.9999999999995,
+        "falseAlarm": 244.0,
+        "ambiguous": 23
+      },
+      {
+        "threshold": 1504,
+        "n": 4,
+        "amplitude": 8,
+        "retention": 0,
+        "onTime": 864.9411764705882,
+        "late": 593.3529411764707,
+        "miss": 3053.70588235294,
+        "falseAlarm": 242.5916955017301,
+        "ambiguous": 213
+      },
+      {
+        "threshold": 1504,
+        "n": 4,
+        "amplitude": 8,
+        "retention": 0.875,
+        "onTime": 864.9411764705882,
+        "late": 593.3529411764707,
+        "miss": 3053.70588235294,
+        "falseAlarm": 241.58971027519462,
+        "ambiguous": 213
+      },
+      {
+        "threshold": 1504,
+        "n": 4,
+        "amplitude": 8,
+        "retention": 1,
+        "onTime": 864.9411764705882,
+        "late": 593.3529411764707,
+        "miss": 3053.70588235294,
+        "falseAlarm": 240.88235294117644,
+        "ambiguous": 213
+      },
+      {
+        "threshold": 1504,
+        "n": 4,
+        "amplitude": 32,
+        "retention": 0,
+        "onTime": 869.2499408283993,
+        "late": 602.2115976331343,
+        "miss": 3040.5384615384555,
+        "falseAlarm": 209.68623609994867,
+        "ambiguous": 858
+      },
+      {
+        "threshold": 1504,
+        "n": 4,
+        "amplitude": 32,
+        "retention": 0.875,
+        "onTime": 869.273550295857,
+        "late": 602.1879881656798,
+        "miss": 3040.538461538459,
+        "falseAlarm": 231.03263277524292,
+        "ambiguous": 858
+      },
+      {
+        "threshold": 1504,
+        "n": 4,
+        "amplitude": 32,
+        "retention": 1,
+        "onTime": 869.2769230769228,
+        "late": 602.1846153846154,
+        "miss": 3040.538461538461,
+        "falseAlarm": 232.6923076923077,
+        "ambiguous": 858
+      },
+      {
+        "threshold": 1504,
+        "n": 4,
+        "amplitude": 64,
+        "retention": 0,
+        "onTime": 873.4123550267425,
+        "late": 629.4851270957281,
+        "miss": 3009.102517877534,
+        "falseAlarm": 191.55612386168613,
+        "ambiguous": 1772
+      },
+      {
+        "threshold": 1504,
+        "n": 4,
+        "amplitude": 64,
+        "retention": 0.875,
+        "onTime": 888.760846703925,
+        "late": 624.455020731928,
+        "miss": 2998.784132564151,
+        "falseAlarm": 250.1823999212516,
+        "ambiguous": 1772
+      },
+      {
+        "threshold": 1504,
+        "n": 4,
+        "amplitude": 64,
+        "retention": 1,
+        "onTime": 890.953488372093,
+        "late": 623.7364341085272,
+        "miss": 2997.31007751938,
+        "falseAlarm": 247.68992248062017,
+        "ambiguous": 1772
+      },
+      {
+        "threshold": 1536,
+        "n": 4,
+        "amplitude": 0,
+        "retention": 0,
+        "onTime": 680.0,
+        "late": 483.0,
+        "miss": 3349.0,
+        "falseAlarm": 160.0,
+        "ambiguous": 0
+      },
+      {
+        "threshold": 1536,
+        "n": 4,
+        "amplitude": 0,
+        "retention": 0.875,
+        "onTime": 680.0,
+        "late": 483.0,
+        "miss": 3349.0,
+        "falseAlarm": 160.0,
+        "ambiguous": 0
+      },
+      {
+        "threshold": 1536,
+        "n": 4,
+        "amplitude": 0,
+        "retention": 1,
+        "onTime": 680.0,
+        "late": 483.0,
+        "miss": 3349.0,
+        "falseAlarm": 160.0,
+        "ambiguous": 0
+      },
+      {
+        "threshold": 1536,
+        "n": 4,
+        "amplitude": 1,
+        "retention": 0,
+        "onTime": 679.3333333333334,
+        "late": 483.66666666666663,
+        "miss": 3348.9999999999995,
+        "falseAlarm": 160.0,
+        "ambiguous": 14
+      },
+      {
+        "threshold": 1536,
+        "n": 4,
+        "amplitude": 1,
+        "retention": 0.875,
+        "onTime": 679.3333333333334,
+        "late": 483.66666666666663,
+        "miss": 3348.9999999999995,
+        "falseAlarm": 160.0,
+        "ambiguous": 14
+      },
+      {
+        "threshold": 1536,
+        "n": 4,
+        "amplitude": 1,
+        "retention": 1,
+        "onTime": 679.3333333333334,
+        "late": 483.66666666666663,
+        "miss": 3348.9999999999995,
+        "falseAlarm": 160.0,
+        "ambiguous": 14
+      },
+      {
+        "threshold": 1536,
+        "n": 4,
+        "amplitude": 8,
+        "retention": 0,
+        "onTime": 679.2352941176471,
+        "late": 484.8823529411765,
+        "miss": 3347.8823529411757,
+        "falseAlarm": 159.42906574394465,
+        "ambiguous": 140
+      },
+      {
+        "threshold": 1536,
+        "n": 4,
+        "amplitude": 8,
+        "retention": 0.875,
+        "onTime": 679.2352941176471,
+        "late": 484.8823529411765,
+        "miss": 3347.8823529411757,
+        "falseAlarm": 158.90170509839965,
+        "ambiguous": 140
+      },
+      {
+        "threshold": 1536,
+        "n": 4,
+        "amplitude": 8,
+        "retention": 1,
+        "onTime": 679.2352941176471,
+        "late": 484.8823529411765,
+        "miss": 3347.8823529411757,
+        "falseAlarm": 158.52941176470588,
+        "ambiguous": 140
+      },
+      {
+        "threshold": 1536,
+        "n": 4,
+        "amplitude": 32,
+        "retention": 0,
+        "onTime": 682.5938461538436,
+        "late": 489.0061538461523,
+        "miss": 3340.3999999999937,
+        "falseAlarm": 151.81284876963284,
+        "ambiguous": 664
+      },
+      {
+        "threshold": 1536,
+        "n": 4,
+        "amplitude": 32,
+        "retention": 0.875,
+        "onTime": 682.6396153846147,
+        "late": 488.96038461538404,
+        "miss": 3340.399999999998,
+        "falseAlarm": 161.01111628860488,
+        "ambiguous": 664
+      },
+      {
+        "threshold": 1536,
+        "n": 4,
+        "amplitude": 32,
+        "retention": 1,
+        "onTime": 682.6461538461538,
+        "late": 488.9538461538462,
+        "miss": 3340.3999999999987,
+        "falseAlarm": 161.7846153846154,
+        "ambiguous": 664
+      },
+      {
+        "threshold": 1536,
+        "n": 4,
+        "amplitude": 64,
+        "retention": 0,
+        "onTime": 681.9740492929589,
+        "late": 510.242524230269,
+        "miss": 3319.783426476778,
+        "falseAlarm": 134.49919870735434,
+        "ambiguous": 1365
+      },
+      {
+        "threshold": 1536,
+        "n": 4,
+        "amplitude": 64,
+        "retention": 0.875,
+        "onTime": 694.4773873772177,
+        "late": 504.65821144497,
+        "miss": 3312.8644011778165,
+        "falseAlarm": 175.560569858963,
+        "ambiguous": 1365
+      },
+      {
+        "threshold": 1536,
+        "n": 4,
+        "amplitude": 64,
+        "retention": 1,
+        "onTime": 696.2635658914729,
+        "late": 503.86046511627904,
+        "miss": 3311.875968992248,
+        "falseAlarm": 175.68217054263567,
+        "ambiguous": 1365
+      },
+      {
+        "threshold": 1696,
+        "n": 1,
+        "amplitude": 0,
+        "retention": 0,
+        "onTime": 1945.0,
+        "late": 2201.0,
+        "miss": 366.0,
+        "falseAlarm": 32.0,
+        "ambiguous": 0
+      },
+      {
+        "threshold": 1696,
+        "n": 1,
+        "amplitude": 0,
+        "retention": 0.875,
+        "onTime": 1945.0,
+        "late": 2201.0,
+        "miss": 366.0,
+        "falseAlarm": 32.0,
+        "ambiguous": 0
+      },
+      {
+        "threshold": 1696,
+        "n": 1,
+        "amplitude": 0,
+        "retention": 1,
+        "onTime": 1945.0,
+        "late": 2201.0,
+        "miss": 366.0,
+        "falseAlarm": 32.0,
+        "ambiguous": 0
+      },
+      {
+        "threshold": 1696,
+        "n": 1,
+        "amplitude": 1,
+        "retention": 0,
+        "onTime": 1944.9999999999998,
+        "late": 2202.0,
+        "miss": 365.00000000000006,
+        "falseAlarm": 32.0,
+        "ambiguous": 13
+      },
+      {
+        "threshold": 1696,
+        "n": 1,
+        "amplitude": 1,
+        "retention": 0.875,
+        "onTime": 1944.9999999999998,
+        "late": 2202.0,
+        "miss": 365.00000000000006,
+        "falseAlarm": 32.0,
+        "ambiguous": 13
+      },
+      {
+        "threshold": 1696,
+        "n": 1,
+        "amplitude": 1,
+        "retention": 1,
+        "onTime": 1944.9999999999998,
+        "late": 2202.0,
+        "miss": 365.00000000000006,
+        "falseAlarm": 32.0,
+        "ambiguous": 13
+      },
+      {
+        "threshold": 1696,
+        "n": 1,
+        "amplitude": 8,
+        "retention": 0,
+        "onTime": 1944.882352941177,
+        "late": 2202.4705882352932,
+        "miss": 364.64705882352933,
+        "falseAlarm": 32.0,
+        "ambiguous": 63
+      },
+      {
+        "threshold": 1696,
+        "n": 1,
+        "amplitude": 8,
+        "retention": 0.875,
+        "onTime": 1944.882352941177,
+        "late": 2202.4705882352932,
+        "miss": 364.64705882352933,
+        "falseAlarm": 32.0,
+        "ambiguous": 63
+      },
+      {
+        "threshold": 1696,
+        "n": 1,
+        "amplitude": 8,
+        "retention": 1,
+        "onTime": 1944.882352941177,
+        "late": 2202.4705882352932,
+        "miss": 364.64705882352933,
+        "falseAlarm": 32.0,
+        "ambiguous": 63
+      },
+      {
+        "threshold": 1696,
+        "n": 1,
+        "amplitude": 32,
+        "retention": 0,
+        "onTime": 1947.1076923076919,
+        "late": 2194.2769230769236,
+        "miss": 370.6153846153847,
+        "falseAlarm": 32.0,
+        "ambiguous": 263
+      },
+      {
+        "threshold": 1696,
+        "n": 1,
+        "amplitude": 32,
+        "retention": 0.875,
+        "onTime": 1947.1076923076919,
+        "late": 2194.2769230769236,
+        "miss": 370.6153846153847,
+        "falseAlarm": 32.0,
+        "ambiguous": 263
+      },
+      {
+        "threshold": 1696,
+        "n": 1,
+        "amplitude": 32,
+        "retention": 1,
+        "onTime": 1947.1076923076919,
+        "late": 2194.2769230769236,
+        "miss": 370.6153846153847,
+        "falseAlarm": 32.0,
+        "ambiguous": 263
+      },
+      {
+        "threshold": 1696,
+        "n": 1,
+        "amplitude": 64,
+        "retention": 0,
+        "onTime": 1957.91112312962,
+        "late": 2165.5617450874347,
+        "miss": 388.5271317829459,
+        "falseAlarm": 49.1749751303007,
+        "ambiguous": 628
+      },
+      {
+        "threshold": 1696,
+        "n": 1,
+        "amplitude": 64,
+        "retention": 0.875,
+        "onTime": 1957.6226113214352,
+        "late": 2165.8502568956196,
+        "miss": 388.5271317829459,
+        "falseAlarm": 40.31454128044726,
+        "ambiguous": 628
+      },
+      {
+        "threshold": 1696,
+        "n": 1,
+        "amplitude": 64,
+        "retention": 1,
+        "onTime": 1957.5813953488375,
+        "late": 2165.8914728682175,
+        "miss": 388.5271317829459,
+        "falseAlarm": 38.52713178294573,
+        "ambiguous": 628
+      }
+    ],
+    "examples": [
+      {
+        "voltagePct": 99,
+        "dampingMilli": 75,
+        "drive": "ramp",
+        "phase": 22,
+        "amplitude": 64,
+        "values": [
+          0.9854507567621582,
+          0.5731152970332549,
+          0.3565891472868217
+        ],
+        "spread": 0.6288616094753365,
+        "hit": false
+      },
+      {
+        "voltagePct": 91,
+        "dampingMilli": 17,
+        "drive": "step",
+        "phase": 25,
+        "amplitude": 64,
+        "values": [
+          0.22644591311746032,
+          0.519607059149194,
+          0.5581395348837209
+        ],
+        "spread": 0.3316936217662606,
+        "hit": false
+      },
+      {
+        "voltagePct": 92,
+        "dampingMilli": 37,
+        "drive": "step",
+        "phase": 6,
+        "amplitude": 64,
+        "values": [
+          0.0674805439268087,
+          0.3502521544805959,
+          0.40310077519379844
+        ],
+        "spread": 0.33562023126698975,
+        "hit": false
+      },
+      {
+        "voltagePct": 93,
+        "dampingMilli": 37,
+        "drive": "step",
+        "phase": 16,
+        "amplitude": 64,
+        "values": [
+          0.5379170419651961,
+          0.26318515215184585,
+          0.21705426356589147
+        ],
+        "spread": 0.3208627783993046,
+        "hit": false
+      }
+    ],
+    "runtimeSeconds": 168.68529930000295
+  },
+  "runMetadata": {
+    "python": "3.14.2",
+    "numpy": "2.4.0",
+    "node": "v24.22.0",
+    "runtimeSeconds": 168.68529930000295
+  },
+  "limitations": [
+    "The full holdout cohort is enumerated, so there is no Monte Carlo sampling error within this fixed grid.",
+    "The probabilities are conditional on the stated uniform integer offset process and retention values; they are not measured device error rates.",
+    "Raw mechanical and analog codes still come from PullInLab prepareReadout, while the noise process and aggregation are independently implemented.",
+    "The holdout damping levels, voltage grid, two drives, 32 phases and four alarm rules do not establish performance outside that design space.",
+    "No measured MEMS, analog front end, ADC, clock or board data are included."
+  ]
+}

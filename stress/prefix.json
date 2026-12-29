@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "sources": {
+    "rtl/threshold_trip.sv": "43f0ee78e8e0eb9aaa6c627f6ab6b35e8409ef8e037ac8c833d912827b61d025",
+    "rtl/cutoff_controller.sv": "aceb5a61ac6cfe9f1031f186d227aba0b2f340917bf968ab111c28a5ae94ffe6",
+    "stress/prefix_tb.sv": "d3667c969c61e72e78d1f7785f99cc938225b3dafcb5462354468394b7d0feec",
+    "stress/prefix.py": "607978904528d53d18e99b51071019c848a8972e48ede3ea826ecff755352e59",
+    "fpga/bench.py": "8cb3cb968671b1e4a44cde2ecda28ad1c2104faa25574c6994729c2ad59255eb",
+    "src/prefix.mjs": "1be6d25c96c575abff239f9f0744daa11692bc48d31d6fbb7d7dc8f4e1be7c41",
+    "tools/prefix.mjs": "b556fe232a866227d9785cbf447272790582238a0d7e29ab5c70a46df09261a0",
+    "src/endurance.mjs": "0ebb4799ea373e3eb5968fd2fa87a39c87ccce9ba246c20afeab093824054c87",
+    "tools/endurance-files.mjs": "92ff8e304a9f96210b299fbcf37a95ec5cbc4539de87ba8ba7786f21a3d471f0",
+    "src/stress.mjs": "488fef4bfaac80636bb907fdc7f41ac7193276fb17d67e6c3574a659b57902d0",
+    "src/witness.mjs": "074944c53f17802d09352f5a2c379cc02201bd0561702fe43ee2324fdbe8efc6",
+    "stress/evidence.mjs": "d96798f8e1690c6258e01194d852b0b59ea65cf93cac70dd039bb314bddcd3a6",
+    "stress/main.json": "734b9ccb474cee54437f6722c5befa12e804d529a8ecb3b7da305f238b0e9701",
+    "stress/control.json": "001898e712dc65a8cd2ddaa55709ac8f8c85f7af1602e525434593ae4620cee2"
+  },
+  "genericSha256": "93a04fa69ad52a03da9a8b275dc16076ef1e3c39319445bbbf4e9fc51fc44bdf",
+  "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+  "yosys": "Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+  "cases": [
+    {
+      "flags": [],
+      "csv": "5ea056339ec44c6ce8a22718adfb9bf689b98cf11ad311aba8c36ba85a72b4cd",
+      "edges": 560,
+      "starts": 10,
+      "binary": "f348294931f66ee5926db929e9dcdef16abd1b94f3acfc0051c84629bbf2afa3"
+    },
+    {
+      "flags": [
+        "--differences"
+      ],
+      "csv": "5fd4323dca55a5b44f19dfeafc6c8bc919bf56202d4e5cc58140a1552114c2fc",
+      "edges": 1130,
+      "starts": 12,
+      "binary": "86a9d1bb4377c5cef402180ec350331b0be39cde024b42ae627e6e7c6c23e65a"
+    },
+    {
+      "flags": [
+        "--wait"
+      ],
+      "csv": "2b884e2d9b569c1167efb252fdb7d18aeb0bb253d50820692b678397ae86d035",
+      "edges": 1584,
+      "starts": 12,
+      "binary": "6edc3172b099cde0a666b7868d86c87ddc8627ba006fc4bb9c7d66fa5f732d9a"
+    },
+    {
+      "flags": [
+        "--wait",
+        "--differences"
+      ],
+      "csv": "7d0a61a2954005b93036f6331ed84ca1e67888dc410de1c37f7476f51adbf33c",
+      "edges": 1614,
+      "starts": 14,
+      "binary": "1df3c5d1acdb37ad84580d6cd9c2986a8a4f2f04e691c8f9685f8fdced0e1ce2"
+    }
+  ],
+  "runs": {
+    "rtl": {
+      "edges": 4888,
+      "negativeChecks": 8
+    },
+    "generic": {
+      "edges": 4888,
+      "negativeChecks": 8
+    }
+  }
+}

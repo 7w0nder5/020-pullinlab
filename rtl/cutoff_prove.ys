@@ -1,0 +1,4 @@
+read_verilog -D FORMAL -sv -formal rtl/threshold_trip.sv rtl/cutoff_controller.sv rtl/cutoff_formal.sv
+prep -top cutoff_formal -flatten
+sat -seq 2 -set-at 1 reset 1 -prove-skip 1 -prove consistent 1 -verify
+sat -seq 2 -set-at 1 consistent 1 -prove-skip 1 -prove consistent 1 -verify

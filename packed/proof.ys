@@ -1,0 +1,12 @@
+read_verilog -formal -sv packed.sv properties.sv
+design -save original
+prep -top arithmetic -flatten
+sat -prove address_ok 1 -verify
+sat -prove invalid_ok 1 -verify
+sat -prove prefix_ok 1 -verify
+sat -prove weight_ok 1 -verify
+design -load original
+prep -top timing -flatten
+sat -seq 30 -set-at 1 reset 1 -prove-skip 1 -prove schedule 1 -verify
+sat -seq 30 -set-at 1 reset 1 -prove-skip 1 -prove quiet 1 -verify
+sat -seq 30 -set-at 1 reset 1 -prove-skip 1 -prove verdict 1 -verify

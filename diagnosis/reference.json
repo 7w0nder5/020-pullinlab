@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "sources": {
+    "diagnosis/reference.py": "417ca7292c3d65c8154f994d93d7b12f027b8f5190e0029c28a2d86acb902a8c",
+    "validation/envelope.py": "06358b147d16270b21d644fdef5e57d6e24ef788bbf4e4a98fbd0978da861097",
+    "validation/tube.gz": "01d9951d56b223adf1f08be33315639b296dad1400dd801504dc43643406f34a"
+  },
+  "orders": {
+    "AB": {
+      "allCodes": [
+        5309,
+        3136886,
+        3149
+      ],
+      "bits": [
+        1138,
+        235,
+        80,
+        3539
+      ],
+      "maxDetectedWays": 7,
+      "countSha256": "ab267af5159f81bb199d70c4666d63f3287ca512f7aedadac8395d53d803ec0d",
+      "flipSha256": "d51680e24bb634646bcffd3b6d89efa3ee963fb17873436ec9f2dbea452b55cc"
+    },
+    "BA": {
+      "allCodes": [
+        5288,
+        3136874,
+        3182
+      ],
+      "bits": [
+        1141,
+        234,
+        69,
+        3548
+      ],
+      "maxDetectedWays": 7,
+      "countSha256": "06a45200bf7d653447a80f1b6297075a17dd6e485c3fc5d3c0ba9134312455f2",
+      "flipSha256": "85469ace062f034fed08b239fcb2fff9334b3eaf6bd8ac585c719638f27d901a"
+    }
+  }
+}

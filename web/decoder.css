@@ -1,0 +1,30 @@
+#decoderExamples button,#decoderForm input,#decoderForm select,#decoderReplay button,#decoderPair,#dualDecode{border:1px solid #b2cacc}
+#decoderForm{margin:12px 0 16px;gap:10px}
+#decoderForm input,#decoderForm select{background:white;color:inherit;min-height:36px;font:inherit;border-radius:6px;padding:6px}
+#decoderForm input{width:6em}
+#decoderTiming{margin:14px 0 5px;cursor:crosshair;container-type:inline-size;overflow-x:auto}
+#decoderTiming svg{display:block;min-width:380px}
+#decoderTiming text{font:20px var(--mono);fill:#e1f2f4}
+@container(max-width:490px){#decoderTiming text{font-size:23px}}
+#decoderCursor{width:100%;accent-color:var(--orange);margin:4px 0}
+#decoderFocus{margin-top:8px;font-weight:600}
+#decoderSignals{font:14px/1.6 var(--mono);color:var(--aqua);min-height:3.2em}
+#decoderLab .beam-panel p{color:var(--light);font-size:14px;margin:0}
+#decoderStatus{margin-top:0}
+#decoderRanks>div{display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap;padding-block:7px;border-bottom:1px solid #cadfdf}
+#decoderRanks dd{font:600 15px var(--mono);margin:0}
+#decoderBounds{background:white;padding:10px;border-radius:6px;font:600 15px/1.5 var(--mono);color:var(--teal)}
+#decoderExplain{margin:10px 0}
+#decoderBytes{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+#decoderBytes>div{background:#eef5f4;color:#325765;padding:5px 12px;font:14px var(--mono);border-radius:7px}
+#decoderBytes b{display:block;font-size:17px;color:var(--ink);margin-top:4px}
+@media(max-width:540px){
+ #decoderForm{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px}
+ #decoderForm input{width:100%}
+ #decoderForm button{grid-column:1/-1;grid-row:4}
+ #decoderForm label{font-size:14px}
+ #decoderSignals{font-size:13px;min-height:4.8em}
+ #decoderRanks dd,#decoderBounds{font-size:13px}
+ #decoderRecord{order:3;width:100%}
+ #decoderBytes{display:grid;grid-template-columns:1fr 1fr}
+}

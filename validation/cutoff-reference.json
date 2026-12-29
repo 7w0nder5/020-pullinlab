@@ -1,0 +1,2070 @@
+{
+  "schema": "pullinlab-cutoff-independent-v1",
+  "generatedAtUtc": "2026-12-28T12:47:58.833493Z",
+  "commands": {
+    "write": "python -B validation/cutoff.py --write",
+    "check": "python -B validation/cutoff.py"
+  },
+  "sourceSha256": {
+    "src/lab.mjs": "5b075693e29090e646ef008a452970cdf11f1395ec065dc7f923c77ad530804c",
+    "src/readout.mjs": "488392b0f64f330d498e5e757ed385ad627619f73a52159602a5fc67d0079b38",
+    "src/paired.mjs": "16653a48aa20a95a0c18afe291cdb43980128b9e0c49b4e68b6ceae45ca482be",
+    "src/design.mjs": "c0171f18843cc48f1d2fbf2a810c3dfea5f0a8c3a8b9b457ae90223ac4eade62",
+    "src/noise.mjs": "ca8995824c2b04996cf910ac60a6b6af9fdb33c4bc3ce898215d2a63a58d5049",
+    "src/cutoff.mjs": "23d842aa9c01214a9ebb17469ef31ccdfe65fa09aaa511e17b602c2e795284a1",
+    "validation/cutoff.json": "3d77c48021245ac72612b62e2a423a8eae866e303891bb9aed9ee8ec0ad4b121",
+    "validation/cutoff.py": "c8d1b5a9f67ec11ea5c74e63f450ea1b8b21a10bf01ba1759d41f7e970898dba",
+    "validation/paired.py": "cb795e11577ba3399c6a6edb7f3f949741dda89f8c0e125c689d7d1f7f85e2eb",
+    "tests/cutoff.test.mjs": "48d1cc747888dbde6e8e9a18548ab52d5a91e0fee402b354a4b95bc0fb86bd7a"
+  },
+  "result": {
+    "coverage": {
+      "cases": 310,
+      "phases": 32,
+      "rules": 4,
+      "delays": 10,
+      "classifications": 396800,
+      "hits": 4512,
+      "clears": 5408
+    },
+    "method": {
+      "openDrive": "SI-coordinate SciPy DOP853 with independent event localization",
+      "analogFront": "independent continuous-time DOP853 first-order low-pass",
+      "postCut": "2x2 linear-system eigendecomposition representing the matrix exponential",
+      "eventSearch": "velocity-root bracketing plus Brent displacement crossing search",
+      "mechanicalRtol": 2e-12,
+      "frontRtol": 2e-11,
+      "sampleNodesPerPeriod": 512
+    },
+    "comparison": {
+      "maxOutcomeCountDifference": 0,
+      "exampleMismatches": 0,
+      "specialAbsoluteDifferences": {
+        "alarmUs": 0.0,
+        "cutUs": 0.0,
+        "openHitUs": 1.8523582667739902e-09,
+        "controlledHitUs": 7.947429381260918e-10,
+        "delay0CoastPeak": 5.33562083404604e-11
+      }
+    },
+    "special": {
+      "expected": {
+        "alarmUs": 6.30859375,
+        "cutUs": 6.93359375,
+        "openHitUs": 7.2578029058,
+        "controlledHitUs": 7.696021031,
+        "delay0CoastPeak": 0.6212564663,
+        "outcomes": [
+          "averted",
+          "coastHit",
+          "lateCommand"
+        ]
+      },
+      "independent": {
+        "alarmUs": 6.30859375,
+        "cutUs": 6.93359375,
+        "openHitUs": 7.257802903947642,
+        "controlledHitUs": 7.696021031794743,
+        "delay0CoastPeak": 0.6212564663533562,
+        "outcomes": [
+          "averted",
+          "coastHit",
+          "lateCommand"
+        ]
+      },
+      "trials": {
+        "0": {
+          "alarmUs": 6.30859375,
+          "commandUs": 6.30859375,
+          "cutUs": 6.30859375,
+          "hitUs": null,
+          "outcome": "averted",
+          "coastPeak": 0.6212564663533562,
+          "coastPeakUs": 6.913342241694095
+        },
+        "32": {
+          "alarmUs": 6.30859375,
+          "commandUs": 6.93359375,
+          "cutUs": 6.93359375,
+          "hitUs": 7.696021031794743,
+          "outcome": "coastHit",
+          "coastPeak": 0.8,
+          "coastPeakUs": 7.696021031794743
+        },
+        "64": {
+          "alarmUs": 6.30859375,
+          "commandUs": 7.55859375,
+          "cutUs": null,
+          "hitUs": 7.257802903947642,
+          "outcome": "lateCommand"
+        }
+      }
+    },
+    "hashes": {
+      "classificationSha256": "fe244227974bf82a449d16efe60efff633c95bbbde802f94ca3f75cb4773e04c",
+      "independentOpenStateSha256": "da4794d60fb3af419df715f1a1c23fdb263882f1b4d71006c6d3015b9e2120c8"
+    },
+    "rows": [
+      [
+        {
+          "threshold": 1504,
+          "n": 1,
+          "delay": 0,
+          "noAlarm": 0,
+          "lateCommand": 0,
+          "coastHit": 219,
+          "averted": 4293,
+          "quiet": 5152,
+          "pending": 0,
+          "unneeded": 256,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "phase": 0
+            },
+            "averted": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 104,
+              "phase": 4
+            }
+          }
+        },
+        {
+          "threshold": 1504,
+          "n": 1,
+          "delay": 8,
+          "noAlarm": 0,
+          "lateCommand": 32,
+          "coastHit": 410,
+          "averted": 4070,
+          "quiet": 5152,
+          "pending": 0,
+          "unneeded": 256,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "phase": 0
+            },
+            "averted": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 102,
+              "phase": 13
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 107,
+              "phase": 26
+            }
+          }
+        },
+        {
+          "threshold": 1504,
+          "n": 1,
+          "delay": 16,
+          "noAlarm": 0,
+          "lateCommand": 154,
+          "coastHit": 577,
+          "averted": 3781,
+          "quiet": 5152,
+          "pending": 0,
+          "unneeded": 256,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "phase": 0
+            },
+            "averted": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 100,
+              "phase": 25
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 104,
+              "phase": 6
+            }
+          }
+        },
+        {
+          "threshold": 1504,
+          "n": 1,
+          "delay": 24,
+          "noAlarm": 0,
+          "lateCommand": 360,
+          "coastHit": 653,
+          "averted": 3499,
+          "quiet": 5152,
+          "pending": 0,
+          "unneeded": 256,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "phase": 0
+            },
+            "averted": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 99,
+              "phase": 0
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 102,
+              "phase": 15
+            }
+          }
+        },
+        {
+          "threshold": 1504,
+          "n": 1,
+          "delay": 32,
+          "noAlarm": 0,
+          "lateCommand": 644,
+          "coastHit": 640,
+          "averted": 3228,
+          "quiet": 5152,
+          "pending": 0,
+          "unneeded": 256,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "phase": 0
+            },
+            "averted": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 98,
+              "phase": 3
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 101,
+              "phase": 16
+            }
+          }
+        },
+        {
+          "threshold": 1504,
+          "n": 1,
+          "delay": 48,
+          "noAlarm": 0,
+          "lateCommand": 1239,
+          "coastHit": 653,
+          "averted": 2620,
+          "quiet": 5152,
+          "pending": 0,
+          "unneeded": 256,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "phase": 0
+            },
+            "averted": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 97,
+              "phase": 4
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 98,
+              "phase": 4
+            }
+          }
+        },
+        {
+          "threshold": 1504,
+          "n": 1,
+          "delay": 64,
+          "noAlarm": 0,
+          "lateCommand": 1852,
+          "coastHit": 705,
+          "averted": 1955,
+          "quiet": 5152,
+          "pending": 0,
+          "unneeded": 256,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "phase": 0
+            },
+            "averted": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 96,
+              "phase": 8
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 97,
+              "phase": 4
+            }
+          }
+        },
+        {
+          "threshold": 1504,
+          "n": 1,
+          "delay": 96,
+          "noAlarm": 0,
+          "lateCommand": 3058,
+          "coastHit": 345,
+          "averted": 1109,
+          "quiet": 5152,
+          "pending": 0,
+          "unneeded": 256,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "phase": 0
+            },
+            "averted": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 94,
+              "phase": 5
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 95,
+              "phase": 17
+            }
+          }
+        },
+        {
+          "threshold": 1504,
+          "n": 1,
+          "delay": 128,
+          "noAlarm": 0,
+          "lateCommand": 3646,
+          "coastHit": 181,
+          "averted": 685,
+          "quiet": 5152,
+          "pending": 0,
+          "unneeded": 256,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "phase": 0
+            },
+            "averted": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 94,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 94,
+              "phase": 9
+            }
+          }
+        },
+        {
+          "threshold": 1504,
+          "n": 1,
+          "delay": 256,
+          "noAlarm": 0,
+          "lateCommand": 4341,
+          "coastHit": 31,
+          "averted": 140,
+          "quiet": 5152,
+          "pending": 0,
+          "unneeded": 256,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "phase": 0
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "ramp",
+              "dampingMilli": 5,
+              "voltagePct": 99,
+              "phase": 0
+            },
+            "averted": {
+              "drive": "ramp",
+              "dampingMilli": 5,
+              "voltagePct": 99,
+              "phase": 24
+            }
+          }
+        }
+      ],
+      [
+        {
+          "threshold": 1504,
+          "n": 4,
+          "delay": 0,
+          "noAlarm": 3058,
+          "lateCommand": 0,
+          "coastHit": 345,
+          "averted": 1109,
+          "quiet": 5164,
+          "pending": 0,
+          "unneeded": 244,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "phase": 0
+            },
+            "averted": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 94,
+              "phase": 5
+            },
+            "noAlarm": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 95,
+              "phase": 17
+            }
+          }
+        },
+        {
+          "threshold": 1504,
+          "n": 4,
+          "delay": 8,
+          "noAlarm": 3058,
+          "lateCommand": 191,
+          "coastHit": 285,
+          "averted": 978,
+          "quiet": 5164,
+          "pending": 0,
+          "unneeded": 244,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "phase": 0
+            },
+            "averted": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 94,
+              "phase": 0
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 95,
+              "phase": 9
+            },
+            "noAlarm": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 95,
+              "phase": 17
+            }
+          }
+        },
+        {
+          "threshold": 1504,
+          "n": 4,
+          "delay": 16,
+          "noAlarm": 3058,
+          "lateCommand": 346,
+          "coastHit": 240,
+          "averted": 868,
+          "quiet": 5164,
+          "pending": 0,
+          "unneeded": 244,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "phase": 0
+            },
+            "averted": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 94,
+              "phase": 0
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 94,
+              "phase": 4
+            },
+            "noAlarm": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 95,
+              "phase": 17
+            }
+          }
+        },
+        {
+          "threshold": 1504,
+          "n": 4,
+          "delay": 24,
+          "noAlarm": 3058,
+          "lateCommand": 478,
+          "coastHit": 207,
+          "averted": 769,
+          "quiet": 5164,
+          "pending": 0,
+          "unneeded": 244,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "phase": 0
+            },
+            "averted": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 94,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 94,
+              "phase": 13
+            },
+            "noAlarm": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 95,
+              "phase": 17
+            }
+          }
+        },
+        {
+          "threshold": 1504,
+          "n": 4,
+          "delay": 32,
+          "noAlarm": 3058,
+          "lateCommand": 588,
+          "coastHit": 181,
+          "averted": 685,
+          "quiet": 5164,
+          "pending": 0,
+          "unneeded": 244,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "phase": 0
+            },
+            "averted": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 94,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 94,
+              "phase": 9
+            },
+            "noAlarm": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 95,
+              "phase": 17
+            }
+          }
+        },
+        {
+          "threshold": 1504,
+          "n": 4,
+          "delay": 48,
+          "noAlarm": 3058,
+          "lateCommand": 772,
+          "coastHit": 125,
+          "averted": 557,
+          "quiet": 5164,
+          "pending": 0,
+          "unneeded": 244,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "phase": 0
+            },
+            "averted": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 19
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 94,
+              "phase": 0
+            },
+            "noAlarm": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 95,
+              "phase": 17
+            }
+          }
+        },
+        {
+          "threshold": 1504,
+          "n": 4,
+          "delay": 64,
+          "noAlarm": 3058,
+          "lateCommand": 904,
+          "coastHit": 102,
+          "averted": 448,
+          "quiet": 5164,
+          "pending": 0,
+          "unneeded": 244,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "phase": 0
+            },
+            "averted": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 3
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 17
+            },
+            "noAlarm": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 95,
+              "phase": 17
+            }
+          }
+        },
+        {
+          "threshold": 1504,
+          "n": 4,
+          "delay": 96,
+          "noAlarm": 3058,
+          "lateCommand": 1096,
+          "coastHit": 44,
+          "averted": 314,
+          "quiet": 5164,
+          "pending": 0,
+          "unneeded": 244,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "phase": 0
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "noAlarm": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 95,
+              "phase": 17
+            },
+            "averted": {
+              "drive": "ramp",
+              "dampingMilli": 5,
+              "voltagePct": 99,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 37,
+              "voltagePct": 94,
+              "phase": 12
+            }
+          }
+        },
+        {
+          "threshold": 1504,
+          "n": 4,
+          "delay": 128,
+          "noAlarm": 3058,
+          "lateCommand": 1194,
+          "coastHit": 46,
+          "averted": 214,
+          "quiet": 5164,
+          "pending": 0,
+          "unneeded": 244,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "phase": 0
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "noAlarm": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 95,
+              "phase": 17
+            },
+            "averted": {
+              "drive": "ramp",
+              "dampingMilli": 5,
+              "voltagePct": 99,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 17,
+              "voltagePct": 93,
+              "phase": 3
+            }
+          }
+        },
+        {
+          "threshold": 1504,
+          "n": 4,
+          "delay": 256,
+          "noAlarm": 3058,
+          "lateCommand": 1358,
+          "coastHit": 8,
+          "averted": 88,
+          "quiet": 5164,
+          "pending": 0,
+          "unneeded": 244,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "phase": 0
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "noAlarm": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 95,
+              "phase": 17
+            },
+            "averted": {
+              "drive": "ramp",
+              "dampingMilli": 37,
+              "voltagePct": 99,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 150,
+              "voltagePct": 97,
+              "phase": 20
+            }
+          }
+        }
+      ],
+      [
+        {
+          "threshold": 1536,
+          "n": 4,
+          "delay": 0,
+          "noAlarm": 3349,
+          "lateCommand": 0,
+          "coastHit": 281,
+          "averted": 882,
+          "quiet": 5248,
+          "pending": 0,
+          "unneeded": 160,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "phase": 0
+            },
+            "averted": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 94,
+              "phase": 5
+            },
+            "noAlarm": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 95,
+              "phase": 0
+            }
+          }
+        },
+        {
+          "threshold": 1536,
+          "n": 4,
+          "delay": 8,
+          "noAlarm": 3349,
+          "lateCommand": 156,
+          "coastHit": 232,
+          "averted": 775,
+          "quiet": 5248,
+          "pending": 0,
+          "unneeded": 160,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "phase": 0
+            },
+            "averted": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 94,
+              "phase": 0
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 94,
+              "phase": 12
+            },
+            "noAlarm": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 95,
+              "phase": 0
+            }
+          }
+        },
+        {
+          "threshold": 1536,
+          "n": 4,
+          "delay": 16,
+          "noAlarm": 3349,
+          "lateCommand": 285,
+          "coastHit": 194,
+          "averted": 684,
+          "quiet": 5248,
+          "pending": 0,
+          "unneeded": 160,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "phase": 0
+            },
+            "averted": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 94,
+              "phase": 0
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 94,
+              "phase": 4
+            },
+            "noAlarm": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 95,
+              "phase": 0
+            }
+          }
+        },
+        {
+          "threshold": 1536,
+          "n": 4,
+          "delay": 24,
+          "noAlarm": 3349,
+          "lateCommand": 393,
+          "coastHit": 159,
+          "averted": 611,
+          "quiet": 5248,
+          "pending": 0,
+          "unneeded": 160,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "phase": 0
+            },
+            "averted": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 94,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 94,
+              "phase": 19
+            },
+            "noAlarm": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 95,
+              "phase": 0
+            }
+          }
+        },
+        {
+          "threshold": 1536,
+          "n": 4,
+          "delay": 32,
+          "noAlarm": 3349,
+          "lateCommand": 483,
+          "coastHit": 146,
+          "averted": 534,
+          "quiet": 5248,
+          "pending": 0,
+          "unneeded": 160,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "phase": 0
+            },
+            "averted": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 94,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 94,
+              "phase": 19
+            },
+            "noAlarm": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 95,
+              "phase": 0
+            }
+          }
+        },
+        {
+          "threshold": 1536,
+          "n": 4,
+          "delay": 48,
+          "noAlarm": 3349,
+          "lateCommand": 633,
+          "coastHit": 113,
+          "averted": 417,
+          "quiet": 5248,
+          "pending": 0,
+          "unneeded": 160,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "averted": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 1
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 94,
+              "phase": 0
+            },
+            "noAlarm": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 95,
+              "phase": 0
+            }
+          }
+        },
+        {
+          "threshold": 1536,
+          "n": 4,
+          "delay": 64,
+          "noAlarm": 3349,
+          "lateCommand": 751,
+          "coastHit": 58,
+          "averted": 354,
+          "quiet": 5248,
+          "pending": 0,
+          "unneeded": 160,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "phase": 0
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "averted": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 1
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 3
+            },
+            "noAlarm": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 95,
+              "phase": 0
+            }
+          }
+        },
+        {
+          "threshold": 1536,
+          "n": 4,
+          "delay": 96,
+          "noAlarm": 3349,
+          "lateCommand": 874,
+          "coastHit": 66,
+          "averted": 223,
+          "quiet": 5248,
+          "pending": 0,
+          "unneeded": 160,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "phase": 0
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "noAlarm": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 95,
+              "phase": 0
+            },
+            "averted": {
+              "drive": "ramp",
+              "dampingMilli": 5,
+              "voltagePct": 99,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "ramp",
+              "dampingMilli": 5,
+              "voltagePct": 99,
+              "phase": 26
+            }
+          }
+        },
+        {
+          "threshold": 1536,
+          "n": 4,
+          "delay": 128,
+          "noAlarm": 3349,
+          "lateCommand": 986,
+          "coastHit": 33,
+          "averted": 144,
+          "quiet": 5248,
+          "pending": 0,
+          "unneeded": 160,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "phase": 0
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "noAlarm": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 95,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "ramp",
+              "dampingMilli": 5,
+              "voltagePct": 99,
+              "phase": 0
+            },
+            "averted": {
+              "drive": "ramp",
+              "dampingMilli": 17,
+              "voltagePct": 99,
+              "phase": 0
+            }
+          }
+        },
+        {
+          "threshold": 1536,
+          "n": 4,
+          "delay": 256,
+          "noAlarm": 3349,
+          "lateCommand": 1149,
+          "coastHit": 14,
+          "averted": 0,
+          "quiet": 5248,
+          "pending": 0,
+          "unneeded": 160,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "phase": 0
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "noAlarm": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 95,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 150,
+              "voltagePct": 97,
+              "phase": 0
+            }
+          }
+        }
+      ],
+      [
+        {
+          "threshold": 1696,
+          "n": 1,
+          "delay": 0,
+          "noAlarm": 366,
+          "lateCommand": 0,
+          "coastHit": 1116,
+          "averted": 3030,
+          "quiet": 5376,
+          "pending": 0,
+          "unneeded": 32,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 92,
+              "phase": 0
+            },
+            "averted": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 97,
+              "phase": 20
+            },
+            "noAlarm": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 101,
+              "phase": 16
+            }
+          }
+        },
+        {
+          "threshold": 1696,
+          "n": 1,
+          "delay": 8,
+          "noAlarm": 366,
+          "lateCommand": 411,
+          "coastHit": 1284,
+          "averted": 2451,
+          "quiet": 5376,
+          "pending": 0,
+          "unneeded": 32,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 92,
+              "phase": 0
+            },
+            "averted": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 96,
+              "phase": 0
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 99,
+              "phase": 0
+            },
+            "noAlarm": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 101,
+              "phase": 16
+            }
+          }
+        },
+        {
+          "threshold": 1696,
+          "n": 1,
+          "delay": 16,
+          "noAlarm": 366,
+          "lateCommand": 1009,
+          "coastHit": 1237,
+          "averted": 1900,
+          "quiet": 5376,
+          "pending": 0,
+          "unneeded": 32,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 92,
+              "phase": 0
+            },
+            "averted": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 96,
+              "phase": 0
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 97,
+              "phase": 20
+            },
+            "noAlarm": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 101,
+              "phase": 16
+            }
+          }
+        },
+        {
+          "threshold": 1696,
+          "n": 1,
+          "delay": 24,
+          "noAlarm": 366,
+          "lateCommand": 1626,
+          "coastHit": 1067,
+          "averted": 1453,
+          "quiet": 5376,
+          "pending": 0,
+          "unneeded": 32,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 92,
+              "phase": 0
+            },
+            "averted": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 95,
+              "phase": 9
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 96,
+              "phase": 0
+            },
+            "noAlarm": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 101,
+              "phase": 16
+            }
+          }
+        },
+        {
+          "threshold": 1696,
+          "n": 1,
+          "delay": 32,
+          "noAlarm": 366,
+          "lateCommand": 2201,
+          "coastHit": 819,
+          "averted": 1126,
+          "quiet": 5376,
+          "pending": 0,
+          "unneeded": 32,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 92,
+              "phase": 0
+            },
+            "averted": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 95,
+              "phase": 1
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 96,
+              "phase": 0
+            },
+            "noAlarm": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 101,
+              "phase": 16
+            }
+          }
+        },
+        {
+          "threshold": 1696,
+          "n": 1,
+          "delay": 48,
+          "noAlarm": 366,
+          "lateCommand": 3022,
+          "coastHit": 438,
+          "averted": 686,
+          "quiet": 5376,
+          "pending": 0,
+          "unneeded": 32,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 92,
+              "phase": 0
+            },
+            "averted": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 94,
+              "phase": 0
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 95,
+              "phase": 1
+            },
+            "noAlarm": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 101,
+              "phase": 16
+            }
+          }
+        },
+        {
+          "threshold": 1696,
+          "n": 1,
+          "delay": 64,
+          "noAlarm": 366,
+          "lateCommand": 3469,
+          "coastHit": 255,
+          "averted": 422,
+          "quiet": 5376,
+          "pending": 0,
+          "unneeded": 32,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 92,
+              "phase": 0
+            },
+            "averted": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 94,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 94,
+              "phase": 5
+            },
+            "noAlarm": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 101,
+              "phase": 16
+            }
+          }
+        },
+        {
+          "threshold": 1696,
+          "n": 1,
+          "delay": 96,
+          "noAlarm": 366,
+          "lateCommand": 3902,
+          "coastHit": 99,
+          "averted": 145,
+          "quiet": 5376,
+          "pending": 0,
+          "unneeded": 32,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 92,
+              "phase": 0
+            },
+            "averted": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 3
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 17
+            },
+            "noAlarm": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 101,
+              "phase": 16
+            }
+          }
+        },
+        {
+          "threshold": 1696,
+          "n": 1,
+          "delay": 128,
+          "noAlarm": 366,
+          "lateCommand": 4054,
+          "coastHit": 29,
+          "averted": 63,
+          "quiet": 5376,
+          "pending": 0,
+          "unneeded": 32,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 92,
+              "phase": 0
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "noAlarm": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 101,
+              "phase": 16
+            },
+            "averted": {
+              "drive": "step",
+              "dampingMilli": 17,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "coastHit": {
+              "drive": "step",
+              "dampingMilli": 17,
+              "voltagePct": 93,
+              "phase": 3
+            }
+          }
+        },
+        {
+          "threshold": 1696,
+          "n": 1,
+          "delay": 256,
+          "noAlarm": 366,
+          "lateCommand": 4146,
+          "coastHit": 0,
+          "averted": 0,
+          "quiet": 5376,
+          "pending": 0,
+          "unneeded": 32,
+          "induced": 0,
+          "examples": {
+            "quiet": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 80,
+              "phase": 0
+            },
+            "unneeded": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 92,
+              "phase": 0
+            },
+            "lateCommand": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "phase": 0
+            },
+            "noAlarm": {
+              "drive": "step",
+              "dampingMilli": 5,
+              "voltagePct": 101,
+              "phase": 16
+            }
+          }
+        }
+      ]
+    ],
+    "runtimeSeconds": 210.14090620000206
+  },
+  "runMetadata": {
+    "python": "3.14.2",
+    "numpy": "2.4.0",
+    "scipy": "1.18.1",
+    "runtimeSeconds": 210.14090620000206
+  },
+  "limitations": [
+    "The mechanical, analog and cut-off trajectories are simulated; no measured MEMS, driver, ADC or board data are used.",
+    "The open-drive recomputation uses the same stated parallel-plate, linear-spring and viscous-damping equations but an independent adaptive integrator.",
+    "The post-cut model assumes an ideal instantaneous voltage removal with continuous position and velocity and no electrical or actuator switching transient.",
+    "Outcome counts cover the fixed held-out grid, four rules, 32 phases and ten command delays and do not establish performance outside that design.",
+    "Matrix eigendecomposition and independently bracketed extrema avoid the production atan2 path; near-grazing physical contacts remain tolerance-sensitive."
+  ]
+}

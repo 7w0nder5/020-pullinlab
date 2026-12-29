@@ -1,0 +1,17 @@
+read_verilog -formal -sv fold.sv properties.sv residual.sv
+design -save original
+prep -top protection -flatten
+sat -prove neutral 1 -verify
+sat -prove clean 1 -verify
+sat -prove single_bit 1 -verify
+sat -prove double_bit 1 -verify
+sat -prove wrong_word 1 -verify
+sat -prove bad_input 1 -verify
+design -load original
+prep -top pipeline_check -flatten
+sat -seq 2 -prove-skip 1 -prove valid_out 1 -verify
+sat -seq 2 -prove-skip 1 -prove quiet 1 -verify
+design -load original
+prep -top four_errors -flatten
+sat -prove triple_blocked 1 -verify
+sat -prove quad_blocked 1 -verify

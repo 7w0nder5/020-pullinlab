@@ -1,0 +1,31 @@
+#tubeExamples button,#tubeEnvelope,#tubeForm input{border:1px solid #b2cacc}
+#tubeForm{gap:8px 13px;margin:14px 0;font-size:14px}
+#tubeForm input{color:inherit;font:16px var(--mono);min-height:36px;padding:6px;width:15ch;border-radius:6px}
+#tubeGraph{container-type:inline-size;cursor:crosshair}
+#tubeGraph svg{width:100%;display:block;margin:9px 0}
+#tubeGraph text{font:18px var(--mono);fill:#ecf3f5}
+@container(max-width:480px){#tubeGraph text{font-size:24px}}
+@container(max-width:350px){#tubeGraph text{font-size:31px}}
+#tubeLab .meter-sliders{grid-template-columns:auto minmax(0,1fr) 8ch}
+#tubeNow{font:600 15px/1.55 var(--mono);color:var(--aqua);margin:10px 0 4px}
+#tubeLab #tubeLegend{color:#d2e8e9;font-size:14px;line-height:1.5;margin:0}
+#tubeReadings{margin:7px 0 12px;font-size:14px}
+#tubeReadings>div{padding:7px 0;border-bottom:1px solid #c9dede;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px}
+#tubeReadings dd{font:600 14px var(--mono);margin:0}
+#tubeDecision{display:grid;gap:6px;font-size:14px}
+#tubeDecision>div{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:5px;text-align:center}
+#tubeDecision b,#tubeDecision span{padding:7px 1px;border-radius:6px}
+#tubeDecision [data-result=within]{background:#c7ecdd;color:#004c3c}
+#tubeDecision [data-result=over]{background:#ffdbbf;color:#7a3200}
+#tubeDecision [data-result=boundary]{background:#ffeb99;color:#554303}
+#tubeLab #tubeExplain{font-size:14px;line-height:1.6}
+#tubeLab>.phase-head{margin:14px 0 8px}
+#tubeLab>.phase-head h3{margin:0}
+#tubeCount{font-size:14px}
+#tubeChoices{display:flex;flex-wrap:wrap;gap:6px}
+#tubeChoices button{font:600 14px var(--mono);border:1px solid #bdd1d4;padding:8px}
+#tubeChoices button[aria-pressed=true]{background:#00635f;color:white}
+@media(max-width:480px){#tubeReadings dd,#tubeDecision{font-size:13px}#tubeChoices button{font-size:13px}}
+#tubeZoom{background:#264958;color:white;border:1px solid #698a97;padding:6px 9px;font-size:14px}
+#tubeZoom[aria-pressed=true]{background:var(--aqua);color:var(--dark)}
+

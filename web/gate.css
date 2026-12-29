@@ -1,0 +1,50 @@
+#gateLab .scan-title{justify-content:space-between}
+#gateExamples button,#gateLab .flex-settings button{border:1px solid #b5cdce}
+#gateExamples button[aria-pressed=true]{background:#00635f;color:white}
+#gateLab button:disabled{opacity:.55}
+#gateSummary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
+#gateSummary div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px 8px;background:#e8f5f2;color:#00544e;border-radius:8px;padding:11px 14px;font-size:14px}
+#gateSummary b{font:600 17px var(--mono)}
+#gateSummary div[data-pass=false]{background:#fff1e4;color:#8a3b03}
+#gateLab .beam-panel p{color:var(--aqua);font:600 15px/1.45 var(--mono);text-align:center;margin:11px 0 0}
+#gateLab .beam-panel svg{display:block;cursor:crosshair}
+#gateLab .flex-info{margin-top:12px}
+#gateLab .flex-info h3{margin:0 0 6px}
+#gateLab input[type=number],#gateLab select{font:600 14px var(--mono);padding:8px;border:1px solid #b5cdce;border-radius:7px;min-width:0;max-width:100%}
+#gateLab input[type=number]{width:9ch}
+#gateCursor{flex:1;accent-color:var(--teal)}
+
+#gateInputs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}
+#gateInputs label{display:grid;grid-template-rows:1fr auto;gap:5px;font-size:14px;font-weight:600}
+#gateInputs input[type=number]{width:100%}
+#gateAlternatives{display:grid;gap:7px;margin:15px 0}
+#gateAlternatives>div{display:grid;align-items:center;grid-template-columns:minmax(0,1.2fr) 1fr 1fr;gap:6px;padding:11px 10px;border-radius:6px;background:#203d4e;color:#dce9ef;font-size:14px}
+#gateAlternatives b{text-align:right;font:600 15px var(--mono)}
+#gateAlternatives [data-pass=true] b:last-child{color:#55e3cf}
+#gateAlternatives [data-pass=false] b:last-child{color:#ffb371}
+#gateAlternatives [data-key=checked]{outline:1px solid #55e3cf}
+#gateStrip{display:grid;grid-template-columns:repeat(64,minmax(0,1fr));gap:2px}
+#gateStrip span{display:block;height:31px;border-radius:3px;background:#c45c14;cursor:pointer}
+#gateStrip span[data-pass=true]{background:#007670}
+#gateStrip span[data-selected=true]{outline:3px solid #102634;outline-offset:1px}
+#gateLab .flex-info .meter-tools{align-items:center}
+#gateScope svg{cursor:crosshair}
+#gateLab button:focus-visible{outline:3px solid #b75900;outline-offset:2px}
+@media(max-width:900px){
+ #gateSummary div{display:grid}
+ #gateInputs{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:540px){
+ #gateSummary{grid-template-columns:minmax(0,1fr)}
+ #gateSummary div{display:flex;padding:8px;font-size:13px}
+ #gateSummary b{font-size:14px}
+ #gateInputs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #gateLab .flex-settings{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+ #gateLab .flex-settings input,#gateLab .flex-settings select{width:100%}
+ #gateLab .flex-settings select{font-size:12px}
+ #gateLab .beam-panel text{font-size:18px}
+ #gateStrip{grid-template-columns:repeat(32,minmax(0,1fr));gap:5px 2px}
+ #gateAlternatives>div{font-size:12px;grid-template-columns:1fr auto;gap:5px}
+ #gateAlternatives span{grid-column:1/-1}
+ #gateAlternatives b{font-size:13px;text-align:left}
+}

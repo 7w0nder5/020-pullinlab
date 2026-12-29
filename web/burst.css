@@ -1,0 +1,38 @@
+#burstExamples button,#burstControls select,#burstDecode{border:1px solid #b2cacc}
+#burstControls{margin:14px 0;gap:8px 18px;font-size:14px}
+#burstControls label{display:flex;align-items:center;gap:6px}
+#burstControls select{font:inherit;padding:6px;border-radius:6px;background:white;color:inherit;min-height:36px}
+#burstDrive,#burstEnd,#burstLegend,#burstNote{font-size:14px;line-height:1.55}
+#burstSummary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+#burstSummary button{background:#edf4f5;color:#193741;border:2px solid transparent;display:grid;gap:6px;text-align:left}
+#burstSummary button[aria-pressed=true]{border-color:var(--teal);background:#e1f3f0}
+#burstSummary b{font-size:16px}
+#burstSummary span{font-size:14px;font-weight:400}
+#burstPlot{container-type:inline-size;cursor:crosshair}
+#burstPlot svg{width:100%;display:block;margin:12px 0}
+#burstPlot text{font:17px var(--mono);fill:#dce8ed}
+#burstFind{margin-top:14px}
+#burstFind button{color:white;background:#254859;border:1px solid #66818c;padding:7px 9px;font-size:14px}
+#burstFind button[aria-pressed=true]{color:var(--dark);background:var(--aqua)}
+#burstFind button:disabled{opacity:.55}
+#burstNote{color:#d1e3e6;margin-top:10px}
+#burstCompare{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr));font-size:14px;margin:10px 0}
+#burstCompare>*{border-bottom:1px solid #ccdfdf;padding:5px 0}
+#burstCompare b{text-align:right;font-family:var(--mono)}
+#burstPosition{font-size:14px;line-height:1.5;margin:10px 0}
+#burstOffsets{display:grid;grid-template-columns:42px repeat(3,minmax(0,1fr));gap:4px;align-items:center;text-align:center;font:14px var(--mono)}
+#burstOffsets button{font:600 14px var(--mono);padding:6px 1px;min-height:36px;border-radius:6px}
+#burstOffsets [data-state=reject]{background:#d7e2e4;color:#31464c}
+#burstOffsets [data-state=cover]{background:#b5ebdc;color:#004f46}
+#burstOffsets [data-state=miss]{background:#ffdbb6;color:#79360a}
+#burstOffsets [aria-pressed=true]{box-shadow:inset 0 0 0 2px #122d39}
+#burstLegend{margin-top:7px}
+@container(max-width:500px){#burstPlot text{font-size:25px}}
+@container(max-width:350px){#burstPlot text{font-size:32px}}
+@media(max-width:780px){
+ #burstSummary{grid-template-columns:1fr;gap:6px}
+ #burstSummary button{gap:3px}
+ #burstCompare,#burstOffsets button{font-size:13px}
+ #burstControls{gap:7px}
+}
+

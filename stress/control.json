@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "sources": {
+    "rtl/threshold_trip.sv": "43f0ee78e8e0eb9aaa6c627f6ab6b35e8409ef8e037ac8c833d912827b61d025",
+    "rtl/cutoff_controller.sv": "aceb5a61ac6cfe9f1031f186d227aba0b2f340917bf968ab111c28a5ae94ffe6",
+    "endurance/controller_endurance.cpp": "e738d8f114088747c80f63fadf9ca5e9eea706ecb2c867962839d244e980e75f",
+    "src/witness.mjs": "074944c53f17802d09352f5a2c379cc02201bd0561702fe43ee2324fdbe8efc6",
+    "src/stress.mjs": "488fef4bfaac80636bb907fdc7f41ac7193276fb17d67e6c3574a659b57902d0",
+    "fpga/bench.py": "8cb3cb968671b1e4a44cde2ecda28ad1c2104faa25574c6994729c2ad59255eb",
+    "stress/archive.mjs": "63dfc45bcca544c412334ec653781db5a6a109ff6afec203d69446e56b76804c",
+    "stress/evidence.mjs": "d96798f8e1690c6258e01194d852b0b59ea65cf93cac70dd039bb314bddcd3a6",
+    "stress/vectors.mjs": "37789b066793647554da28e95ec14cbdc381f8266cf93e090037c93fab548846",
+    "stress/replay_tb.sv": "7b88d0bcbf0338387ee9011d10097ae0a451a4b72faf215e7e494d7374b0db75",
+    "stress/check.py": "c02ba7a5b98925c4a32ae7060db80b65f172d7e08a93bcc58c91ad63607fa944",
+    "stress/control.gz": "1e3a001f0c169900c6593da1667c621481bf94965970352b7425b875636ed3d6"
+  },
+  "versions": {
+    "yosys": "Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+    "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)"
+  },
+  "program": "bda9a630e4a2085abf8023b02c99b2fd47c5055570a0e1dbb289344165ed45e1",
+  "genericSha256": "93a04fa69ad52a03da9a8b275dc16076ef1e3c39319445bbbf4e9fc51fc44bdf",
+  "vectors": {
+    "profile": "control",
+    "blocks": 616,
+    "ticks": 1261568,
+    "alarms": 881448,
+    "trips": 556,
+    "cuts": 779069,
+    "inputs": "4a48e79a91a05df8f6e7637734c1f60c099cd3365deac1a284dfab6f2705bbe3",
+    "outputs": "4e99b3ee2b5c6dd9ff6d1dbd17cc01cb9ab08ba927083cd2232acc7275f603d6"
+  },
+  "rtl": {
+    "ticks": 1261568,
+    "alarms": 881448,
+    "trips": 556,
+    "cuts": 779069,
+    "outputs": "4e99b3ee2b5c6dd9ff6d1dbd17cc01cb9ab08ba927083cd2232acc7275f603d6"
+  },
+  "generic": {
+    "ticks": 1261568,
+    "alarms": 881448,
+    "trips": 556,
+    "cuts": 779069,
+    "outputs": "4e99b3ee2b5c6dd9ff6d1dbd17cc01cb9ab08ba927083cd2232acc7275f603d6"
+  }
+}

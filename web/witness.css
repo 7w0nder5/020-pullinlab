@@ -1,0 +1,32 @@
+#proofLab .scan-title,#proofLab .phase-head,#witnessCases,.witness-slide,.witness-edit,#witnessActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#proofLab .scan-title,#proofLab .phase-head{justify-content:space-between}
+#witnessCases{margin:14px 0}
+#proofLab button:not(.dark){border:1px solid #b7ccce}
+#proofLab button:disabled{opacity:.55;cursor:default}
+#witnessCases button{flex:1 0 auto}
+.witness-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:14px}
+#witnessPlot{cursor:crosshair;margin:12px 0;min-height:300px}
+#witnessPlot svg{display:block}
+#witnessPlot text{font:13px var(--mono)}
+#witnessWindow,#witnessEdge{font:600 14px var(--mono);color:#cae2ed}
+#witnessEdge{min-width:10ch;text-align:right}
+#witnessCursor{accent-color:var(--aqua);flex:1 1 86px}
+.witness-slide button{color:white;padding:6px 10px}
+.witness-slide button:hover:not(:disabled){background:#234759}
+#witnessMetrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+#witnessMetrics>div{background:#fff;border-radius:6px;padding:10px;font-size:13px;overflow-wrap:anywhere}
+#witnessMetrics b{display:block;font:600 21px var(--mono);margin-top:4px}
+#witnessFault{padding:10px;background:#ddedeb;border-left:3px solid var(--teal);font-weight:600}
+#witnessFault.fault-visible{background:#ffead6;color:#773203;border-color:#bd5104}
+.witness-edit{background:#eef5f4;padding:15px;border-radius:8px}
+.witness-edit strong{margin-right:6px}
+#witnessResult{flex-basis:100%;margin:0}
+@media(max-width:970px){.witness-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:530px){
+  #witnessCases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  #witnessCases button{font-size:13px;padding:8px 3px}
+  #witnessPlot text{font-size:12px}
+  #witnessMetrics>div{padding:8px 5px;font-size:12px}
+  .witness-slide button{padding:6px 8px}
+  #witnessEdge{font-size:12px}
+}

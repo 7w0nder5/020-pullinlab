@@ -1,0 +1,29 @@
+#barrierLab .scan-title{justify-content:space-between}
+#barrierExamples button,#barrierTools button{border:1px solid #b2cecd}
+#barrierExamples button[aria-pressed=true]{background:#00635f;color:white}
+#barrierEnds{accent-color:#00635f;vertical-align:middle}
+#barrierGraph{container-type:inline-size}
+#barrierGraph svg{display:block;cursor:crosshair}
+#barrierGraph text{font:20px var(--mono);fill:#d0e1e9}
+@container(max-width:490px){#barrierGraph text{font-size:28px}}
+#barrierLab .meter-sliders{grid-template-columns:auto minmax(0,1fr) 9ch;margin:14px 0}
+#barrierTools button:disabled{opacity:.55}
+#barrierCut{font:600 16px var(--mono);border-radius:7px;background:white;padding:10px 12px;margin:12px 0}
+#barrierVerdict[data-proved=true],#barrierMargins [data-pass=true] dd{color:#00635f}
+#barrierVerdict[data-proved=false],#barrierMargins [data-pass=false] dd{color:#9a4000}
+#barrierMargins{margin:6px 0}
+#barrierMargins div{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;border-top:1px solid #cbdedc;padding:8px 0;font-size:14px}
+#barrierMargins dd{font:600 14px var(--mono);margin:0}
+#barrierLab .beam-card p{font-size:14px;line-height:1.55}
+#barrierMath summary{cursor:pointer;font-weight:600;color:var(--teal)}
+#barrierConstants,#barrierFractions{font:13px/1.6 var(--mono);margin:8px 0 0;overflow-wrap:anywhere}
+#barrierFractions{padding-left:2em}
+#barrierFractions li+li{margin-top:6px}
+#barrierLab .flex-info{margin-top:14px}
+#barrierLab .flex-info h3{margin:0 0 6px}
+@media(max-width:560px){
+ #barrierLab .flex-settings{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+ #barrierLab .meter-sliders{grid-template-columns:minmax(0,1fr) 9ch;gap:6px}
+ #barrierLab .meter-sliders label{grid-column:1/-1}
+ #barrierCut{font-size:14px;padding:7px}
+}

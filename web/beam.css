@@ -1,0 +1,74 @@
+.beam-lab .scan-title,.beam-lab .phase-head,#repeatForm{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.beam-lab h3{font-size:16px;margin:12px 0 6px}
+.beam-body{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}
+.beam-panel,.beam-card{background:#eef5f4;border-radius:12px;min-width:0;padding:16px 18px}
+.beam-panel{background:var(--dark);color:white}
+.beam-panel .phase-head span{font-size:13px;color:#c5dce6}
+#beamModels,#beamLengths,#beamValues,#repeatChoices{display:grid;gap:7px}
+#beamModels{grid-template-columns:repeat(5,minmax(0,1fr));margin:15px 0}
+#beamModels button,#repeatChoices button,#repeatForm button:not(.dark){border:1px solid #b9d2d4}
+#beamModels button{text-align:left;font-size:14px;padding:9px 12px}
+#beamModels b{display:block;font:600 15px var(--mono);margin-top:4px}
+#beamModels button[aria-pressed=true]{background:#00635f}
+#beamPlot{container-type:inline-size}
+#beamPlot svg{display:block;margin-block:9px}
+@container(max-width:490px){
+  #beamPlot text{font-size:25px}
+}
+#beamLengths{grid-template-columns:repeat(9,minmax(0,1fr))}
+#beamLengths button{border:1px solid #476a7c;font:600 14px var(--mono);padding:6px 1px}
+#beamLengths button:hover{background:#214459}
+#beamLengths button[aria-pressed=true]{background:var(--aqua);color:var(--dark)}
+.beam-card h3{margin:0;font-size:17px}
+#beamValues{grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0}
+#beamValues>div{background:white;padding:10px 8px;border-radius:7px;font-size:13px;overflow-wrap:anywhere}
+#beamValues b{font:600 17px var(--mono);display:block;margin-top:5px}
+#beamObservations,#beamMaterial{font:600 15px/1.65 var(--mono)}
+#beamRounding,#beamExplain,#repeatVerdict{border-left:3px solid var(--teal);background:#e1f0ee;padding:10px 14px}
+#beamExplain{margin:14px 0}
+.beam-source a{color:#075e66}
+#repeatForm{margin:14px 0}
+#repeatForm label{font-weight:600}
+#repeatId{padding:9px 11px;max-width:145px;border:1px solid #a9c8c5;border-radius:6px;color:var(--ink);font:600 15px var(--mono)}
+#repeatVerdict.unphysical{background:#ffead6;border-color:#b44a18;color:#813108}
+.repeat-change{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;padding:9px 13px;margin-top:12px;background:#e5f4ef;border-radius:8px}
+.repeat-change p{flex:1 1 340px;margin:0}
+#repeatFlip{white-space:normal;overflow-wrap:anywhere}
+#repeatBoundary{font-weight:600}
+#repeatHist,#repeatTicks{display:grid;grid-template-columns:repeat(42,minmax(0,1fr));gap:2px}
+#repeatHist{height:145px;border-bottom:1px solid #7895a4;margin-top:15px}
+#repeatHist button{border-radius:2px;padding:0;position:relative}
+#repeatHist button:hover,#repeatHist button[aria-pressed=true]{background:#294e60;outline:1px solid var(--orange)}
+#repeatHist button:focus-visible{outline:2px solid white}
+#repeatHist i{display:block;position:absolute;width:100%;bottom:0;min-height:1px;background:#5ad8c7;pointer-events:none}
+#repeatHist button:first-child i,#repeatHist button[aria-pressed=true] i{background:var(--orange)}
+#repeatTicks{font:13px var(--mono);color:#bdd6e6;margin:6px 0}
+#repeatTicks span:first-child{color:var(--orange)}
+#repeatTicks span:last-child{direction:ltr;justify-self:end}
+#repeatTicks span:nth-child(2){visibility:hidden}
+#repeats #repeatBin{color:white;margin-bottom:0;font:600 14px var(--mono)}
+#repeatChoices{grid-template-columns:repeat(9,minmax(0,1fr))}
+#repeatChoices strong,#repeatChoices button{font:600 14px var(--mono);display:block;text-align:center;width:100%;padding:6px 0;margin-top:4px}
+#repeatChoices strong{font-size:13px}
+@media(max-width:1024px){
+  .beam-body{grid-template-columns:minmax(0,1fr)}
+  #beamModels{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:810px){
+  #repeatChoices{grid-template-columns:minmax(0,1fr)}
+  #repeatChoices>div{display:grid;grid-template-columns:1.3fr repeat(5,minmax(0,1fr));gap:5px;align-items:center}
+  #repeatChoices strong,#repeatChoices button{font-size:12px}
+}
+@media(max-width:600px){
+  #beamModels{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #beamModels button{font-size:13px;padding:7px}
+  #beamModels b,#beamValues b{font-size:13px}
+  .beam-panel,.beam-card{padding:12px}
+  #beamLengths{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #beamValues{gap:4px}
+  #beamValues>div{font-size:12px;padding:6px}
+  #repeatHist,#repeatTicks{gap:1px}
+  #repeatChoices>div{gap:3px}
+  #repeatChoices strong,#repeatChoices button{font-size:11px;letter-spacing:-.05em}
+}
+

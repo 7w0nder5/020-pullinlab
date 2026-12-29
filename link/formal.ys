@@ -1,0 +1,14 @@
+read_verilog -formal -sv -D FORMAL link/uart_rx_12x.sv
+prep -top uart_rx_12x
+memory_map
+opt
+sat -seq 2 -set-at 1 reset 1 -prove-skip 1 -prove formal_invariant 1 -verify
+sat -seq 2 -set-at 1 formal_invariant 1 -prove-skip 1 -prove formal_invariant 1 -verify
+
+design -reset
+read_verilog -formal -sv -D FORMAL link/pl20_parser.sv
+prep -top pl20_parser
+memory_map
+opt
+sat -seq 2 -set-at 1 reset 1 -prove-skip 1 -prove formal_invariant 1 -verify
+sat -seq 2 -set-at 1 formal_invariant 1 -prove-skip 1 -prove formal_invariant 1 -verify

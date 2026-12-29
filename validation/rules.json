@@ -1,0 +1,82 @@
+{
+  "schema": "pullinlab-rules-hardware-v1",
+  "commands": {
+    "write": "python -B validation/rules.py --write",
+    "check": "python -B validation/rules.py",
+    "extraRule": "python -B validation/rules.py --rule THRESHOLD:N"
+  },
+  "sourceSha256": {
+    "rtl/threshold_trip.sv": "43f0ee78e8e0eb9aaa6c627f6ab6b35e8409ef8e037ac8c833d912827b61d025",
+    "rtl/threshold_tb.sv": "a69ad88690e6ad4603da333c7afb6396657caeb2aa441a61cbb13933b051d108",
+    "src/lab.mjs": "5b075693e29090e646ef008a452970cdf11f1395ec065dc7f923c77ad530804c",
+    "src/readout.mjs": "488392b0f64f330d498e5e757ed385ad627619f73a52159602a5fc67d0079b38",
+    "src/paired.mjs": "16653a48aa20a95a0c18afe291cdb43980128b9e0c49b4e68b6ceae45ca482be",
+    "src/design.mjs": "c0171f18843cc48f1d2fbf2a810c3dfea5f0a8c3a8b9b457ae90223ac4eade62",
+    "validation/design.json": "3a55cdd59892b7d7da72ccd4880fc1d2aaa8a5831d2ad31b958768b638c09b35",
+    "validation/rules.py": "ce19eb8c34e97ded729ecda7f4c909a3dc4b3013ef5bd8d27957e2ee790903f6",
+    "validation/rules_vectors.mjs": "db124eb9839bffd21106df60b3b5e940ece47ca07b2a9abff91c73c1f6f47bf5"
+  },
+  "functionalResults": {
+    "profile": 3,
+    "front": {
+      "parasiticPct": 25,
+      "bandwidthRatio": 1
+    },
+    "leadUs": 0.625,
+    "holdoutTraces": 310,
+    "hitFramesPerRule": 4512,
+    "clearFramesPerRule": 5408,
+    "scores": [
+      {
+        "threshold": 1504,
+        "n": 1,
+        "frames": 9920,
+        "falseAlarms": 256,
+        "misses": 0,
+        "late": 644,
+        "onTime": 3868,
+        "archivedMatch": true
+      },
+      {
+        "threshold": 1696,
+        "n": 1,
+        "frames": 9920,
+        "falseAlarms": 32,
+        "misses": 366,
+        "late": 2201,
+        "onTime": 1945,
+        "archivedMatch": true
+      }
+    ],
+    "rtl": {
+      "cycles": 2432939,
+      "validInputs": 2413098,
+      "mismatches": 0
+    },
+    "mismatches": 0,
+    "waveInputSha256": "22aa998f369fbfab410bd226b7787ebb0493ee1aa808a1edc9051adcdb2be95c",
+    "vectorTraceSha256": "1ff09a2fe774d3f0a0a9da6111af17d30671980ebcb170c26b77303b51e24180"
+  },
+  "runMetadata": {
+    "generatedAtUtc": "2026-12-28T12:33:51.366925Z",
+    "runtimeSeconds": 105.35658229999899,
+    "tools": {
+      "python": "3.14.2",
+      "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)"
+    },
+    "genericNetlist": {
+      "sha256": "5385d57b9ddfc10fef4fa458ca0e582ffbaf261b3e6d70a3d7301036d7f0e458",
+      "result": {
+        "cycles": 2432939,
+        "validInputs": 2413098,
+        "mismatches": 0
+      }
+    }
+  },
+  "limitations": [
+    "The replay uses simulated section-07 MEMS and analog-front-end waveforms; no measured ADC or device data are included.",
+    "The hardware receives quantized codes only; mechanical and analog dynamics remain software models.",
+    "The 310 traces and 32 phases per rule are a fixed correlated grid, not a device failure probability.",
+    "This check covers RTL and an optional generic netlist; it does not cover placement, routing, timing, power, bitstream or a physical board."
+  ]
+}

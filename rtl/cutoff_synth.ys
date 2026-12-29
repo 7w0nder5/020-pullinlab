@@ -1,0 +1,5 @@
+read_verilog -sv rtl/threshold_trip.sv rtl/cutoff_controller.sv
+synth -top cutoff_controller
+check -assert
+write_verilog -noattr out/cutoff-hw/cutoff_netlist.v
+stat

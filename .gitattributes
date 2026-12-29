@@ -1,2 +1,22 @@
 * text=auto eol=lf
 *.png binary
+*.gz binary
+*.bin binary
+
+# Preserve original bytes of Windows validation records used by SHA-256 checks.
+validation/browser.json -text whitespace=cr-at-eol
+validation/consistency.json -text whitespace=cr-at-eol
+validation/cutoff-reference.json -text whitespace=cr-at-eol
+validation/cutoff_hw.json -text whitespace=cr-at-eol
+validation/discharge-reference.json -text whitespace=cr-at-eol
+validation/faults.json -text whitespace=cr-at-eol
+validation/meter.json -text whitespace=cr-at-eol
+validation/noise-reference.json -text whitespace=cr-at-eol
+validation/paired-reference.json -text whitespace=cr-at-eol
+validation/phases.json -text whitespace=cr-at-eol
+validation/readout-rtl.json -text whitespace=cr-at-eol
+validation/readout.json -text whitespace=cr-at-eol
+validation/recovery.json -text whitespace=cr-at-eol
+validation/reference.json -text whitespace=cr-at-eol
+validation/rules.json -text whitespace=cr-at-eol
+validation/threshold.json -text whitespace=cr-at-eol

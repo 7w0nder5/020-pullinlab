@@ -11,7 +11,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def vectors(file):
+def vectors(file, readout=False):
     rng = random.Random(20)
     cycles = valid_samples = frames = physical_samples = 0
     run = 0
@@ -40,7 +40,10 @@ def vectors(file):
             tick(hold=17-hold,valid=1,code=code)
         tick(reset=1,valid=1,code=1536)
 
-    stream = subprocess.check_output(['node','validation/samples.mjs'], cwd=ROOT)
+    cmd = ['node','validation/samples.mjs']
+    if readout:
+        cmd.append('--readout')
+    stream = subprocess.check_output(cmd, cwd=ROOT)
     for line in stream.splitlines():
         frame = json.loads(line)
         frames += 1
@@ -52,7 +55,7 @@ def vectors(file):
             if (run,int(fired)) != (expected_count,expected_alarm):
                 raise ValueError('Browser and Python models disagree')
             physical_samples += 1
-    if frames != 2 * 186 * 16:
+    if frames != (640 if readout else 2 * 186 * 16):
         raise ValueError('Incomplete trajectory set')
     for _ in range(4096):
         tick(reset=int(rng.randrange(97)==0),arm=int(rng.randrange(31)==0),
@@ -64,6 +67,7 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--bin',type=Path,help='Icarus bin directory, or use PATH')
     parser.add_argument('--netlist',type=Path,help='also simulate a generic Verilog netlist with the same ports')
+    parser.add_argument('--readout',action='store_true',help='replay the 32-phase SciPy comparison cases')
     args=parser.parse_args()
     commands=[]
     for tool in ['iverilog','vvp']:
@@ -78,7 +82,7 @@ def main():
     with tempfile.TemporaryDirectory() as temp:
         stage=Path(temp)
         with (stage/'trace.txt').open('w', encoding='ascii', newline='\n') as file:
-            stats=vectors(file)
+            stats=vectors(file,args.readout)
         shutil.copyfile(ROOT/'rtl/tb.sv',stage/'tb.sv')
         sources=[ROOT/'rtl/cap_trip.sv']
         if args.netlist:

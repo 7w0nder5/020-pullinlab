@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "header": "PL20G002",
+  "records": 512,
+  "counts": [
+    5,
+    32,
+    468,
+    5,
+    2,
+    0
+  ],
+  "changed": [
+    5,
+    10
+  ],
+  "files": {
+    "bounds.hex": "163ae9fd32072ca75e6d0ace655a218f67972b98ce793c6f1f6ad09e184687cb",
+    "expected.bin": "a5b948c1e4ca568f426db71219de01aa5904b991e1c2dc5f88237e2021814016",
+    "wiring.json": "0ae2ba8003fa1020bf78739621b0cb4767b09dd0062098749b96f14cb786b136",
+    "fold.sv": "9d8b25b060517f227d90d04d75894486cc6bbb105b8775d3685787a48c9440bc",
+    "board.sv": "d9c78df3518207e9111426cce6b74295b23feb71fae12efdd1f1d0112a760d56",
+    "properties.sv": "d6dd49ced36a632b0bf8f881185a2c969d8814ddd2df252e23f044c8faa40e7e"
+  }
+}

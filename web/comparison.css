@@ -1,0 +1,35 @@
+#comparison .scan-title,#cmpReplay,#cmpSummary,#cmpClock,#cmpForm>div{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#cmpForm{min-width:210px}
+#cmpForm label{display:block;margin-bottom:4px}
+#cmpId{width:124px;border:1px solid #adc9c8;border-radius:7px;font:15px var(--mono);padding:10px;color:var(--ink)}
+#cmpId[aria-invalid=true]{border-color:#b44714}
+#cmpStatus{color:#a13e15}
+#cmpReason{background:#eef6f5;margin:14px 0 9px;padding:10px 14px;border-left:3px solid var(--teal);font-weight:600}
+#cmpSetup{display:block;font-size:14px}
+#cmpSummary{gap:8px 18px;font-size:14px}
+#cmpSummary i{display:inline-block;width:11px;height:11px;border-radius:2px;vertical-align:middle;margin-right:6px}
+#cmpPhases{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:4px;margin:12px 0 20px}
+#cmpPhases button{font:600 13px var(--mono);min-height:32px;padding:0;border-radius:5px}
+#comparison .both{background:#803c27;color:#fff}
+#comparison .neither{background:#dbf1eb;color:#07524d}
+#comparison .leftOnly{background:#204971;color:#fff}
+#comparison .rightOnly{background:#f0be72;color:#472605}
+#cmpPhases button[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
+#cmpPhases button:focus-visible{outline:3px solid #1688da;outline-offset:2px}
+#comparison .phase-head{flex-wrap:wrap}
+#cmpPlot{cursor:crosshair;margin-top:10px}
+#cmpZoom,#cmpReplay button{font-size:13px;padding:7px 10px;border:1px solid #aec9ca;color:var(--teal)}
+#cmpZoom{border-color:#567786;color:var(--aqua)}
+#cmpZoom:hover{background:#163746}
+#cmpCursor{width:100%;accent-color:#d4a7ff}
+#cmpClock{justify-content:space-between;font:13px var(--mono);margin-top:8px}
+#cmpClock span:nth-child(4){color:var(--aqua)}
+#cmpClock span:nth-child(5){color:#ffb470}
+#cmpTable table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:14px;margin:13px 0}
+#cmpTable th,#cmpTable td{padding:7px 2px;border-bottom:1px solid #cadae0;text-align:right;overflow-wrap:anywhere}
+#cmpTable th[scope=row]{text-align:left;width:32%;font-weight:500}
+#cmpTable tr:not(:last-child) td{font:600 14px var(--mono)}
+#cmpReplay button{flex:1}
+@media(max-width:1190px){#cmpPhases{grid-template-columns:repeat(16,minmax(0,1fr))}}
+@media(max-width:660px){#cmpPhases{grid-template-columns:repeat(8,minmax(0,1fr))}#cmpClock,#cmpTable table,#cmpTable tr:not(:last-child) td{font-size:12px}#comparison .design-controls label{min-width:min(100%,145px)}#cmpSetup{font-size:13px}}
+

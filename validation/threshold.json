@@ -1,0 +1,94 @@
+{
+  "schema": "pullinlab-threshold-validation-v1",
+  "commands": {
+    "full": "python -B validation/threshold.py --write",
+    "check": "python -B validation/threshold.py"
+  },
+  "sourcesSha256": {
+    "rtl/threshold_trip.sv": "43f0ee78e8e0eb9aaa6c627f6ab6b35e8409ef8e037ac8c833d912827b61d025",
+    "rtl/threshold_reference.sv": "9c11de6532394fcef65c2dea82585edcc151ee2896188ff9e80aae7a37f70307",
+    "rtl/threshold_formal.sv": "229c52ce0a9484f023f8607e7828a0c434a1e8e72b4e4e59a94cd6199c0c247b",
+    "rtl/threshold_prove.ys": "f78db2ba28345ef48a4382368a15fb38c5fbf5b8468dace9414818ef707135e9",
+    "rtl/threshold_synth.ys": "dc80080e1518bb33bf61e23a7947d8a8dd8ffd1fd51dfb2f9858b0acfed1486f",
+    "rtl/threshold_ice40.ys": "19dc5b870a6e52bc85abd23b69f37eef65a15b547af7487e69aa74b97e105e63",
+    "rtl/threshold_tb.sv": "a69ad88690e6ad4603da333c7afb6396657caeb2aa441a61cbb13933b051d108",
+    "rtl/cap_trip.sv": "d5151ee31e5da8a5d5424182eb2f8f9705ff4ef946cf45f1f96261b4a68cd9e2",
+    "validation/threshold.py": "022c200ec6e6e9a65649b1548b634a5d90cc84238825daced760d53adc4e198a",
+    "validation/threshold_compat_tb.sv": "8161e7a621b6eca1d60f56325ee3436a87200b88c1b77f755003dbc1900a50f9",
+    "validation/samples.mjs": "c4af4455a333ac3a24a7209edeb2b1026648c464ae68cf9028539c9feb1a70c1",
+    "validation/study.json": "b3c6c31eacab60f5753bd3d932301f9aa55ed13ec63210949339362a598af57a",
+    "validation/readout.json": "b2246b0b29e79150feeb80429f1e340905f56617474e186f5079b7930efa374e"
+  },
+  "coverage": {
+    "cycles": 872352,
+    "validInputs": 815248,
+    "directedCycles": 26392,
+    "randomCycles": 24098,
+    "realFrames": 6592,
+    "realSamples": 785334,
+    "compatibilityCycles": 826199,
+    "compatibilityValidInputs": 787509,
+    "thresholdRange": [
+      0,
+      8191
+    ],
+    "thresholdConfigurations": 8192,
+    "holdRange": [
+      1,
+      16
+    ],
+    "holdConfigurations": 16,
+    "randomSeed": 20020
+  },
+  "functionalResults": {
+    "rtl": {
+      "cycles": 872352,
+      "validInputs": 815248,
+      "mismatches": 0
+    },
+    "genericNetlist": {
+      "cycles": 872352,
+      "validInputs": 815248,
+      "mismatches": 0
+    },
+    "fixed1536Compatibility": {
+      "cycles": 826199,
+      "validInputs": 787509,
+      "mismatches": 0
+    },
+    "formalProofs": 2,
+    "mismatches": 0
+  },
+  "artifacts": [
+    "out/threshold-validation/threshold_prove.log",
+    "out/threshold-validation/threshold_synth.log",
+    "out/threshold-validation/threshold_ice40.log",
+    "out/threshold-validation/threshold_netlist.v",
+    "out/threshold-validation/threshold_ice40.json"
+  ],
+  "runMetadata": {
+    "generatedAtUtc": "2026-12-28T12:19:29.856241Z",
+    "runtimeSeconds": 48.53047289999813,
+    "tools": {
+      "python": "3.14.2",
+      "platform": "Windows-11-10.0.26100-SP0",
+      "yosys": "Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+      "iverilogDiscovery": "explicit --iv-root",
+      "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)"
+    },
+    "netlistSha256": "5385d57b9ddfc10fef4fa458ca0e582ffbaf261b3e6d70a3d7301036d7f0e458",
+    "ice40Cells": {
+      "SB_CARRY": 31,
+      "SB_DFFESR": 39,
+      "SB_DFFESS": 3,
+      "SB_DFFSR": 1,
+      "SB_LUT4": 62
+    }
+  },
+  "limitations": [
+    "The formal miter proves synchronous two-state equivalence to the separate history model; it does not model metastability, unknown-state propagation or clock-domain crossings.",
+    "The real-sample replay uses simulated PullInLab trajectories and readout sequences; no measured MEMS, ADC or board data are included.",
+    "The iCE40 result is synthesis resource mapping only; placement, routing, timing, power, bitstream and physical-board behavior are not checked.",
+    "The fixed-threshold compatibility check compares threshold_trip directly with cap_trip at threshold 1536; programmable thresholds have no legacy-hardware counterpart."
+  ]
+}

@@ -1,0 +1,9 @@
+read_verilog -sv link/uart_rx_12x.sv link/pl20_parser.sv link/link_top.sv
+hierarchy -check -top link_top
+proc
+opt
+memory_dff
+memory_collect
+opt
+stat
+write_verilog -noattr out/link/netlist.v

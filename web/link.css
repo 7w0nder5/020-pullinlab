@@ -1,0 +1,41 @@
+#linkLab .link-tools{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+#linkScenarios{margin-top:15px}
+#linkLab .link-tools button,#linkMarks button{border:1px solid #b8cdcf;font-size:13px}
+#linkSummary,#linkStages,#linkMarks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0}
+#linkSummary div,#linkStages div,#linkMarks button{font-size:13px;border-radius:9px;padding:9px 13px;background:#eef5f4}
+#linkSummary b,#linkStages b,#linkMarks b{display:block;margin-top:4px;font:600 17px var(--mono);overflow-wrap:anywhere}
+#linkStages{grid-template-columns:repeat(3,minmax(0,1fr));color:#d2e9eb;margin:4px 0 14px}
+#linkStages div{background:#1b3d4e}
+#linkStages b{color:#fff;font-size:15px}
+#linkPlot svg{display:block}
+#linkTime{font:13px var(--mono)}
+#linkForm,#linkPulse{font-size:13px}
+#linkPulse{width:85px;padding:6px 7px;border-radius:6px;border:1px solid #acc0cb;color:var(--ink)}
+#linkLab #linkForm button{color:var(--aqua);border-color:#4f7483;padding:5px 10px}
+#linkForm button:hover{background:#214557}
+#linkLab button:disabled{opacity:.55;cursor:default}
+#linkSlider{display:block;width:100%;margin:14px 0 2px;accent-color:var(--aqua)}
+#linkLab .beam-card h3{margin:0 0 9px;font-size:18px}
+#linkExplanation{font-size:15px}
+#linkRead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;font-size:14px;padding:13px 0;border-block:1px solid #bfd3d1}
+#linkRead dd{text-align:right;font:600 14px/1.55 var(--mono);margin:0}
+#linkFields{white-space:pre-line;margin:10px 0 17px;font:14px/1.7 var(--mono)}
+#linkMarks{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+#linkMarks button{text-align:left}
+#linkMarks button[aria-pressed=true]{background:#123849}
+#linkMarks button.link-error[aria-pressed=true]{background:#81381e}
+#linkMarks button.link-error[aria-pressed=false],#linkVerdict.link-error{color:#9a391c}
+#linkMarks b{font-size:14px}
+@media(max-width:700px){
+  #linkSummary{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #linkMarks{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:475px){
+  #linkSummary div,#linkStages div,#linkMarks button{padding:7px;font-size:12px}
+  #linkSummary b{font-size:15px}
+  #linkMarks b,#linkStages b{font-size:12px}
+  #linkSummary,#linkStages,#linkMarks{gap:5px}
+  #linkStages div{padding:7px 3px;text-align:center;overflow-wrap:anywhere}
+  #linkLab .link-tools button{padding:6px 8px;font-size:12px}
+  #linkRead,#linkRead dd,#linkExplanation,#linkFields{font-size:13px}
+}

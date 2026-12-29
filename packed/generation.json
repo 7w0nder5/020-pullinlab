@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "profiles": [
+    {
+      "model": "stretch",
+      "lengthUm": 240,
+      "pct": 67,
+      "shuntPct": 25
+    },
+    {
+      "model": "stretch",
+      "lengthUm": 240,
+      "pct": 67,
+      "shuntPct": 0
+    },
+    {
+      "model": "stretch",
+      "lengthUm": 300,
+      "pct": 79,
+      "shuntPct": 25
+    },
+    {
+      "model": "stress",
+      "lengthUm": 240,
+      "pct": 50,
+      "shuntPct": 25
+    },
+    {
+      "model": "stretch",
+      "lengthUm": 240,
+      "pct": 67,
+      "shuntPct": 100
+    },
+    {
+      "model": "stretch",
+      "lengthUm": 240,
+      "pct": 67,
+      "shuntPct": 200
+    },
+    {
+      "model": "stretch",
+      "lengthUm": 300,
+      "pct": 79,
+      "shuntPct": 100
+    },
+    {
+      "model": "stress",
+      "lengthUm": 240,
+      "pct": 50,
+      "shuntPct": 150
+    }
+  ],
+  "stats": {
+    "raw": 4340,
+    "kept": 4200,
+    "unique": 905,
+    "packed": 3348,
+    "depth": [
+      94,
+      822,
+      83,
+      15,
+      2,
+      4,
+      4
+    ]
+  },
+  "checked": 65544,
+  "hashes": {
+    "blocks.hex": "ef51b4641889416aae7b761a35a21781279594516b223aa59106a1391c723a6f",
+    "stream.hex": "865e17a4432bac87e144ac65b92042f5985eff200077409f20118fed4a318c35",
+    "replay.hex": "47e82236f5b84d13b543407b18d4fa82db653b73cfe24969f2e70cee2f058360",
+    "expected.bin": "6ea31368ac175bcc08fc52b20cb7fdffb55704c0dcf854a89ad719f613115857"
+  }
+}

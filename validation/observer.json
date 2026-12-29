@@ -1,0 +1,310 @@
+{
+  "schema": 1,
+  "sources": {
+    "observer/observer.sv": "74c7013cea61721ad81fea5c8edfcf5a0fda1e9c526a219bcf66c915400e8612",
+    "observer/properties.sv": "f1f133cf34e96e8b81d84aa31b156144cb3820268bde0ba2162c7512094e09dd",
+    "observer/proof.ys": "f34412b0070d7464bb250f918a74534a87055ff93efd965c140b8c259175267e",
+    "observer/board.sv": "396c72180115f199350630de07cc9defbe23de8b482f8a732cacf5fc758838cc",
+    "observer/observer_tb.sv": "a3263089d187a3da85f57ef2bc837a8e0a8af088e116c681349b25dafe0cd874",
+    "observer/board_tb.sv": "96da01e6136a5a5ff2366bfb9c3fdb064a3d4cae18b1d5cb55c26b2c7db0fe97",
+    "observer/short.hex": "ae635ceca5f4914591d18076c8b128915ff2b082e6ec9b672e5c773ac737fcea",
+    "observer/long.hex": "f77e752b15c792c00e23acc31ea0eb6cbe27757dbe729b760aed0e473229d53d",
+    "observer/replay.hex": "a6b5bd5421ef381e8b70b046b139ab751655ae97ad99d9d229853ef521a73d85",
+    "observer/expected.bin": "f428700849741220f3f8d50cad1089a019c4fae72e59e52ffb20cf662ac40b3d",
+    "observer/generation.json": "03872cfd6dfd1f961820d5856049823a80b7d932028968f234c89f72d5d1c24a",
+    "observer/generate.mjs": "fb3aa6d2701ec31efd1c1fdc65f5161dd781a2d2ae2566a3ac563b9c13ec3377",
+    "observer/vectors.mjs": "84c8a14e4969d3f4340b50408b661d60965caa4539dd6c574faaeaa8bc992b60",
+    "observer/check.py": "da6fe1367228b730c8bbe1a44c63ae6a9adbabe2f70dcd7755cf1cc567d719aa",
+    "fpga/icebreaker.pcf": "2af5a3505b56623c767eacc7db8c33317f40cbfca47e592a55863ae5d9659a94",
+    "fpga/bench.py": "8cb3cb968671b1e4a44cde2ecda28ad1c2104faa25574c6994729c2ad59255eb",
+    "src/envelope.mjs": "847fca9819cd10c8f214c23163c1c48e0bcf54c82b47894c8c49124066165832",
+    "src/decoder.mjs": "c05e15d071b6a529bc8ba723a1928bdad9dca4f286579d44f8d3b1b5e2afdc78",
+    "validation/tube.gz": "01d9951d56b223adf1f08be33315639b296dad1400dd801504dc43643406f34a",
+    "validation/burst-reference.gz": "ea8eed2d3169b9143e8d79b5bd6a277fa4abb4cd7dc86e66bc2d8a53d7c2c0c7"
+  },
+  "tools": {
+    "yosys": "Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+    "nextpnr": "\"yowasp-nextpnr-ice40\" -- Next Generation Place and Route (Version nextpnr-0.11.1)",
+    "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)"
+  },
+  "reference": {
+    "cycles": 1582257,
+    "requests": 1546612,
+    "resets": 257,
+    "cancelled": 256,
+    "bubbles": 35388,
+    "outputs": 1546356,
+    "pairs": 764514,
+    "statuses": [
+      837863,
+      15152,
+      630459,
+      62882
+    ],
+    "divided": 1310,
+    "singleton": 166,
+    "rectangles": {
+      "AB": 25453,
+      "BA": 14062
+    },
+    "traces": 1170,
+    "frames": 94734,
+    "sha256": "5b7df33d647a550f79c8fac61128c336a10860b25d65d0bf5deac57ed655953b"
+  },
+  "synthesis": {
+    "cells": {
+      "SB_DFFESR": 212,
+      "SB_LUT4": 595,
+      "SB_CARRY": 212,
+      "SB_DFFSR": 7,
+      "$scopeinfo": 3,
+      "SB_DFFESS": 3,
+      "SB_RAM40_4K": 15,
+      "SB_DFFE": 3,
+      "SB_DFFSS": 1
+    },
+    "genericSha256": "761f1bf26be3f241643cb22a816cc70156bd654e4e265b717d67e4bdd881ec59",
+    "designSha256": "81d02ba1b59531277189e32415c84dd3771cdda00e504dc72c3e6a574537ed44",
+    "proofs": 5
+  },
+  "rtl": {
+    "cycles": 1582257,
+    "outputs": 1546356,
+    "pairs": 764514,
+    "divided": 1310
+  },
+  "generic": {
+    "cycles": 1582257,
+    "outputs": 1546356,
+    "pairs": 764514,
+    "divided": 1310
+  },
+  "board": {
+    "ticks": 1550000,
+    "bytes": 12816,
+    "edges": 46992,
+    "trailing": 9671
+  },
+  "boardNetlist": {
+    "ticks": 1550000,
+    "bytes": 12816,
+    "edges": 46992,
+    "trailing": 9671
+  },
+  "routes": [
+    {
+      "seed": 1,
+      "constraintMHz": 12,
+      "achievedMHz": 21.139413833618164,
+      "utilization": {
+        "ICESTORM_DSP": {
+          "available": 8,
+          "used": 0
+        },
+        "ICESTORM_HFOSC": {
+          "available": 1,
+          "used": 0
+        },
+        "ICESTORM_LC": {
+          "available": 5280,
+          "used": 724
+        },
+        "ICESTORM_LFOSC": {
+          "available": 1,
+          "used": 0
+        },
+        "ICESTORM_PLL": {
+          "available": 1,
+          "used": 0
+        },
+        "ICESTORM_RAM": {
+          "available": 30,
+          "used": 15
+        },
+        "ICESTORM_SPRAM": {
+          "available": 4,
+          "used": 0
+        },
+        "IO_I3C": {
+          "available": 2,
+          "used": 0
+        },
+        "SB_GB": {
+          "available": 8,
+          "used": 5
+        },
+        "SB_I2C": {
+          "available": 2,
+          "used": 0
+        },
+        "SB_IO": {
+          "available": 39,
+          "used": 2
+        },
+        "SB_LEDDA_IP": {
+          "available": 1,
+          "used": 0
+        },
+        "SB_RGBA_DRV": {
+          "available": 1,
+          "used": 0
+        },
+        "SB_SPI": {
+          "available": 2,
+          "used": 0
+        },
+        "SB_WARMBOOT": {
+          "available": 1,
+          "used": 0
+        }
+      },
+      "reportSha256": "7758b99039380fcd5d471d0d08b85a7e021998048cd58fbce1df6c5135c543e2",
+      "ascSha256": "9effcba3ae4cc6ecae157be4b7185b570975ba912dcd6e101d8bfb2b1f09c9c3",
+      "bitstreamBytes": 104090,
+      "bitstreamSha256": "5c2d52e796af095f5f88122139ad1d7af802bab85b49772617f6ed522d7befbd"
+    },
+    {
+      "seed": 2,
+      "constraintMHz": 12,
+      "achievedMHz": 21.150592803955078,
+      "utilization": {
+        "ICESTORM_DSP": {
+          "available": 8,
+          "used": 0
+        },
+        "ICESTORM_HFOSC": {
+          "available": 1,
+          "used": 0
+        },
+        "ICESTORM_LC": {
+          "available": 5280,
+          "used": 724
+        },
+        "ICESTORM_LFOSC": {
+          "available": 1,
+          "used": 0
+        },
+        "ICESTORM_PLL": {
+          "available": 1,
+          "used": 0
+        },
+        "ICESTORM_RAM": {
+          "available": 30,
+          "used": 15
+        },
+        "ICESTORM_SPRAM": {
+          "available": 4,
+          "used": 0
+        },
+        "IO_I3C": {
+          "available": 2,
+          "used": 0
+        },
+        "SB_GB": {
+          "available": 8,
+          "used": 5
+        },
+        "SB_I2C": {
+          "available": 2,
+          "used": 0
+        },
+        "SB_IO": {
+          "available": 39,
+          "used": 2
+        },
+        "SB_LEDDA_IP": {
+          "available": 1,
+          "used": 0
+        },
+        "SB_RGBA_DRV": {
+          "available": 1,
+          "used": 0
+        },
+        "SB_SPI": {
+          "available": 2,
+          "used": 0
+        },
+        "SB_WARMBOOT": {
+          "available": 1,
+          "used": 0
+        }
+      },
+      "reportSha256": "4111dcaf2e3058c727da77b0fcb8d3c21ac50d0cce04deff22748c6fa591dc9e",
+      "ascSha256": "db5efa7791b61ee98787a51f1a2131b370800263af28b57771f9b8367c0d3f64",
+      "bitstreamBytes": 104090,
+      "bitstreamSha256": "231b24accdd24b1dfa7c8b905046aaefc29b5f952fceabb4b5110acc94648ade"
+    },
+    {
+      "seed": 3,
+      "constraintMHz": 12,
+      "achievedMHz": 22.040023803710938,
+      "utilization": {
+        "ICESTORM_DSP": {
+          "available": 8,
+          "used": 0
+        },
+        "ICESTORM_HFOSC": {
+          "available": 1,
+          "used": 0
+        },
+        "ICESTORM_LC": {
+          "available": 5280,
+          "used": 724
+        },
+        "ICESTORM_LFOSC": {
+          "available": 1,
+          "used": 0
+        },
+        "ICESTORM_PLL": {
+          "available": 1,
+          "used": 0
+        },
+        "ICESTORM_RAM": {
+          "available": 30,
+          "used": 15
+        },
+        "ICESTORM_SPRAM": {
+          "available": 4,
+          "used": 0
+        },
+        "IO_I3C": {
+          "available": 2,
+          "used": 0
+        },
+        "SB_GB": {
+          "available": 8,
+          "used": 5
+        },
+        "SB_I2C": {
+          "available": 2,
+          "used": 0
+        },
+        "SB_IO": {
+          "available": 39,
+          "used": 2
+        },
+        "SB_LEDDA_IP": {
+          "available": 1,
+          "used": 0
+        },
+        "SB_RGBA_DRV": {
+          "available": 1,
+          "used": 0
+        },
+        "SB_SPI": {
+          "available": 2,
+          "used": 0
+        },
+        "SB_WARMBOOT": {
+          "available": 1,
+          "used": 0
+        }
+      },
+      "reportSha256": "365fc8a34825cc72ba9fc6ef9888c6e0120bd3f1925ab13a6096a53aaed310ea",
+      "ascSha256": "ae428b56b0b05f44a259ea0d75f261e991164e173442f459eee0c9768d3d716e",
+      "bitstreamBytes": 104090,
+      "bitstreamSha256": "2fcecbcfa4779be1e2d9f631598b711ba3187f673c43cd874440a218865997c0"
+    }
+  ],
+  "edgesSha256": "5e6695016b823fecce594927aca5bafe801f4f7fe7d114db5f3e1b46a827785d"
+}

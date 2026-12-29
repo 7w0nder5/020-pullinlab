@@ -1,0 +1,15 @@
+read_verilog -D FORMAL -sv -formal rtl/threshold_trip.sv rtl/threshold_reference.sv rtl/cutoff_controller.sv proof/full_parameter_formal.sv
+prep -top full_parameter_formal -flatten
+
+# A reset edge establishes the complete relation from arbitrary two-state bits.
+sat -seq 2 -set-at 1 reset 1 -prove-skip 1 -prove consistent 1 -prove properties_ok 1 -verify
+
+# The complete relation and the explicit transition properties are inductive.
+sat -seq 2 -set-at 1 consistent 1 -prove-skip 1 -prove consistent 1 -verify
+
+# Every explicit transition property follows for the next state from any state
+# satisfying the established relation.
+sat -seq 2 -set-at 1 consistent 1 -prove-skip 1 -prove properties_ok 1 -verify
+
+# Explicit transition properties are checked from the reset-established state.
+sat -seq 3 -set-at 1 reset 1 -prove-skip 1 -prove properties_ok 1 -verify

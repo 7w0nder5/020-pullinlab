@@ -1,0 +1,40 @@
+#dualExamples button,#dualInputs select,#dualControls select,#dualCircuit,#dualLab .beam-card button{border:1px solid #b2cacc}
+#dualControls,#dualControls label,#dualLegend{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#dualControls{gap:10px 20px;margin:14px 0}
+#dualControls select,#dualInputs select{background:white;color:inherit;font:inherit;padding:6px;border-radius:6px;min-height:36px}
+#dualParts,#dualTimes{font-size:14px;color:var(--muted)}
+#dualPlot{cursor:crosshair;container-type:inline-size;margin:10px 0}
+#dualPlot svg{display:block}
+#dualPlot text{font:18px var(--mono)}
+@container(max-width:480px){#dualPlot text{font-size:22px}}
+#dualLegend{font-size:14px;gap:8px 16px}
+#dualLegend span:first-child{color:var(--orange)}
+#dualLegend span:nth-child(2){color:var(--aqua)}
+#dualBest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+#dualBest button{text-align:left;border:1px solid #50778b;color:white}
+#dualBest button:enabled:hover,#dualBest button[aria-pressed=true]{background:#eef5f4;color:var(--ink)}
+#dualBest b{display:block;font:600 18px var(--mono);margin-top:3px}
+#dualInputs{display:grid;grid-template-columns:auto minmax(0,1fr) 6ch;align-items:center;gap:8px;margin:12px 0}
+#dualInputs .meter-tools{grid-column:1/-1;gap:8px 16px}
+#dualU{width:100%;margin:0;accent-color:var(--teal)}
+#dualPosition{font:14px var(--mono)}
+#dualRanges{display:grid;gap:3px;font:600 15px var(--mono);color:#045a57}
+#dualMetrics{margin:10px 0}
+#dualMetrics>div{display:flex;gap:4px;justify-content:space-between;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid #c8dfdc}
+#dualMetrics dd{margin:0;font:600 15px var(--mono)}
+#dualPulses{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:2px}
+#dualPulses i{height:15px;background:#c6d9dc;border-radius:2px}
+#dualPulses .charge{background:#02746b}
+#dualPulses .reset{background:#c25b0a}
+#dualPulses .outside{background:transparent;border:1px solid #d1dede}
+#dualTimes{margin:6px 0 0}
+@media(max-width:530px){
+ #dualControls{display:grid;gap:7px}
+ #dualControls label{justify-content:space-between}
+ #dualBest{grid-template-columns:1fr}
+ #dualBest b{font-size:16px}
+ #dualRanges{font-size:13px}
+ #dualLegend{font-size:13px}
+ #dualMetrics dd{font-size:14px}
+ #dualInputs{font-size:13px}
+}

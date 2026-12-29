@@ -1,0 +1,51 @@
+#ratioLab .scan-title{justify-content:space-between}
+#ratioExamples button,#ratioLab .flex-settings button,#ratioClear{border:1px solid #b5cdce}
+#ratioExamples button[aria-pressed=true]{background:#00635f;color:white}
+#ratioLab button:disabled{opacity:.55}
+#ratioLab button:focus-visible{outline:3px solid #b75900;outline-offset:2px}
+#ratioLab input[type=number],#ratioLab select{font:600 14px var(--mono);padding:8px;border:1px solid #b5cdce;border-radius:7px;min-width:0;max-width:100%}
+#ratioInputs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:12px 0}
+#ratioInputs label{display:grid;grid-template-rows:1fr auto;gap:5px;font-size:14px;font-weight:600}
+#ratioInputs input{width:100%}
+#ratioSummary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
+#ratioSummary div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px 8px;background:#e8f5f2;color:#00544e;border-radius:8px;padding:11px 14px;font-size:14px}
+#ratioSummary b{font:600 16px var(--mono)}
+#ratioSummary div[data-ok=false]{background:#fff1e4;color:#8a3b03}
+#ratioLab .beam-panel p{color:var(--aqua);font:600 15px/1.45 var(--mono);text-align:center;margin:11px 0 0}
+#ratioLab .beam-panel svg{display:block;cursor:crosshair}
+#ratioLab .flex-info{margin-top:12px}
+#ratioLab .flex-info h3{margin:0 0 6px}
+#ratioLab .flex-info .meter-tools{align-items:center}
+#ratioFrame{width:8ch}
+#ratioCursor{flex:1;accent-color:var(--teal)}
+#ratioDetails{display:grid;gap:6px;margin:12px 0}
+#ratioDetails div{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;background:#203d4e;color:#dce9ef;font-size:14px;border-radius:5px;padding:10px}
+#ratioDetails b{font:600 15px var(--mono)}
+#ratioDetails div:first-child b{color:#55e3cf}
+#ratioDetails div:last-child b{color:#ffbf80}
+#ratioLab>.phase-head{color:#153849;flex-wrap:wrap;gap:5px 12px;margin:14px 0 8px}
+#ratioLab>.phase-head h3{margin:0;font-size:16px}
+#ratioWordHex{font:600 16px var(--mono)}
+#ratioBits{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:4px}
+#ratioBits button{display:grid;min-width:0;gap:4px;justify-content:center;padding:6px 0;font:600 16px var(--mono);color:#004f4e;background:#ddf3ec;border:1px solid transparent;border-radius:5px}
+#ratioBits small{font:500 12px var(--mono)}
+#ratioBits button[data-kind=check]{background:#e9eff2;color:#365367}
+#ratioBits button[data-kind=b]{color:#2e4e85;background:#e3edff}
+#ratioBits button[aria-pressed=true]{color:#713100;background:#ffdbb9;border-color:#ae4c00}
+@media(max-width:980px){
+ #ratioInputs{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #ratioBits{grid-template-columns:repeat(12,minmax(0,1fr))}
+}
+@media(max-width:570px){
+ #ratioSummary{grid-template-columns:minmax(0,1fr)}
+ #ratioSummary div{padding:8px;font-size:13px}
+ #ratioSummary b{font-size:14px}
+ #ratioInputs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #ratioBits{grid-template-columns:repeat(8,minmax(0,1fr))}
+ #ratioLab .flex-settings{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+ #ratioLab .flex-settings input,#ratioLab .flex-settings select{width:100%}
+ #ratioLab .flex-settings select{font-size:12px}
+ #ratioLab .beam-panel text{font-size:20px}
+ #ratioDetails div{font-size:12px}
+ #ratioDetails b{font-size:13px}
+}

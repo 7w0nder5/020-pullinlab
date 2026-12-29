@@ -1,0 +1,503 @@
+{
+  "schema": "pullinlab-fpga-implementation-v1",
+  "target": {
+    "board": "iCEBreaker v1.0e",
+    "device": "iCE40UP5K-SG48",
+    "clockMHz": 12,
+    "pcf": "fpga/icebreaker.pcf",
+    "pins": {
+      "CLK": 35,
+      "TX": 9
+    }
+  },
+  "offlineOnly": true,
+  "physicalBoardTested": false,
+  "serialOrUsbAccessed": false,
+  "generation": {
+    "schema": "pullinlab-fpga-generation-v1",
+    "header": "PL20v001",
+    "recordBytes": 16,
+    "frameCount": 5120,
+    "expectedBytes": 81928,
+    "ordering": [
+      "case",
+      "phase",
+      "rule",
+      "delay"
+    ],
+    "caseIds": [
+      9,
+      171,
+      173,
+      23248
+    ],
+    "phases": 32,
+    "rules": [
+      {
+        "threshold": 1504,
+        "n": 1
+      },
+      {
+        "threshold": 1504,
+        "n": 4
+      },
+      {
+        "threshold": 1536,
+        "n": 4
+      },
+      {
+        "threshold": 1696,
+        "n": 1
+      }
+    ],
+    "delays": [
+      0,
+      8,
+      16,
+      24,
+      32,
+      48,
+      64,
+      96,
+      128,
+      256
+    ],
+    "cases": [
+      {
+        "id": 9,
+        "drive": "step",
+        "voltagePct": 94,
+        "dampingMilli": 0,
+        "riseCycles": 0,
+        "observationTicks": 458,
+        "hitUs": 8.939909862120032,
+        "romWords": 1024,
+        "romSha256": "a5f903ee2d6de4162a6029d68f4be28192636f9bd6913b4dc254d09eb0f16e60"
+      },
+      {
+        "id": 171,
+        "drive": "step",
+        "voltagePct": 96,
+        "dampingMilli": 5,
+        "riseCycles": 0,
+        "observationTicks": 408,
+        "hitUs": 7.955809027326382,
+        "romWords": 1024,
+        "romSha256": "e023a0b861a52af801872474723fec1bbd09ef2df367c9d6b2b870bc9124dc05"
+      },
+      {
+        "id": 173,
+        "drive": "step",
+        "voltagePct": 98,
+        "dampingMilli": 5,
+        "riseCycles": 0,
+        "observationTicks": 372,
+        "hitUs": 7.257802905802748,
+        "romWords": 1024,
+        "romSha256": "015f477b876e9487a24555bf30c3cdbdfb81822bd8921b566c08e7fc36910769"
+      },
+      {
+        "id": 23248,
+        "drive": "ramp",
+        "voltagePct": 101,
+        "dampingMilli": 214,
+        "riseCycles": 0.5,
+        "observationTicks": 780,
+        "hitUs": 15.224896910895895,
+        "romWords": 1024,
+        "romSha256": "cbef3d3a9ea201f6595025449646946bcd389b42944a42b8a9b12567db7cb400"
+      }
+    ],
+    "record": {
+      "byteOrder": "big-endian",
+      "fields": [
+        {
+          "bytes": "0-3",
+          "name": "caseId",
+          "absent": null
+        },
+        {
+          "bytes": "4",
+          "name": "phase",
+          "absent": null
+        },
+        {
+          "bytes": "5",
+          "name": "rule",
+          "absent": null
+        },
+        {
+          "bytes": "6-7",
+          "name": "delayTicks",
+          "absent": null
+        },
+        {
+          "bytes": "8-9",
+          "name": "firstAlarmTick",
+          "absent": 65535
+        },
+        {
+          "bytes": "10-11",
+          "name": "cutTick",
+          "absent": 65535
+        },
+        {
+          "bytes": "12",
+          "name": "finalRunLength",
+          "absent": null
+        },
+        {
+          "bytes": "13",
+          "name": "flags",
+          "bits": {
+            "0": "alarm",
+            "1": "overflow",
+            "2": "sawFirstTrip",
+            "3": "cutActive"
+          }
+        },
+        {
+          "bytes": "14",
+          "name": "firstIndex",
+          "absent": null
+        },
+        {
+          "bytes": "15",
+          "name": "validSamples",
+          "absent": null
+        }
+      ]
+    },
+    "summary": {
+      "alarms": 3800,
+      "cuts": 2252,
+      "overflows": 0
+    },
+    "expectedSha256": "2ae5cdf6425fdbca81d7d829798af436114abe6b8f78c61dcf5af11a9862e27d",
+    "generatedIncludeSha256": "fca2256949ced91bff061d21c5a2cba6eea7846a93732d6901b601fd23af541f"
+  },
+  "uart": {
+    "baud": 1000000,
+    "format": "8N1",
+    "header": "PL20v001",
+    "frameCount": 5120,
+    "recordBytes": 16,
+    "streamBytes": 81928,
+    "clockTicksPerBit": 12
+  },
+  "commands": {
+    "generate": "node fpga/generate.mjs --check fpga",
+    "rtl": "python -B fpga/bench.py rtl --iv-root <Icarus-root>",
+    "synth": "python -B fpga/bench.py synth --yosys <yosys>",
+    "gates": "python -B fpga/bench.py gates --iv-root <Icarus-root>",
+    "route": "python -B fpga/bench.py route --nextpnr <nextpnr> --icepack <icepack> --pnr-root <YoWASP-package-root>",
+    "audit": "python -B fpga/test_bench.py"
+  },
+  "sourcesSha256": {
+    "fpga/generate.mjs": "239c64643c51d20d80e20190f519873c39309d432de2cfcac79e4fdcace3cbbc",
+    "fpga/icebreaker.pcf": "2af5a3505b56623c767eacc7db8c33317f40cbfca47e592a55863ae5d9659a94",
+    "fpga/experiment.sv": "8b008b350cd9d3de5bd9b78e8795ea7024b439a25c50e53bdf1858c0df589c6a",
+    "fpga/board.sv": "7b54c7db46449ff165540450b6abb1a7a6366abf96964fdd9ae845f86db738ec",
+    "fpga/board_tb.sv": "7f8ba1e8ab0e65790b426d23dedcaded007f60899570440e4722c3c3a49deeab",
+    "fpga/bench.py": "8cb3cb968671b1e4a44cde2ecda28ad1c2104faa25574c6994729c2ad59255eb",
+    "fpga/test_bench.py": "15c2ac45961e4cce587f2d0267092c44dc9500ddafe5177f04545035ecb870d5",
+    "fpga/README.md": "36678f67916524403beb0c1d9e5c175dc1a6b6346e244301f6ba3c951f50db03",
+    "fpga/case_000000009.hex": "a5f903ee2d6de4162a6029d68f4be28192636f9bd6913b4dc254d09eb0f16e60",
+    "fpga/case_000000171.hex": "e023a0b861a52af801872474723fec1bbd09ef2df367c9d6b2b870bc9124dc05",
+    "fpga/case_000000173.hex": "015f477b876e9487a24555bf30c3cdbdfb81822bd8921b566c08e7fc36910769",
+    "fpga/case_000023248.hex": "cbef3d3a9ea201f6595025449646946bcd389b42944a42b8a9b12567db7cb400",
+    "fpga/generated.vh": "fca2256949ced91bff061d21c5a2cba6eea7846a93732d6901b601fd23af541f",
+    "fpga/generation.json": "006cb0151a92da4cee7fecb13403f61a2d8d00f75d5048119c7928885382489c",
+    "fpga/expected.bin": "2ae5cdf6425fdbca81d7d829798af436114abe6b8f78c61dcf5af11a9862e27d",
+    "rtl/threshold_trip.sv": "43f0ee78e8e0eb9aaa6c627f6ab6b35e8409ef8e037ac8c833d912827b61d025",
+    "rtl/cutoff_controller.sv": "aceb5a61ac6cfe9f1031f186d227aba0b2f340917bf968ab111c28a5ae94ffe6"
+  },
+  "artifactsSha256": {
+    "out/fpga/netlist.v": "10020d7f6b6092478907e538d19b007f15a55118d1980252a175a91c39915a80",
+    "out/fpga/design.json": "0a1ab2d2cff4b5c8fee624b2f743454862ae992215eae84a9cbcfa3c4f8cb190",
+    "out/fpga/rtl.log": "a7974784dde16d3ea7f7faf5382075100ef04021f9391e7a18074f7756984f86",
+    "out/fpga/generic-netlist.log": "a7974784dde16d3ea7f7faf5382075100ef04021f9391e7a18074f7756984f86",
+    "out/fpga/synthesis.log": "871ec1ac81dbe6e85ec33c581f0b3d7d9f2b9739e61b9c81392906e3a0afc726",
+    "out/fpga/seed-1.asc": "fa0887c6a03396ba240ceb284c1c73115dfda9e702842a86d70a41e87055c391",
+    "out/fpga/seed-1.bin": "b7c6678d5f8a61067e12519cc09b4548c5b1f7456e399e800e45f071b23eb716",
+    "out/fpga/seed-1.json": "05f2c8dd4798910f8fa8fa7617d99ac52d40a0cdc54c66c632239b150b354e23",
+    "out/fpga/seed-1.log": "6eb249337e9cc0d14fcdf5929ae97b96eb2e008f55210eefe0de74b321fbda03",
+    "out/fpga/seed-2.asc": "b0c62d32f6c0de8b5da6001d14562f083a49b2336d157ea84bf3689b8e0a0ab9",
+    "out/fpga/seed-2.bin": "0ee7cd4f36839c261dc9ffdc2f9a5061eda565ee83f5d193a3be33f343e7d57b",
+    "out/fpga/seed-2.json": "9e039552310223ac771952bb02fda1f3aaa589fa9dc304b24f685aad8494ea0a",
+    "out/fpga/seed-2.log": "f445fd9f3aae2b13eb9009e375b840a56e68c22131d9bd2c54e9ed1c66818e1d",
+    "out/fpga/seed-3.asc": "499871e7c2558b1bb6ad6f56408717fcadae240031fb7b4136517c8f92857ba1",
+    "out/fpga/seed-3.bin": "afb585daf320a359199c1d73199e980cdd65401ec56d1a6e17bc8e72c6cff97d",
+    "out/fpga/seed-3.json": "f22c41beb4cf40cc4b931c2bdcd6af7002291783806efc3bee32029a5193f7e8",
+    "out/fpga/seed-3.log": "8420cce0a17a1d16bbc758b1fb5052bcf582bb08f2805e24313bb3a643a43fe1"
+  },
+  "results": {
+    "rtl": {
+      "bytes": 81928,
+      "frames": 5120,
+      "fieldErrors": 0,
+      "mismatches": 0,
+      "runtimeSeconds": 68.59337229999801,
+      "log": "out/fpga/rtl.log"
+    },
+    "synthesis": {
+      "runtimeSeconds": 3.4743720999977086,
+      "cells": {
+        "$scopeinfo": 3,
+        "SB_CARRY": 72,
+        "SB_DFF": 7,
+        "SB_DFFE": 9,
+        "SB_DFFESR": 282,
+        "SB_DFFESS": 30,
+        "SB_DFFSR": 14,
+        "SB_DFFSS": 1,
+        "SB_LUT4": 452,
+        "SB_RAM40_4K": 12
+      },
+      "netlistSha256": "10020d7f6b6092478907e538d19b007f15a55118d1980252a175a91c39915a80",
+      "designSha256": "0a1ab2d2cff4b5c8fee624b2f743454862ae992215eae84a9cbcfa3c4f8cb190"
+    },
+    "genericNetlist": {
+      "bytes": 81928,
+      "frames": 5120,
+      "fieldErrors": 0,
+      "mismatches": 0,
+      "runtimeSeconds": 177.7877634999968,
+      "log": "out/fpga/generic-netlist.log"
+    },
+    "routes": [
+      {
+        "seed": 1,
+        "constraintMHz": 12,
+        "achievedMHz": 45.79174041748047,
+        "utilization": {
+          "ICESTORM_DSP": {
+            "available": 8,
+            "used": 0
+          },
+          "ICESTORM_HFOSC": {
+            "available": 1,
+            "used": 0
+          },
+          "ICESTORM_LC": {
+            "available": 5280,
+            "used": 562
+          },
+          "ICESTORM_LFOSC": {
+            "available": 1,
+            "used": 0
+          },
+          "ICESTORM_PLL": {
+            "available": 1,
+            "used": 0
+          },
+          "ICESTORM_RAM": {
+            "available": 30,
+            "used": 12
+          },
+          "ICESTORM_SPRAM": {
+            "available": 4,
+            "used": 0
+          },
+          "IO_I3C": {
+            "available": 2,
+            "used": 0
+          },
+          "SB_GB": {
+            "available": 8,
+            "used": 5
+          },
+          "SB_I2C": {
+            "available": 2,
+            "used": 0
+          },
+          "SB_IO": {
+            "available": 39,
+            "used": 2
+          },
+          "SB_LEDDA_IP": {
+            "available": 1,
+            "used": 0
+          },
+          "SB_RGBA_DRV": {
+            "available": 1,
+            "used": 0
+          },
+          "SB_SPI": {
+            "available": 2,
+            "used": 0
+          },
+          "SB_WARMBOOT": {
+            "available": 1,
+            "used": 0
+          }
+        },
+        "runtimeSeconds": 5.111026899998251,
+        "reportSha256": "05f2c8dd4798910f8fa8fa7617d99ac52d40a0cdc54c66c632239b150b354e23",
+        "ascSha256": "fa0887c6a03396ba240ceb284c1c73115dfda9e702842a86d70a41e87055c391",
+        "bitstreamBytes": 104090,
+        "bitstreamSha256": "b7c6678d5f8a61067e12519cc09b4548c5b1f7456e399e800e45f071b23eb716"
+      },
+      {
+        "seed": 2,
+        "constraintMHz": 12,
+        "achievedMHz": 45.59963607788086,
+        "utilization": {
+          "ICESTORM_DSP": {
+            "available": 8,
+            "used": 0
+          },
+          "ICESTORM_HFOSC": {
+            "available": 1,
+            "used": 0
+          },
+          "ICESTORM_LC": {
+            "available": 5280,
+            "used": 562
+          },
+          "ICESTORM_LFOSC": {
+            "available": 1,
+            "used": 0
+          },
+          "ICESTORM_PLL": {
+            "available": 1,
+            "used": 0
+          },
+          "ICESTORM_RAM": {
+            "available": 30,
+            "used": 12
+          },
+          "ICESTORM_SPRAM": {
+            "available": 4,
+            "used": 0
+          },
+          "IO_I3C": {
+            "available": 2,
+            "used": 0
+          },
+          "SB_GB": {
+            "available": 8,
+            "used": 5
+          },
+          "SB_I2C": {
+            "available": 2,
+            "used": 0
+          },
+          "SB_IO": {
+            "available": 39,
+            "used": 2
+          },
+          "SB_LEDDA_IP": {
+            "available": 1,
+            "used": 0
+          },
+          "SB_RGBA_DRV": {
+            "available": 1,
+            "used": 0
+          },
+          "SB_SPI": {
+            "available": 2,
+            "used": 0
+          },
+          "SB_WARMBOOT": {
+            "available": 1,
+            "used": 0
+          }
+        },
+        "runtimeSeconds": 4.990411200000381,
+        "reportSha256": "9e039552310223ac771952bb02fda1f3aaa589fa9dc304b24f685aad8494ea0a",
+        "ascSha256": "b0c62d32f6c0de8b5da6001d14562f083a49b2336d157ea84bf3689b8e0a0ab9",
+        "bitstreamBytes": 104090,
+        "bitstreamSha256": "0ee7cd4f36839c261dc9ffdc2f9a5061eda565ee83f5d193a3be33f343e7d57b"
+      },
+      {
+        "seed": 3,
+        "constraintMHz": 12,
+        "achievedMHz": 44.31249237060547,
+        "utilization": {
+          "ICESTORM_DSP": {
+            "available": 8,
+            "used": 0
+          },
+          "ICESTORM_HFOSC": {
+            "available": 1,
+            "used": 0
+          },
+          "ICESTORM_LC": {
+            "available": 5280,
+            "used": 562
+          },
+          "ICESTORM_LFOSC": {
+            "available": 1,
+            "used": 0
+          },
+          "ICESTORM_PLL": {
+            "available": 1,
+            "used": 0
+          },
+          "ICESTORM_RAM": {
+            "available": 30,
+            "used": 12
+          },
+          "ICESTORM_SPRAM": {
+            "available": 4,
+            "used": 0
+          },
+          "IO_I3C": {
+            "available": 2,
+            "used": 0
+          },
+          "SB_GB": {
+            "available": 8,
+            "used": 5
+          },
+          "SB_I2C": {
+            "available": 2,
+            "used": 0
+          },
+          "SB_IO": {
+            "available": 39,
+            "used": 2
+          },
+          "SB_LEDDA_IP": {
+            "available": 1,
+            "used": 0
+          },
+          "SB_RGBA_DRV": {
+            "available": 1,
+            "used": 0
+          },
+          "SB_SPI": {
+            "available": 2,
+            "used": 0
+          },
+          "SB_WARMBOOT": {
+            "available": 1,
+            "used": 0
+          }
+        },
+        "runtimeSeconds": 5.378124900002149,
+        "reportSha256": "f22c41beb4cf40cc4b931c2bdcd6af7002291783806efc3bee32029a5193f7e8",
+        "ascSha256": "499871e7c2558b1bb6ad6f56408717fcadae240031fb7b4136517c8f92857ba1",
+        "bitstreamBytes": 104090,
+        "bitstreamSha256": "afb585daf320a359199c1d73199e980cdd65401ec56d1a6e17bc8e72c6cff97d"
+      }
+    ]
+  },
+  "tools": {
+    "python": "3.14.2",
+    "node": "v24.22.0",
+    "yosys": "Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+    "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+    "nextpnr": "\"yowasp-nextpnr-ice40\" -- Next Generation Place and Route (Version nextpnr-0.11.1)",
+    "icepackPackage": "yowasp-nextpnr-ice40 0.11.1.0.post826"
+  },
+  "generatedAtUtc": "2026-12-28T15:54:07.129756Z",
+  "runtimeSeconds": 267.21804460000567,
+  "limitations": [
+    "The complete flow is digital and offline. No board, serial port, USB device, programmer or external switch was accessed.",
+    "The 12 MHz clock is a digital replay scale. It does not satisfy or validate the physical 100 kHz x 512 sampling clock.",
+    "Placement timing is static digital timing only. Power, analog front end, metastability, clock tolerance, UART signal integrity and external switch dynamics are not validated.",
+    "The checked constraints cover only CLK 35 and TX 9 on the stated iCEBreaker revision. They do not expose cut_active on a physical pin."
+  ]
+}

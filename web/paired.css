@@ -1,0 +1,38 @@
+#paired .scan-title,.pair-options,#pairProfiles span{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+#paired .scan-title{gap:12px}
+.pair-options{margin:16px 0;font-size:14px}
+.pair-options input[type=range]{width:min(220px,42%);min-width:60px}
+.pair-options output,#pairTotals,#pairTrace{font:600 13px/1.65 var(--mono)}
+#pairTotals{margin-left:auto;color:var(--muted)}
+#pairProfiles,#pairReplay{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#pairProfiles>*,#pairReplay button{padding:16px;border-radius:10px;border:1px solid #ccdcdd;text-align:left;font-size:14px;font-weight:400;overflow-wrap:anywhere}
+#pairProfiles>div{background:#f2f6f5}
+#pairProfiles strong{font-size:16px;display:block;margin-bottom:10px}
+#pairProfiles span{justify-content:space-between;gap:1px 7px}
+#pairProfiles b{font:600 14px var(--mono)}
+#pairProfiles i{display:block;height:5px;border-radius:5px;background:#8eaaae50;margin:4px 0 12px;overflow:hidden}
+#pairProfiles em{display:block;background:#00786b;height:100%}
+#pairProfiles .miss em{background:#ce641a}
+#pairProfiles [aria-pressed=true] .miss em{background:var(--orange)}
+#pairProfiles [aria-pressed=true] .false em{background:var(--aqua)}
+#pairProfiles small{display:block;margin-top:4px}
+.pair-inspect{margin:16px 0 8px;padding:18px;border-radius:12px;background:var(--dark);color:#fff}
+.pair-inspect h3{font-size:16px;margin:0}
+.pair-inspect select{background:#fff;color:var(--ink);padding:7px;border:none;border-radius:6px;font:inherit;max-width:100%;margin-right:auto}
+.pair-inspect button{color:var(--aqua);border:1px solid #496575}
+.pair-inspect button:hover{background:#163947}
+.pair-inspect button:disabled{color:var(--light);cursor:default;border-color:transparent}
+#pairTrace{color:#d5e5ed;margin:10px 0}
+#pairReplay button{border-color:#365466;padding:11px}
+#pairReplay strong{display:block;color:white}
+@media(max-width:940px){
+  #pairProfiles,#pairReplay{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  #pairProfiles>*,#pairReplay button,.pair-inspect{padding:10px}
+  #pairTotals{width:100%}
+}
+@media(max-width:520px){
+  #pairProfiles>*,#pairReplay button,.pair-options button{font-size:12px;padding:7px}
+  #pairProfiles strong{font-size:14px}
+  .pair-options{gap:6px}
+  .pair-inspect select{width:100%}
+}

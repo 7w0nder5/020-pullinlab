@@ -1,0 +1,18 @@
+{
+  "format": "PullInLab/Faults/1",
+  "frames": 5120,
+  "mutations": 655360,
+  "accepted": 23420,
+  "rejected": 631940,
+  "disagreements": 23420,
+  "sha256": "9adc5e910b465aa07a6066684e798a7a9a12bf2f5bfa106795bbb42e59d3a4a7",
+  "sourceSha256": {
+    "link/pl20_parser.sv": "693c53cb82ed1cee9dca0e0b6df4c9236bad7d4b97a0eaad480d85b26d7eae21",
+    "integrity/consistency.sv": "09f47a1c95646e4d2c1477433cea1b804e96ab9a84673643be795b2cf7ed1c66",
+    "integrity/fault_tb.sv": "d21bcc0de3505d5bb25b39337219664d323e32e435cd65101ad8422caa23b47a",
+    "integrity/faults.py": "99200f2f2644e5fd5ddb391235abf4d0ed1ef97571ab78c9d853f090b3baebb7",
+    "fpga/expected.bin": "2ae5cdf6425fdbca81d7d829798af436114abe6b8f78c61dcf5af11a9862e27d"
+  },
+  "tool": "Icarus Verilog version 13.0 (stable) (v13_0)",
+  "seconds": 122.94632689999708
+}

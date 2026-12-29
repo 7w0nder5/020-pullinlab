@@ -1,0 +1,4 @@
+read_verilog -sv rtl/threshold_trip.sv
+synth_ice40 -top threshold_trip -json out/threshold-validation/threshold_ice40.json
+check -assert
+stat

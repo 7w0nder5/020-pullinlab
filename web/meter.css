@@ -1,0 +1,34 @@
+.meter-tools,#meterSettings,#meterStats>div{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#meterPresets button,#meterForm button:not(.dark),#meterSettings select,#meterCode{border:1px solid #b1cace}
+#meterSettings{margin:14px 0;gap:8px 20px}
+#meterSettings label{display:flex;align-items:center;gap:7px;font-size:14px}
+#meterSettings select,#meterCode{font:inherit;color:inherit;background:white;border-radius:6px;padding:6px;min-height:36px}
+#meterCode{width:6em}
+#meterPlot{container-type:inline-size}
+#meterPlot svg{display:block;cursor:crosshair}
+#meterPlot text{font:17px var(--mono)}
+@container(max-width:480px){#meterPlot text{font-size:28px}}
+.meter-sliders{display:grid;grid-template-columns:auto minmax(0,1fr) 6ch;gap:10px;align-items:center;font-size:14px}
+.meter-sliders input{width:100%;margin:0;accent-color:var(--aqua)}
+.meter-sliders output{font-family:var(--mono);text-align:right}
+#meterPhysical{color:var(--aqua);margin:12px 0 0}
+#meterRanges{display:grid;gap:7px}
+#meterRanges button{background:#ffddbb;color:#582606;font:600 15px var(--mono);text-align:left;overflow-wrap:anywhere}
+#meterRanges button:enabled:hover{background:#ffbf80}
+#meterRanges button:disabled{background:white;cursor:default}
+#meterStats{margin:12px 0 0}
+#meterStats>div{justify-content:space-between;border-top:1px solid #cadfdf;padding-block:7px}
+#meterStats dd{font:600 15px var(--mono);margin:0}
+#meterTip,#meterCenters,.meter-ledger p{font-size:14px;line-height:1.55;margin:9px 0}
+.meter-ledger{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.meter-ledger section{padding:4px 14px;border-left:3px solid #12837a}
+.meter-ledger h3{margin-top:0}
+@media(max-width:820px){.meter-ledger{grid-template-columns:1fr}}
+@media(max-width:430px){
+ #meterRanges button{font-size:13px;padding:8px 5px}
+ #meterSettings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #meterSettings label{display:grid;gap:2px;font-size:13px}
+ #meterSettings select{width:100%}
+ #meterForm button{padding:7px}
+ .meter-sliders{font-size:13px;gap:6px}
+}

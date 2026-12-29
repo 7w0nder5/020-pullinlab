@@ -1,0 +1,6 @@
+read_verilog -D FORMAL -sv -formal rtl/threshold_trip.sv rtl/threshold_reference.sv rtl/threshold_formal.sv
+prep -top threshold_formal -flatten
+# Reset establishes equality from arbitrary power-up bits.
+sat -seq 2 -set-at 1 reset 1 -prove-skip 1 -prove consistent 1 -verify
+# Equality, including hidden configuration and valid count, is inductive.
+sat -seq 2 -set-at 1 consistent 1 -prove-skip 1 -prove consistent 1 -verify

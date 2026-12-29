@@ -1,0 +1,34 @@
+#loadingControl{margin:12px 0}
+#loadingSetup{font:14px/1.7 var(--mono);margin-bottom:10px}
+#loadingCases button,#loadingControl select,#loadingMeter{border:1px solid #b3cbce}
+#loadingControl select{border-radius:6px;padding:7px;background:#fff;color:inherit;min-height:36px;font:inherit}
+#loadingPlot{container-type:inline-size;cursor:crosshair}
+#loadingPlot svg{display:block;margin-top:8px}
+#loadingPlot text{font:18px var(--mono)}
+@container(max-width:490px){#loadingPlot text{font-size:24px}#loadingPlot text:nth-of-type(4){font-size:19px}}
+#loadingLegend,.loading-controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:10px}
+#loadingLegend span{font-size:14px;display:flex;align-items:center;gap:6px}
+#loadingLegend span:before{content:"";width:19px;border-top:3px dashed var(--aqua)}
+#loadingLegend span:nth-child(2):before{border-top:3px solid var(--orange)}
+#loadingLegend span:nth-child(3):before{border-top:0;border-left:3px solid white;width:0;height:14px}
+#loadingCursor{flex:1;min-width:68px;accent-color:var(--orange);margin:0}
+#loadingNumber{font:14px var(--mono);width:4ch}
+#loadingWorst,#loadingZoom{border:1px solid #547380}
+#loadingWorst[aria-pressed=true],#loadingZoom[aria-pressed=true]{background:white;color:var(--dark)}
+#loadingWorst:hover,#loadingZoom:hover{background:#214b5e;color:white}
+#loadingStats{margin:0 0 14px}
+#loadingStats>div{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;padding:8px 0;border-bottom:1px solid #c8dfdc}
+#loadingStats dd{margin:0;font:600 15px var(--mono)}
+#loadingCodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#loadingCodes>div{background:white;border-radius:8px;padding:9px;font-size:14px}
+#loadingCodes>div:last-child{background:#ffddbb;color:#59280b}
+#loadingCodes b{display:block;font:600 22px var(--mono)}
+#loadingReading{margin:10px 0}
+@media(max-width:520px){
+ #loadingCodes>div{font-size:12px;padding:6px}
+ #loadingCodes b{font-size:17px}
+ #loadingLegend span{font-size:12px;gap:3px}
+ #loadingControl{display:grid;grid-template-columns:auto 1fr}
+ #loadingMeter{grid-column:span 2}
+ #loadingZoom,#loadingWorst{font-size:12px;padding:6px}
+}

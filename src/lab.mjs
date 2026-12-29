@@ -142,7 +142,7 @@ function advance(y, s, h, d, rise, onRamp) {
   return y.map((value, i) => value + h/6 * (a[i] + 2*b[i] + 2*c[i] + e[i]))
 }
 
-export function simulate(config, drive, resolution = 512) {
+export function simulate(config, drive, resolution = 512, observe = null) {
   const d = device(config)
   if (drive !== 'step' && drive !== 'ramp') throw new RangeError('Invalid drive')
   if (![128, 256, 512, 1024, 2048].includes(resolution)) throw new RangeError('Invalid resolution')
@@ -163,6 +163,7 @@ export function simulate(config, drive, resolution = 512) {
                  energy, loss, work, residual})
   }
   record(0, true)
+  if (observe) observe(0, 0, 0)
   for (let i = 0; i < PERIODS * resolution; i++) {
     const s = i*h, onRamp = i < cycles * resolution
     const next = advance(y, s, h, d, rise, onRamp)
@@ -182,6 +183,7 @@ export function simulate(config, drive, resolution = 512) {
       break
     }
     y = next
+    if (observe) observe(i+1, y[0], y[1])
     peak = Math.max(peak, y[0])
     if ((i+1) % (resolution / 128) === 0) record((i + 1)*h, (i+1) % (resolution/SAMPLE_RATE) === 0)
   }

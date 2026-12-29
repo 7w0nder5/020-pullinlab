@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "header": "PL20G001",
+  "records": 512,
+  "counts": [
+    5,
+    33,
+    468,
+    3,
+    2,
+    1
+  ],
+  "provedCount": 20,
+  "overclaims": 1,
+  "files": {
+    "bounds.hex": "c76101aa89504af0ba41eb7e46177cd70cdeca9e04b5a42d5d01d26f0e89dbd5",
+    "replay.hex": "1670f608f87bedc91fa8988d96ea7eb950e2fa75a9388875346b2e1bb8870046",
+    "expected.bin": "cc5da6e4acee43c6fd7521bb79dad2c1860c9a03fc17ac891b0080d8df4b0c24"
+  }
+}

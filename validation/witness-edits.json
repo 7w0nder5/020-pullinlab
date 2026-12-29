@@ -1,0 +1,78 @@
+{
+  "compiler": "Icarus Verilog version 13.0 (stable) (v13_0)",
+  "sourcesSha256": {
+    "rtl/threshold_trip.sv": "43f0ee78e8e0eb9aaa6c627f6ab6b35e8409ef8e037ac8c833d912827b61d025",
+    "rtl/cutoff_controller.sv": "aceb5a61ac6cfe9f1031f186d227aba0b2f340917bf968ab111c28a5ae94ffe6",
+    "proof/cutoff_controller_mutant.sv": "fe797a391d5e38c7d0f6ab960942210658e3ab94f1e31ca93e66cb2a55e70773",
+    "validation/witness_edits.sv": "b1d32e9fef08535f4c91dbad9332041522f17292a599426889359143a7535f55",
+    "validation/witness_edits.py": "70d38e43ca3650a13b35ceeb434b5e14b25f03f1c17702a7b84106d8927dad96",
+    "validation/witness-edits.mjs": "88164358db1cdaa82ff3cc336840f7879c892ed864be082d1de7d67e30027da2",
+    "src/witness.mjs": "074944c53f17802d09352f5a2c379cc02201bd0561702fe43ee2324fdbe8efc6",
+    "validation/proof.json": "9347ead9ff956c598c8ccb7a05d33a597c397cea4460004108c0751597dfd670",
+    "validation/proof.gz": "8797ee540d61f953b422adf2ecab90eccf4896814853c819dfdd3a4d66680351"
+  },
+  "actions": [
+    "pause",
+    "high",
+    "low",
+    "arm",
+    "reset"
+  ],
+  "traces": [
+    {
+      "trace": "priority",
+      "runs": 11,
+      "ticks": 33,
+      "mutantDifferences": 0,
+      "distinguishingRuns": 0,
+      "sha256": "236f705a6d53a085276725dba8721217ac73e8567190d6d0f34e3e2109609ac8"
+    },
+    {
+      "trace": "delay0",
+      "runs": 16,
+      "ticks": 64,
+      "mutantDifferences": 0,
+      "distinguishingRuns": 0,
+      "sha256": "ae883af344a75d3da1e70636b984a017f273ea7670e09b40d202b4a327668030"
+    },
+    {
+      "trace": "delay1",
+      "runs": 16,
+      "ticks": 64,
+      "mutantDifferences": 7,
+      "distinguishingRuns": 7,
+      "sha256": "30c1606894039ffe173438522f5a06505a6035ce7815457f7cb6d04b67222239"
+    },
+    {
+      "trace": "delay511",
+      "runs": 2566,
+      "ticks": 1318924,
+      "mutantDifferences": 1537,
+      "distinguishingRuns": 1537,
+      "sha256": "fb33bf70c5efce3bf36e266f20ce4a115510bba69a31930bddb8d70f584ccffb"
+    },
+    {
+      "trace": "index255",
+      "runs": 1286,
+      "ticks": 331788,
+      "mutantDifferences": 0,
+      "distinguishingRuns": 0,
+      "sha256": "5cbf4c81ce72a5236aaaeb451071fda9df27c8f3f7e2ab23ecbd4d16b1b1f1ce"
+    },
+    {
+      "trace": "overflow257",
+      "runs": 1291,
+      "ticks": 334369,
+      "mutantDifferences": 0,
+      "distinguishingRuns": 0,
+      "sha256": "ab3fce51f7955b21a30f1e611342f5c5f8631d602fd117bed682d110cbd39594"
+    }
+  ],
+  "totals": {
+    "runs": 5186,
+    "ticks": 1985242,
+    "mutantDifferences": 1544,
+    "distinguishingRuns": 1544
+  },
+  "mismatches": 0
+}

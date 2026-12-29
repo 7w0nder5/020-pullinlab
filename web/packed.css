@@ -1,0 +1,35 @@
+#packedLab .scan-title{justify-content:space-between}
+#packedExamples button,#packedLab .flex-settings button{border:1px solid #b5cdce}
+#packedExamples button[aria-pressed=true]{background:#00635f;color:white}
+#packedLab button:disabled{opacity:.55}
+#packedSummary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
+#packedSummary div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px 8px;background:#e8f5f2;color:#00544e;border-radius:8px;padding:11px 14px;font-size:14px}
+#packedSummary b{font:600 17px var(--mono)}
+#packedSummary div[data-pass=false]{background:#fff1e4;color:#8a3b03}
+#packedLab .beam-panel p{color:var(--aqua);font:600 15px/1.45 var(--mono);text-align:center;margin:11px 0 0}
+#packedLab .beam-panel svg{display:block;cursor:crosshair}
+#packedLab .flex-info{margin-top:12px}
+#packedLab .flex-info h3{margin:0 0 6px}
+#packedLab input[type=number],#packedLab select{font:600 14px var(--mono);padding:8px;border:1px solid #b5cdce;border-radius:7px;min-width:0;max-width:100%}
+#packedLab input[type=number]{width:9ch}
+#packedCursor{flex:1;accent-color:var(--teal)}
+#packedWord{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px;margin:14px 0 9px}
+#packedWord span{display:grid;gap:5px;border-radius:6px;background:#edf2f2;padding:8px 0;color:#365162;text-align:center;font:600 15px var(--mono)}
+#packedWord small{font:12px var(--mono)}
+#packedWord [data-used=true]{background:#cee9e6;color:#00544e}
+#packedWord [data-used=true][data-bit="1"]{background:#00635f;color:white}
+#packedPacket{font:600 15px/1.6 var(--mono);overflow-wrap:anywhere}
+#packedLab button:focus-visible{outline:3px solid #b75900;outline-offset:2px}
+@media(max-width:800px){
+ #packedSummary div{display:grid}
+ #packedWord{grid-template-columns:repeat(8,minmax(0,1fr))}
+}
+@media(max-width:540px){
+ #packedSummary{grid-template-columns:minmax(0,1fr)}
+ #packedSummary div{display:flex;padding:8px;font-size:13px}
+ #packedSummary b{font-size:14px}
+ #packedLab .flex-settings{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+ #packedLab .flex-settings input,#packedLab .flex-settings select{width:100%}
+ #packedLab .flex-settings select{font-size:12px}
+ #packedLab .beam-panel text{font-size:18px}
+}

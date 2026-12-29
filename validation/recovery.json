@@ -1,0 +1,94 @@
+{
+  "protocol": 1,
+  "inputs": [
+    [
+      96,
+      25,
+      0
+    ],
+    [
+      98,
+      5,
+      0
+    ],
+    [
+      102,
+      25,
+      0
+    ],
+    [
+      125,
+      0,
+      0
+    ],
+    [
+      101,
+      214,
+      2
+    ],
+    [
+      105,
+      100,
+      1
+    ],
+    [
+      102,
+      25,
+      16
+    ],
+    [
+      125,
+      500,
+      32
+    ],
+    [
+      100,
+      0,
+      8
+    ]
+  ],
+  "shunts": [
+    0,
+    25,
+    100
+  ],
+  "levels": [
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512
+  ],
+  "paths": 216,
+  "resolution": [
+    2048,
+    4096
+  ],
+  "compiler": "g++.EXE (x86_64-posix-seh-rev0, Built by MinGW-W64 project) 8.1.0",
+  "flags": [
+    "-std=c++17",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-ffp-contract=off"
+  ],
+  "sources": {
+    "recovery.cpp": "fbee037cb27dce51f04c8c20f6f6804caefb3fb12e4a10329ed3b2b27b7f3550",
+    "recovery.py": "595d44ea8469d81876ed978e24b774c84a7d5bb43fd432dc92bd3cab0089f10b"
+  },
+  "bytes": 7129864,
+  "recordsSha256": "166fc52b2b1d4f12238a2680716dc40577910f360237d6699e48f49e6718796d",
+  "actions": 113246208,
+  "actionsSha256": "17b654df957f95838b97393134e10c7649bdd580c792b0f8002afa4c0bfbcc8c",
+  "counts": [
+    29298331,
+    5071845,
+    38965456,
+    527536,
+    39383040
+  ]
+}

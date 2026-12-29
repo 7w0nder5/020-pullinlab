@@ -15,7 +15,7 @@ const strings={
   runs:['组预计算','grid cases'],sweep:['阻尼改变后，哪一档电压开始触限？','At which bias does travel reach the stop?'],
   gridNote:['横轴为终值电压占静态拉入电压的百分比，纵轴为阻尼比 ζ。使用默认器件，斜坡持续 4 个周期，每个工况观察 12 个周期。图中结果独立于上方调参。','Columns show bias as a percentage of the static limit. Rows show damping ratio ζ. This fixed study uses the default device, a four-cycle ramp and a twelve-cycle window.'],
   table:['扫描 CSV','Grid CSV'],select:['点击色块，载入对应的整组参数','Select a cell to load its complete setup'],
-  foot:['本机计算 · 示意图纵向放大 · 无板端实测','Local simulation · Vertical gap exaggerated · No bench data']
+  foot:['本机计算 · 示意图纵向放大 · 无板端实测','Local computation · Vertical gap exaggerated · No board measurements']
 }
 const names={
   split:['阶跃触限','Step only'],warning:['报警反例','False alarm'],damped:['增强阻尼','Damped'],over:['均触限','Both hit'],
@@ -176,6 +176,7 @@ function update(next,initial=false){
   paintControls()
   paintMetrics()
   audit(params.holdSamples)
+  renderReadout()
   draw()
 }
 function preset(p,sensor=false){
@@ -222,7 +223,11 @@ el('zoom').onclick=()=>{
   if(detail&&+range.value>MAX*2/PERIODS)range.value=initialTime
   draw()
 }
-el('reset').onclick=()=>preset(DEFAULTS)
+el('reset').onclick=()=>{
+  probeDrive='step'
+  for (const id of ['phaseIndex','parasiticPct','bandwidthRatio']) el(id).value=0
+  preset(DEFAULTS)
+}
 createGroup('presets',Object.keys(CASES),key=>preset(CASES[key],key==='warning'))
 createGroup('views',['travel','branch','sensor'],key=>{pause();view=key;paintMetrics();draw()})
 createGroup('drive',['step','ramp'],chooseDrive)

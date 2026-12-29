@@ -1,0 +1,34 @@
+#durationLab .scan-title{justify-content:space-between}
+#durationLab button:disabled{opacity:.5}
+#durationLab button:focus-visible{outline:3px solid #af5100;outline-offset:2px}
+#durationLab input[type=number],#durationLab select,#durationExamples button,#durationLab .flex-settings button{border:1px solid #b5cdce}
+#durationLab input[type=number],#durationLab select{font:600 14px var(--mono);padding:8px;border-radius:7px;min-width:0;max-width:100%}
+#durationRank{width:13ch}
+#durationRange{font:600 14px var(--mono)}
+#durationGroups,#durationSelection{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+#durationGroups button,#durationSelection div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;background:#ecf6f5;color:#164b4b;padding:12px;font-size:14px;border:1px solid #badad6;border-radius:9px}
+#durationGroups button[aria-pressed=true],#durationExamples button[aria-pressed=true]{color:white;background:#00635f}
+#durationSelection div{background:#fff5e8;border-color:#f0d5b6;color:#814109}
+#durationSelection p{grid-column:1/-1;margin:0}
+#durationGroups b,#durationSelection b{font:600 16px var(--mono)}
+#durationChart svg{display:block;cursor:crosshair}
+#durationLab .beam-panel p{color:var(--aqua);font:600 15px/1.45 var(--mono);text-align:center;margin:11px 0 0}
+#durationDetails{display:grid;gap:6px;margin:12px 0}
+#durationDetails div{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;background:#203d4e;color:#dce9ef;font-size:14px;border-radius:5px;padding:10px}
+#durationDetails b{font:600 15px var(--mono)}
+#durationDetails div:first-child b{color:#55e3cf}
+#durationDetails div:nth-child(2) b{color:#ffb371}
+@media(max-width:840px){
+ #durationGroups,#durationSelection{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:540px){
+ #durationLab .flex-settings{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+ #durationLab .flex-settings select,#durationLab .flex-settings label,#durationGate{grid-column:1/-1}
+ #durationLab .flex-settings select{font-size:12px}
+ #durationLab .flex-settings input{width:100%}
+ #durationGroups button,#durationSelection div{font-size:13px;padding:8px}
+ #durationGroups b,#durationSelection b{font-size:14px}
+ #durationChart text{font-size:20px}
+ #durationDetails div{font-size:12px}
+ #durationDetails b{font-size:13px}
+}

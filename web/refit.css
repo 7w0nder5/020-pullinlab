@@ -1,0 +1,41 @@
+#refit .scan-title,#allocation .scan-title{justify-content:space-between}
+#refitRMSE,#planFeasible{font:600 15px var(--mono)}
+#refitErrorChart,#planFrontier{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin:12px 0 4px}
+#planFrontier{grid-template-columns:repeat(8,minmax(0,1fr))}
+#refitErrorChart button,#planFrontier button{display:block;padding:0;border-radius:6px;background:transparent;font:600 14px var(--mono);color:#cdf1f0}
+#refitErrorChart button:is(:hover,[aria-pressed=true]),#planFrontier button:is(:hover,[aria-pressed=true]){outline:1px solid #71e4d5;background:#1c4154;color:white}
+#refitErrorChart button:focus-visible,#planFrontier button:focus-visible{outline:2px solid white}
+#refitErrorChart span,#planFrontier span{height:172px;display:block;position:relative;margin-top:5px}
+#refitErrorChart span:before{content:"";position:absolute;top:50%;left:0;right:0;border-top:1px solid #9eb7c1}
+#refitErrorChart i,#planFrontier i{position:absolute;display:block;width:31%;left:16%;background:var(--orange);min-height:1px}
+#refitErrorChart i+i{left:54%;background:var(--aqua)}
+#refitErrorChart b,#planFrontier b,#planFrontier small{display:block;padding:6px 0 4px}
+#planFrontier i{width:66%;left:17%;bottom:0;background:var(--aqua);border-radius:4px 4px 0 0}
+#planFrontier [aria-pressed=true] i{background:var(--orange)}
+#planFrontier small{font:13px var(--mono);padding-top:0}
+#allocation #planBest,#refit .beam-panel p{color:#d4ecf5;font-size:13px}
+#refitPair,#refitSummary,#planCounts{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0;font-size:14px}
+#refitPair>div,#refitSummary>div,#planCounts>div{padding:11px;background:white;border-radius:8px;overflow-wrap:anywhere}
+#refitPair b,#refitSummary b,#planCounts b{font:600 17px var(--mono);display:block;margin:5px 0}
+#refitPair small{font:14px var(--mono)}
+#refitSummary{grid-template-columns:repeat(3,minmax(0,1fr))}
+#refitSummary>div,#planCounts>div{background:#eef5f4}
+#planVerdict{border-left:3px solid var(--teal);padding-left:10px}
+#planVerdict.plan-short{border-color:#b75100;color:#8a3900}
+#planCounts{grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}
+#planCounts>div>div{display:flex;gap:2px}
+#planCounts i{background:var(--teal);height:10px;flex:0 1 10%;border-radius:1px}
+#planReset{border:1px solid #b9d2d4}
+@media(max-width:840px){
+  #planCounts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #refitSummary b{font-size:14px}
+}
+@media(max-width:600px){
+  #refitSummary{grid-template-columns:minmax(0,1fr)}
+  #refitErrorChart,#planFrontier{gap:2px}
+  #refitErrorChart button,#planFrontier button,#planFrontier small{font-size:11px;letter-spacing:-.05em}
+  #planCounts>div{padding:7px}
+  #refitPair>div{padding:7px}
+  #refitPair b,#refitPair small{font-size:13px}
+  #planCounts,#planFeasible,#refitRMSE{font-size:13px}
+}

@@ -1,0 +1,25 @@
+#cutoff .scan-title,#cutLegend,#cutStats{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#cutoff>h3{margin:24px 0 0;font-size:17px}
+#cutZoom{border:1px solid #537380;color:var(--aqua);min-height:30px;font-size:13px}
+#cutZoom:hover{background:#143449}
+#cutZoom:disabled{opacity:.55;cursor:default}
+#cutPlot{margin-top:12px}
+#cutoff .design-controls label:last-of-type{min-width:min(100%,222px)}
+#cutLegend{font-size:12px;color:#e2f0f3}
+#cutLegend span:before{content:"";display:inline-block;width:15px;vertical-align:middle;border-top:2px dashed #fff;margin-right:5px}
+#cutLegend span:nth-child(2):before{border-top:2px solid var(--aqua)}
+#cutLegend span:nth-child(3):before{border-color:#d8bcff}
+#cutLegend span:nth-child(4):before{border-color:#ffb470}
+#cutEvents{display:grid;grid-template-columns:minmax(0,1fr) auto;font-size:14px}
+#cutEvents dt,#cutEvents dd{margin:0;padding:8px 0;border-bottom:1px solid #ccdcdd}
+#cutEvents dd{font-family:var(--mono);text-align:right;font-weight:600}
+#cutBars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:16px 0}
+#cutBars button,#cutStats button{padding:9px;border:1px solid #c8dadd;text-align:left}
+#cutBars i{display:block;width:100%;border-radius:4px;background:#829ba344;height:6px;margin:7px 0}
+#cutBars em{display:block;background:var(--teal);height:100%;border-radius:4px}
+#cutBars [aria-pressed=true] em{background:var(--aqua)}
+#cutBars span,#cutStats span{font-size:13px;display:block;font-weight:400}
+#cutBars strong,#cutStats b{font:600 15px var(--mono)}
+#cutStats button{flex:1;min-width:134px;color:var(--teal)}
+#cutStats button:disabled{color:var(--muted);cursor:default}
+@media(max-width:670px){#cutBars{grid-template-columns:repeat(2,minmax(0,1fr))}#cutEvents{font-size:12px}#cutStats button{min-width:108px}#cutLegend{font-size:11px}#cutSetup{font-size:13px}}

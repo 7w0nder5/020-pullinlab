@@ -1,0 +1,1061 @@
+{
+  "schema": "pullinlab-discharge-independent-v1",
+  "generatedAtUtc": "2026-12-28T15:33:48.132091Z",
+  "commands": {
+    "write": "python -B validation/discharge.py --write",
+    "check": "python -B validation/discharge.py"
+  },
+  "sourceSha256": {
+    "src/lab.mjs": "5b075693e29090e646ef008a452970cdf11f1395ec065dc7f923c77ad530804c",
+    "src/readout.mjs": "488392b0f64f330d498e5e757ed385ad627619f73a52159602a5fc67d0079b38",
+    "src/paired.mjs": "16653a48aa20a95a0c18afe291cdb43980128b9e0c49b4e68b6ceae45ca482be",
+    "src/design.mjs": "c0171f18843cc48f1d2fbf2a810c3dfea5f0a8c3a8b9b457ae90223ac4eade62",
+    "src/noise.mjs": "ca8995824c2b04996cf910ac60a6b6af9fdb33c4bc3ce898215d2a63a58d5049",
+    "src/cutoff.mjs": "23d842aa9c01214a9ebb17469ef31ccdfe65fa09aaa511e17b602c2e795284a1",
+    "src/discharge.mjs": "b15ac86e13d9767f96924894c60c007fb7b140c3ec70d30791d46bf801e6eb3d",
+    "validation/cutoff.py": "c8d1b5a9f67ec11ea5c74e63f450ea1b8b21a10bf01ba1759d41f7e970898dba",
+    "validation/cutoff-reference.json": "da1ea0228654c738fc019740e14743ca6358d67e938a441df77c4680ce868199",
+    "validation/discharge.json": "24b94d994a192ccc0593480b5af188fa9f906fc0bfe045f724709214fa038eac",
+    "validation/discharge.py": "dd54c22f234db53262b47c06bde02f7893fd76230e7450037700cffc37329365",
+    "tests/discharge.test.mjs": "993a1f61020626aa3d5036dbd017a4770f972d0ab88aa1d4e95e86623c310618"
+  },
+  "result": {
+    "coverage": {
+      "holdoutCases": 310,
+      "actualCuts": 4124,
+      "settings": 24,
+      "flags": 98976,
+      "flagValues": [
+        0,
+        1
+      ]
+    },
+    "method": {
+      "preCut": "validation/cutoff.py independent SciPy DOP853 mechanics and analog front end",
+      "postCut": "temporary C++17 RK4 on direct charge, displacement and velocity states",
+      "contact": "direct STOP crossing with a conservative energy upper-bound early exit",
+      "postCutStep": "min(2*pi/4096, tau/48)",
+      "memoryStrategy": "one C++ state per cut-setting pair plus a 98,976-byte flag stream; no joint discontinuous solve_ivp state",
+      "special": "single-trajectory DOP853 with event localization and charge-energy balance",
+      "specialRelativeTolerance": 2e-12
+    },
+    "comparison": {
+      "maxOutcomeCountDifference": 0,
+      "exampleMismatches": 0
+    },
+    "flagStreamSha256": "98a42efc922110f673b6aee56417f8319f190a2412a4a718b9d91f58e88f8a3b",
+    "rows": [
+      [
+        {
+          "rcTicks": 4,
+          "shuntPct": 0,
+          "stillAvoided": 3032,
+          "lost": 196,
+          "recovered": 0,
+          "bothHit": 640,
+          "clearHit": 0,
+          "clearSafe": 256,
+          "examples": {
+            "clearSafe": {
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "drive": "step",
+              "phase": 0
+            },
+            "stillAvoided": {
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "drive": "step",
+              "phase": 0
+            },
+            "lost": {
+              "dampingMilli": 5,
+              "voltagePct": 98,
+              "drive": "step",
+              "phase": 0
+            },
+            "bothHit": {
+              "dampingMilli": 5,
+              "voltagePct": 98,
+              "drive": "step",
+              "phase": 3
+            }
+          }
+        },
+        {
+          "rcTicks": 8,
+          "shuntPct": 0,
+          "stillAvoided": 2879,
+          "lost": 349,
+          "recovered": 0,
+          "bothHit": 640,
+          "clearHit": 0,
+          "clearSafe": 256,
+          "examples": {
+            "clearSafe": {
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "drive": "step",
+              "phase": 0
+            },
+            "stillAvoided": {
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "drive": "step",
+              "phase": 0
+            },
+            "lost": {
+              "dampingMilli": 5,
+              "voltagePct": 97,
+              "drive": "step",
+              "phase": 10
+            },
+            "bothHit": {
+              "dampingMilli": 5,
+              "voltagePct": 98,
+              "drive": "step",
+              "phase": 3
+            }
+          }
+        },
+        {
+          "rcTicks": 16,
+          "shuntPct": 0,
+          "stillAvoided": 2656,
+          "lost": 572,
+          "recovered": 0,
+          "bothHit": 640,
+          "clearHit": 0,
+          "clearSafe": 256,
+          "examples": {
+            "clearSafe": {
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "drive": "step",
+              "phase": 0
+            },
+            "stillAvoided": {
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "drive": "step",
+              "phase": 0
+            },
+            "lost": {
+              "dampingMilli": 5,
+              "voltagePct": 97,
+              "drive": "step",
+              "phase": 5
+            },
+            "bothHit": {
+              "dampingMilli": 5,
+              "voltagePct": 98,
+              "drive": "step",
+              "phase": 3
+            }
+          }
+        },
+        {
+          "rcTicks": 32,
+          "shuntPct": 0,
+          "stillAvoided": 2365,
+          "lost": 863,
+          "recovered": 0,
+          "bothHit": 640,
+          "clearHit": 0,
+          "clearSafe": 256,
+          "examples": {
+            "clearSafe": {
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "drive": "step",
+              "phase": 0
+            },
+            "stillAvoided": {
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "drive": "step",
+              "phase": 0
+            },
+            "lost": {
+              "dampingMilli": 5,
+              "voltagePct": 96,
+              "drive": "step",
+              "phase": 18
+            },
+            "bothHit": {
+              "dampingMilli": 5,
+              "voltagePct": 98,
+              "drive": "step",
+              "phase": 3
+            }
+          }
+        },
+        {
+          "rcTicks": 64,
+          "shuntPct": 0,
+          "stillAvoided": 2016,
+          "lost": 1212,
+          "recovered": 0,
+          "bothHit": 640,
+          "clearHit": 0,
+          "clearSafe": 256,
+          "examples": {
+            "clearSafe": {
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "drive": "step",
+              "phase": 0
+            },
+            "stillAvoided": {
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "drive": "step",
+              "phase": 0
+            },
+            "lost": {
+              "dampingMilli": 5,
+              "voltagePct": 96,
+              "drive": "step",
+              "phase": 10
+            },
+            "bothHit": {
+              "dampingMilli": 5,
+              "voltagePct": 98,
+              "drive": "step",
+              "phase": 3
+            }
+          }
+        },
+        {
+          "rcTicks": 128,
+          "shuntPct": 0,
+          "stillAvoided": 1714,
+          "lost": 1514,
+          "recovered": 0,
+          "bothHit": 640,
+          "clearHit": 0,
+          "clearSafe": 256,
+          "examples": {
+            "clearSafe": {
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "drive": "step",
+              "phase": 0
+            },
+            "stillAvoided": {
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "drive": "step",
+              "phase": 0
+            },
+            "lost": {
+              "dampingMilli": 5,
+              "voltagePct": 95,
+              "drive": "step",
+              "phase": 27
+            },
+            "bothHit": {
+              "dampingMilli": 5,
+              "voltagePct": 98,
+              "drive": "step",
+              "phase": 3
+            }
+          }
+        },
+        {
+          "rcTicks": 256,
+          "shuntPct": 0,
+          "stillAvoided": 1475,
+          "lost": 1753,
+          "recovered": 0,
+          "bothHit": 640,
+          "clearHit": 0,
+          "clearSafe": 256,
+          "examples": {
+            "clearSafe": {
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "drive": "step",
+              "phase": 0
+            },
+            "stillAvoided": {
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "drive": "step",
+              "phase": 0
+            },
+            "lost": {
+              "dampingMilli": 5,
+              "voltagePct": 95,
+              "drive": "step",
+              "phase": 19
+            },
+            "bothHit": {
+              "dampingMilli": 5,
+              "voltagePct": 98,
+              "drive": "step",
+              "phase": 3
+            }
+          }
+        },
+        {
+          "rcTicks": 512,
+          "shuntPct": 0,
+          "stillAvoided": 1310,
+          "lost": 1918,
+          "recovered": 0,
+          "bothHit": 640,
+          "clearHit": 0,
+          "clearSafe": 256,
+          "examples": {
+            "clearSafe": {
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "drive": "step",
+              "phase": 0
+            },
+            "stillAvoided": {
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "drive": "step",
+              "phase": 0
+            },
+            "lost": {
+              "dampingMilli": 5,
+              "voltagePct": 95,
+              "drive": "step",
+              "phase": 13
+            },
+            "bothHit": {
+              "dampingMilli": 5,
+              "voltagePct": 98,
+              "drive": "step",
+              "phase": 3
+            }
+          }
+        }
+      ],
+      [
+        {
+          "rcTicks": 4,
+          "shuntPct": 25,
+          "stillAvoided": 3019,
+          "lost": 209,
+          "recovered": 0,
+          "bothHit": 640,
+          "clearHit": 0,
+          "clearSafe": 256,
+          "examples": {
+            "clearSafe": {
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "drive": "step",
+              "phase": 0
+            },
+            "stillAvoided": {
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "drive": "step",
+              "phase": 0
+            },
+            "lost": {
+              "dampingMilli": 5,
+              "voltagePct": 98,
+              "drive": "step",
+              "phase": 0
+            },
+            "bothHit": {
+              "dampingMilli": 5,
+              "voltagePct": 98,
+              "drive": "step",
+              "phase": 3
+            }
+          }
+        },
+        {
+          "rcTicks": 8,
+          "shuntPct": 25,
+          "stillAvoided": 2852,
+          "lost": 376,
+          "recovered": 0,
+          "bothHit": 640,
+          "clearHit": 0,
+          "clearSafe": 256,
+          "examples": {
+            "clearSafe": {
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "drive": "step",
+              "phase": 0
+            },
+            "stillAvoided": {
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "drive": "step",
+              "phase": 0
+            },
+            "lost": {
+              "dampingMilli": 5,
+              "voltagePct": 97,
+              "drive": "step",
+              "phase": 9
+            },
+            "bothHit": {
+              "dampingMilli": 5,
+              "voltagePct": 98,
+              "drive": "step",
+              "phase": 3
+            }
+          }
+        },
+        {
+          "rcTicks": 16,
+          "shuntPct": 25,
+          "stillAvoided": 2606,
+          "lost": 622,
+          "recovered": 0,
+          "bothHit": 640,
+          "clearHit": 0,
+          "clearSafe": 256,
+          "examples": {
+            "clearSafe": {
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "drive": "step",
+              "phase": 0
+            },
+            "stillAvoided": {
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "drive": "step",
+              "phase": 0
+            },
+            "lost": {
+              "dampingMilli": 5,
+              "voltagePct": 97,
+              "drive": "step",
+              "phase": 3
+            },
+            "bothHit": {
+              "dampingMilli": 5,
+              "voltagePct": 98,
+              "drive": "step",
+              "phase": 3
+            }
+          }
+        },
+        {
+          "rcTicks": 32,
+          "shuntPct": 25,
+          "stillAvoided": 2287,
+          "lost": 941,
+          "recovered": 0,
+          "bothHit": 640,
+          "clearHit": 0,
+          "clearSafe": 256,
+          "examples": {
+            "clearSafe": {
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "drive": "step",
+              "phase": 0
+            },
+            "stillAvoided": {
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "drive": "step",
+              "phase": 0
+            },
+            "lost": {
+              "dampingMilli": 5,
+              "voltagePct": 96,
+              "drive": "step",
+              "phase": 16
+            },
+            "bothHit": {
+              "dampingMilli": 5,
+              "voltagePct": 98,
+              "drive": "step",
+              "phase": 3
+            }
+          }
+        },
+        {
+          "rcTicks": 64,
+          "shuntPct": 25,
+          "stillAvoided": 1910,
+          "lost": 1318,
+          "recovered": 0,
+          "bothHit": 640,
+          "clearHit": 0,
+          "clearSafe": 256,
+          "examples": {
+            "clearSafe": {
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "drive": "step",
+              "phase": 0
+            },
+            "stillAvoided": {
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "drive": "step",
+              "phase": 0
+            },
+            "lost": {
+              "dampingMilli": 5,
+              "voltagePct": 96,
+              "drive": "step",
+              "phase": 7
+            },
+            "bothHit": {
+              "dampingMilli": 5,
+              "voltagePct": 98,
+              "drive": "step",
+              "phase": 3
+            }
+          }
+        },
+        {
+          "rcTicks": 128,
+          "shuntPct": 25,
+          "stillAvoided": 1587,
+          "lost": 1641,
+          "recovered": 0,
+          "bothHit": 640,
+          "clearHit": 0,
+          "clearSafe": 256,
+          "examples": {
+            "clearSafe": {
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "drive": "step",
+              "phase": 0
+            },
+            "stillAvoided": {
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "drive": "step",
+              "phase": 0
+            },
+            "lost": {
+              "dampingMilli": 5,
+              "voltagePct": 95,
+              "drive": "step",
+              "phase": 23
+            },
+            "bothHit": {
+              "dampingMilli": 5,
+              "voltagePct": 98,
+              "drive": "step",
+              "phase": 3
+            }
+          }
+        },
+        {
+          "rcTicks": 256,
+          "shuntPct": 25,
+          "stillAvoided": 1335,
+          "lost": 1893,
+          "recovered": 0,
+          "bothHit": 640,
+          "clearHit": 0,
+          "clearSafe": 256,
+          "examples": {
+            "clearSafe": {
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "drive": "step",
+              "phase": 0
+            },
+            "stillAvoided": {
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "drive": "step",
+              "phase": 0
+            },
+            "lost": {
+              "dampingMilli": 5,
+              "voltagePct": 95,
+              "drive": "step",
+              "phase": 14
+            },
+            "bothHit": {
+              "dampingMilli": 5,
+              "voltagePct": 98,
+              "drive": "step",
+              "phase": 3
+            }
+          }
+        },
+        {
+          "rcTicks": 512,
+          "shuntPct": 25,
+          "stillAvoided": 1166,
+          "lost": 2062,
+          "recovered": 0,
+          "bothHit": 640,
+          "clearHit": 0,
+          "clearSafe": 256,
+          "examples": {
+            "clearSafe": {
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "drive": "step",
+              "phase": 0
+            },
+            "stillAvoided": {
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "drive": "step",
+              "phase": 0
+            },
+            "lost": {
+              "dampingMilli": 5,
+              "voltagePct": 95,
+              "drive": "step",
+              "phase": 7
+            },
+            "bothHit": {
+              "dampingMilli": 5,
+              "voltagePct": 98,
+              "drive": "step",
+              "phase": 3
+            }
+          }
+        }
+      ],
+      [
+        {
+          "rcTicks": 4,
+          "shuntPct": 100,
+          "stillAvoided": 2966,
+          "lost": 262,
+          "recovered": 0,
+          "bothHit": 640,
+          "clearHit": 0,
+          "clearSafe": 256,
+          "examples": {
+            "clearSafe": {
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "drive": "step",
+              "phase": 0
+            },
+            "stillAvoided": {
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "drive": "step",
+              "phase": 0
+            },
+            "lost": {
+              "dampingMilli": 5,
+              "voltagePct": 97,
+              "drive": "step",
+              "phase": 13
+            },
+            "bothHit": {
+              "dampingMilli": 5,
+              "voltagePct": 98,
+              "drive": "step",
+              "phase": 3
+            }
+          }
+        },
+        {
+          "rcTicks": 8,
+          "shuntPct": 100,
+          "stillAvoided": 2762,
+          "lost": 466,
+          "recovered": 0,
+          "bothHit": 640,
+          "clearHit": 0,
+          "clearSafe": 256,
+          "examples": {
+            "clearSafe": {
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "drive": "step",
+              "phase": 0
+            },
+            "stillAvoided": {
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "drive": "step",
+              "phase": 0
+            },
+            "lost": {
+              "dampingMilli": 5,
+              "voltagePct": 97,
+              "drive": "step",
+              "phase": 7
+            },
+            "bothHit": {
+              "dampingMilli": 5,
+              "voltagePct": 98,
+              "drive": "step",
+              "phase": 3
+            }
+          }
+        },
+        {
+          "rcTicks": 16,
+          "shuntPct": 100,
+          "stillAvoided": 2462,
+          "lost": 766,
+          "recovered": 0,
+          "bothHit": 640,
+          "clearHit": 0,
+          "clearSafe": 256,
+          "examples": {
+            "clearSafe": {
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "drive": "step",
+              "phase": 0
+            },
+            "stillAvoided": {
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "drive": "step",
+              "phase": 0
+            },
+            "lost": {
+              "dampingMilli": 5,
+              "voltagePct": 96,
+              "drive": "step",
+              "phase": 20
+            },
+            "bothHit": {
+              "dampingMilli": 5,
+              "voltagePct": 98,
+              "drive": "step",
+              "phase": 3
+            }
+          }
+        },
+        {
+          "rcTicks": 32,
+          "shuntPct": 100,
+          "stillAvoided": 2048,
+          "lost": 1180,
+          "recovered": 0,
+          "bothHit": 640,
+          "clearHit": 0,
+          "clearSafe": 256,
+          "examples": {
+            "clearSafe": {
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "drive": "step",
+              "phase": 0
+            },
+            "stillAvoided": {
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "drive": "step",
+              "phase": 0
+            },
+            "lost": {
+              "dampingMilli": 5,
+              "voltagePct": 96,
+              "drive": "step",
+              "phase": 11
+            },
+            "bothHit": {
+              "dampingMilli": 5,
+              "voltagePct": 98,
+              "drive": "step",
+              "phase": 3
+            }
+          }
+        },
+        {
+          "rcTicks": 64,
+          "shuntPct": 100,
+          "stillAvoided": 1625,
+          "lost": 1603,
+          "recovered": 0,
+          "bothHit": 640,
+          "clearHit": 0,
+          "clearSafe": 256,
+          "examples": {
+            "clearSafe": {
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "drive": "step",
+              "phase": 0
+            },
+            "stillAvoided": {
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "drive": "step",
+              "phase": 0
+            },
+            "lost": {
+              "dampingMilli": 5,
+              "voltagePct": 95,
+              "drive": "step",
+              "phase": 25
+            },
+            "bothHit": {
+              "dampingMilli": 5,
+              "voltagePct": 98,
+              "drive": "step",
+              "phase": 3
+            }
+          }
+        },
+        {
+          "rcTicks": 128,
+          "shuntPct": 100,
+          "stillAvoided": 1270,
+          "lost": 1958,
+          "recovered": 0,
+          "bothHit": 640,
+          "clearHit": 0,
+          "clearSafe": 256,
+          "examples": {
+            "clearSafe": {
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "drive": "step",
+              "phase": 0
+            },
+            "stillAvoided": {
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "drive": "step",
+              "phase": 0
+            },
+            "lost": {
+              "dampingMilli": 5,
+              "voltagePct": 95,
+              "drive": "step",
+              "phase": 12
+            },
+            "bothHit": {
+              "dampingMilli": 5,
+              "voltagePct": 98,
+              "drive": "step",
+              "phase": 3
+            }
+          }
+        },
+        {
+          "rcTicks": 256,
+          "shuntPct": 100,
+          "stillAvoided": 995,
+          "lost": 2233,
+          "recovered": 0,
+          "bothHit": 640,
+          "clearHit": 0,
+          "clearSafe": 256,
+          "examples": {
+            "clearSafe": {
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "drive": "step",
+              "phase": 0
+            },
+            "stillAvoided": {
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "drive": "step",
+              "phase": 0
+            },
+            "lost": {
+              "dampingMilli": 5,
+              "voltagePct": 94,
+              "drive": "step",
+              "phase": 2
+            },
+            "bothHit": {
+              "dampingMilli": 5,
+              "voltagePct": 98,
+              "drive": "step",
+              "phase": 3
+            }
+          }
+        },
+        {
+          "rcTicks": 512,
+          "shuntPct": 100,
+          "stillAvoided": 792,
+          "lost": 2436,
+          "recovered": 0,
+          "bothHit": 640,
+          "clearHit": 0,
+          "clearSafe": 256,
+          "examples": {
+            "clearSafe": {
+              "dampingMilli": 5,
+              "voltagePct": 91,
+              "drive": "step",
+              "phase": 0
+            },
+            "stillAvoided": {
+              "dampingMilli": 5,
+              "voltagePct": 93,
+              "drive": "step",
+              "phase": 0
+            },
+            "lost": {
+              "dampingMilli": 5,
+              "voltagePct": 94,
+              "drive": "step",
+              "phase": 0
+            },
+            "bothHit": {
+              "dampingMilli": 5,
+              "voltagePct": 98,
+              "drive": "step",
+              "phase": 3
+            }
+          }
+        }
+      ]
+    ],
+    "special": {
+      "source": {
+        "voltagePct": 98,
+        "dampingMilli": 5,
+        "drive": "step",
+        "phase": 3,
+        "threshold": 1504,
+        "n": 1,
+        "alarmTick": 323
+      },
+      "runs": [
+        {
+          "cutTick": 323,
+          "rcTicks": 4,
+          "shuntPct": 25,
+          "cutUs": 6.30859375,
+          "hitUs": null,
+          "peak": 0.6394068080901878,
+          "peakUs": 7.038082198266395,
+          "initialChargeNormalized": 2.561175445444974,
+          "finalChargeNormalized": 1.5e-323,
+          "mechanicalDissipation": 0.1042720220810721,
+          "resistorDissipation": 0.3603670877629224,
+          "energyBalance": 2.4424906541753444e-15
+        },
+        {
+          "cutTick": 323,
+          "rcTicks": 16,
+          "shuntPct": 25,
+          "cutUs": 6.30859375,
+          "hitUs": null,
+          "peak": 0.6836614793057678,
+          "peakUs": 7.388434583490497,
+          "initialChargeNormalized": 2.561175445444974,
+          "finalChargeNormalized": 5.994414980426752e-122,
+          "mechanicalDissipation": 0.11665460171585777,
+          "resistorDissipation": 0.3350738994024308,
+          "energyBalance": -7.771561172376096e-16
+        },
+        {
+          "cutTick": 323,
+          "rcTicks": 32,
+          "shuntPct": 25,
+          "cutUs": 6.30859375,
+          "hitUs": null,
+          "peak": 0.7303712162115653,
+          "peakUs": 7.755183041152543,
+          "initialChargeNormalized": 2.561175445444974,
+          "finalChargeNormalized": 7.437225452023639e-61,
+          "mechanicalDissipation": 0.1206239198129424,
+          "resistorDissipation": 0.3259567586347344,
+          "energyBalance": 8.881784197001252e-16
+        },
+        {
+          "cutTick": 323,
+          "rcTicks": 64,
+          "shuntPct": 25,
+          "cutUs": 6.30859375,
+          "hitUs": 8.035691286171868,
+          "peak": 0.8,
+          "peakUs": 8.035691286171868,
+          "initialChargeNormalized": 2.561175445444974,
+          "finalChargeNormalized": 1.752224175361452,
+          "mechanicalDissipation": 0.0004915875631676414,
+          "resistorDissipation": 0.1551405854016205,
+          "energyBalance": 1.1102230246251565e-16
+        },
+        {
+          "cutTick": 339,
+          "rcTicks": 4,
+          "shuntPct": 25,
+          "cutUs": 6.62109375,
+          "hitUs": null,
+          "peak": 0.7209668886012752,
+          "peakUs": 7.468155367261627,
+          "initialChargeNormalized": 2.874633276719959,
+          "finalChargeNormalized": 1.5e-323,
+          "mechanicalDissipation": 0.13196581405883032,
+          "resistorDissipation": 0.3956864922969748,
+          "energyBalance": -4.107825191113079e-15
+        },
+        {
+          "cutTick": 339,
+          "rcTicks": 16,
+          "shuntPct": 25,
+          "cutUs": 6.62109375,
+          "hitUs": 7.7699990463650135,
+          "peak": 0.8,
+          "peakUs": 7.7699990463650135,
+          "initialChargeNormalized": 2.874633276719959,
+          "finalChargeNormalized": 1.128811994047605,
+          "mechanicalDissipation": 0.00045089093212189504,
+          "resistorDissipation": 0.2964218951107725,
+          "energyBalance": -2.220446049250313e-16
+        },
+        {
+          "cutTick": 339,
+          "rcTicks": 32,
+          "shuntPct": 25,
+          "cutUs": 6.62109375,
+          "hitUs": 7.478128130264132,
+          "peak": 0.8,
+          "peakUs": 7.478128130264132,
+          "initialChargeNormalized": 2.874633276719959,
+          "finalChargeNormalized": 1.994180537023936,
+          "mechanicalDissipation": 0.000554625166474665,
+          "resistorDissipation": 0.17973385360546418,
+          "energyBalance": -2.220446049250313e-16
+        },
+        {
+          "cutTick": 339,
+          "rcTicks": 64,
+          "shuntPct": 25,
+          "cutUs": 6.62109375,
+          "hitUs": 7.410248290745657,
+          "peak": 0.8,
+          "peakUs": 7.410248290745657,
+          "initialChargeNormalized": 2.874633276719959,
+          "finalChargeNormalized": 2.4245649279044974,
+          "mechanicalDissipation": 0.0006045213980560072,
+          "resistorDissipation": 0.0992829285918789,
+          "energyBalance": 0.0
+        }
+      ],
+      "maxAbsoluteEnergyBalance": 4.107825191113079e-15
+    },
+    "compiler": "g++.EXE (x86_64-posix-seh-rev0, Built by MinGW-W64 project) 8.1.0",
+    "runtimeSeconds": 205.9642856999999
+  },
+  "runMetadata": {
+    "python": "3.14.2",
+    "numpy": "2.4.0",
+    "scipy": "1.18.1",
+    "runtimeSeconds": 205.9642856999999
+  },
+  "limitations": [
+    "All trajectories and electrical states are simulated; no measured MEMS, driver, resistor, ADC or board data are used.",
+    "The pre-cut path reuses validation/cutoff.py and therefore shares its stated parallel-plate and analog-front assumptions.",
+    "The same passive resistor topology is integrated in direct charge coordinates with fixed-step RK4 for the grid and adaptive DOP853 for eight detailed paths.",
+    "The 98,976 flags exhaust the fixed held-out grid and 24 stored load settings but do not establish behavior outside that design.",
+    "Near-grazing contact flags remain sensitive to numerical tolerance; special paths add refinement and energy-balance evidence."
+  ]
+}

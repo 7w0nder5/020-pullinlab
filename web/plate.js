@@ -46,7 +46,7 @@ function plateScene(){
   <path d="M${pt(-66,66,6)} L${pt(66,66,6)} L${pt(66,-66,6)}" fill="none" stroke="#79fff1" stroke-width="2"/>
   <g filter="url(#soft)">${shape([[-61,-61,6],[-61,61,6],[61,61,6],[61,-61,6]],'fill="#0a2734" opacity=".64"')}</g>
   ${stops}${back}
-  <g id="flex" fill="none" stroke-linejoin="round" stroke-linecap="round"></g>
+  <g id="rearFlex" fill="none" stroke-linejoin="round" stroke-linecap="round"></g>
   <g id="floating">
   ${block(-60,-60,120,120,0,6,'url(#gold)','#c07638','#9a572e','#ffe4aa')}
   ${shape([[-54,-54,0],[-54,54,0],[54,54,0],[54,-54,0]],'fill="none" stroke="#d68336" stroke-width=".85"')}
@@ -73,7 +73,7 @@ function setPlate(u) {
     if (sx<0) flex+=beam
     else front+=beam
   }
-  document.getElementById('flex').innerHTML=flex
+  document.getElementById('rearFlex').innerHTML=flex
   document.getElementById('frontFlex').innerHTML=front
   const y=211-move
   document.getElementById('heightMark').setAttribute('d',`M384 ${y} V211 M379 ${y} h10 M379 211 h10`)

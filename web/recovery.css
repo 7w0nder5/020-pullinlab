@@ -1,0 +1,34 @@
+#recovery .recovery-tools,#recoveryLegend{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+#recoveryExamples{margin-top:14px}
+#recovery .recovery-tools button{font-size:13px}
+#recoveryExamples button,#recoveryLinks button{border:1px solid #abc9c9}
+#recovery button:disabled{opacity:.55;cursor:default}
+#recovery .design-controls{margin-bottom:6px}
+#recovery .design-controls select{font:14px var(--mono)}
+#recoverySetup{margin-bottom:14px}
+#recoveryMap svg{display:block;cursor:crosshair}
+#recoveryLegend{column-gap:15px;font-size:12px;color:#d2e7ea;margin:7px 0 15px}
+#recoveryLegend i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px}
+#recovery .beam-panel label,#recoveryTime{font-size:14px}
+#recoveryTime{font-family:var(--mono);color:var(--aqua);float:right}
+#recoveryZoom{font-size:13px;border:1px solid #547584;color:var(--aqua);padding:5px 9px}
+#recoveryZoom:hover{background:#153d51}
+#recoveryDelay{width:100%;display:block;accent-color:var(--aqua);margin:12px 0}
+#recoveryRanges{color:#d2e7ea;font:13px/1.6 var(--mono)}
+#recovery .beam-card h3{margin:0 0 14px}
+#recoveryStats,#recoveryMethods{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#recoveryStats>div,#recoveryMethods>div{background:white;border-radius:8px;padding:10px 12px;font-size:13px}
+#recoveryStats b,#recoveryMethods b{display:block;font:600 19px var(--mono);margin-top:4px}
+#recoveryMethods{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:12px}
+#recoveryMethods>div{background:#eef5f4}
+#recoveryMethods span{display:block;font:13px/1.6 var(--mono);margin-top:4px;overflow-wrap:anywhere}
+#recoveryLinks{margin:12px 0}
+#recoveryDetail{font:14px/1.8 var(--mono);white-space:pre-line;overflow-wrap:anywhere;margin:14px 0}
+#recoveryReplayHint{font-size:13px;margin:6px 0 0}
+@media(max-width:640px){
+  #recovery .design-controls,#recoveryMethods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #recovery .design-controls label{min-width:0;font-size:12px}
+  #recovery .design-controls select{padding:5px;font-size:12px}
+  #recoveryStats>div,#recoveryMethods>div{font-size:12px;padding:8px}
+  #recoveryTime,#recoveryRanges,#recoveryDetail,#recovery .beam-panel label{font-size:12px}
+}

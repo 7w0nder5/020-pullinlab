@@ -1,0 +1,60 @@
+#enduranceLab button:not(.dark),#enduranceForm input,#enduranceThread{border:1px solid #b4cacc}
+#enduranceForm,#enduranceSeek{margin:14px 0;font-size:14px;gap:7px 10px}
+#enduranceOffset,#enduranceThread{font:16px var(--mono);padding:5px;min-height:36px;border-radius:5px;color:inherit}
+#enduranceOffset{width:13ch}
+#enduranceMatch{font-weight:600;color:#735010}
+#enduranceMatch[data-sample=true]{color:#00645b}
+#enduranceGraph,#enduranceHistory{cursor:crosshair}
+#enduranceGraph svg{display:block;width:100%;margin:12px 0}
+#enduranceGraph text{font:18px var(--mono);fill:#def0f5}
+#enduranceLab .meter-sliders{grid-template-columns:auto minmax(0,1fr) auto}
+#enduranceLab .meter-sliders input{min-width:50px}
+#enduranceEvents{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+#enduranceEvents button{font:600 13px var(--mono);padding:7px 8px;background:#1f4556;color:#e5f4f6}
+#enduranceLab #enduranceEvents button[aria-pressed=true]{background:#69e6cf;color:#102e39;border-color:#69e6cf}
+#enduranceCounter,#enduranceIds{font:14px/1.65 var(--mono);overflow-wrap:anywhere}
+#enduranceCounter{color:var(--aqua)}
+#enduranceCompare{border-collapse:collapse;width:100%;font-size:14px;min-width:0}
+#enduranceCompare th,#enduranceCompare td{padding:9px 4px;border-bottom:1px solid #bdd5d5;color:inherit;background:transparent}
+#enduranceCompare th{font-weight:500}
+#enduranceCompare th:first-child{text-align:left}
+#enduranceCompare th+th,#enduranceCompare td{text-align:right}
+#enduranceCompare td{font:600 15px var(--mono)}
+#enduranceCompare td:last-child{color:#00665c}
+#enduranceLab .beam-card p,#enduranceLab #enduranceMinuteDetail{font-size:14px;line-height:1.6}
+#enduranceLab>.phase-head{margin-top:16px}
+#enduranceLab>.phase-head h3{margin:0}
+#enduranceTotals{font:14px var(--mono)}
+#enduranceHistory svg{display:block;width:100%;max-height:128px;margin-top:8px}
+#enduranceHistory text{font:20px var(--mono);fill:#244857}
+#enduranceMinute{flex:1 1 170px;min-width:100px;accent-color:#00645b}
+#enduranceMinuteNo{font:600 14px var(--mono)}
+@media(max-width:520px){
+  #enduranceGraph text{font-size:19px}
+  #enduranceCounter,#enduranceIds{font-size:13px}
+  #enduranceCompare th,#enduranceCompare td{font-size:13px;padding:8px 2px}
+  #enduranceHistory text{display:none}
+}
+#endurancePairPanel{background:#edf5f3;color:#153840;border:1px solid #c4d9d8;border-radius:12px;padding:14px 16px;margin-top:16px}
+#endurancePairPanel h3{margin:0}
+#endurancePairPanel p{font-size:14px;line-height:1.55;margin:8px 0;overflow-wrap:anywhere}
+#endurancePairPanel #endurancePinList{font:13px/1.55 var(--mono);margin-bottom:0}
+#enduranceDifferences{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr));gap:6px}
+#enduranceDifferences button{display:grid;gap:2px;padding:8px;background:#fff;text-align:left;font-size:13px}
+#enduranceDifferences b{font:600 16px var(--mono)}
+#enduranceDifferences span{color:#3a6167}
+#enduranceDifferences button[data-different=true]{border-color:#b76412;background:#fff0d9;color:#723b08}
+#enduranceDifferences button:disabled{opacity:1;color:#4b6467;cursor:default}
+#enduranceProfiles{margin-bottom:10px}
+#enduranceSamples{font-size:14px}
+#endurancePairPanel .phase-head{flex-wrap:wrap}
+#enduranceLab button[aria-pressed=true]{background:#0a635e;color:white}
+@media(max-width:520px){
+  #enduranceDifferences{grid-template-columns:1fr 1fr}
+  #endurancePairPanel{padding:10px}
+}
+#enduranceCoverage{border-block:1px solid var(--line);padding:10px 0;margin:16px 0}
+#enduranceCoverage summary{font-weight:600;color:#075a57}
+#enduranceSplit{display:grid;grid-template-columns:1fr auto;gap:6px 10px;margin:10px 0;font-size:14px}
+#enduranceSplit dd{font:600 15px var(--mono);margin:0;text-align:right}
+#enduranceCoverage p{font-size:14px;line-height:1.55}

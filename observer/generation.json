@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "settings": {
+    "speed": 500,
+    "cell": 100,
+    "substeps": 2
+  },
+  "branches": {
+    "checks": 802,
+    "splitPairs": 33
+  },
+  "records": 800,
+  "starts": 11,
+  "pairs": 399,
+  "counts": [
+    784,
+    3,
+    4,
+    9
+  ],
+  "split": 3,
+  "header": "PL20O001",
+  "files": {
+    "short.hex": "ae635ceca5f4914591d18076c8b128915ff2b082e6ec9b672e5c773ac737fcea",
+    "long.hex": "f77e752b15c792c00e23acc31ea0eb6cbe27757dbe729b760aed0e473229d53d",
+    "replay.hex": "a6b5bd5421ef381e8b70b046b139ab751655ae97ad99d9d229853ef521a73d85",
+    "expected.bin": "f428700849741220f3f8d50cad1089a019c4fae72e59e52ffb20cf662ac40b3d"
+  }
+}

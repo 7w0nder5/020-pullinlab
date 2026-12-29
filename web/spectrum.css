@@ -1,0 +1,27 @@
+#spectrumLab .scan-title{justify-content:space-between}
+#spectrumExamples button,#spectrumFold,#spectrumModes button{border:1px solid #b2cdcd}
+#spectrumExamples button[aria-pressed=true],#spectrumModes button[aria-pressed=true]{background:#00635f;color:white}
+#spectrumModes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:14px}
+#spectrumModes b{display:block;font:600 17px var(--mono);margin-top:4px}
+#spectrumShape svg{cursor:ew-resize;touch-action:pan-y}
+#spectrumScaling svg{cursor:crosshair}
+#spectrumLab .meter-sliders{grid-template-columns:auto minmax(0,1fr) 8ch;margin-top:10px}
+#spectrumLab dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0 0;gap:6px 16px}
+#spectrumLab dl div{display:flex;gap:2px 10px;justify-content:space-between;align-items:center;flex-wrap:wrap;border-top:1px solid #395564;padding-top:6px}
+#spectrumLab dt{color:#cbdae0;font-size:14px}
+#spectrumLab dd{margin:0;font:600 15px var(--mono);color:white}
+#spectrumLab .flex-info{margin-top:14px}
+#spectrumLab .flex-info h3{margin-top:0}
+@container(max-width:370px){
+ #spectrumLab dl div{display:grid}
+ #spectrumLab .meter-sliders{grid-template-columns:minmax(0,1fr) 8ch}
+ #spectrumLab .meter-sliders label{grid-column:1/-1}
+}
+@media(max-width:660px){
+ #spectrumModes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #spectrumModes button{padding:7px 1px;font-size:14px}
+ #spectrumModes b{font-size:15px}
+ #spectrumLab .flex-settings{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ #spectrumLab .flex-settings select{grid-column:1/-1;width:100%}
+ #spectrumLab .flex-settings label,#spectrumFold{grid-column:1/-1}
+}

@@ -1,0 +1,155 @@
+{
+  "format": "PullInLab/beam/1",
+  "source": {
+    "title": "CMOS-MEMS Test-Key for Extracting Wafer-Level Mechanical Properties",
+    "authors": [
+      "Wan-Chun Chuang",
+      "Yuh-Chung Hu",
+      "Pei-Zen Chang"
+    ],
+    "publisher": "MDPI",
+    "journal": "Sensors",
+    "volume": 12,
+    "issue": 12,
+    "pages": [
+      17094,
+      17111
+    ],
+    "published": "2012-12-12",
+    "doi": "10.3390/s121217094",
+    "url": "https://www.mdpi.com/1424-8220/12/12/17094",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "tables": [
+      5,
+      6,
+      7
+    ],
+    "accessedUtc": "2026-12-28",
+    "transform": "Numeric observations transcribed from the HTML tables. Voltages stored as integer centivolts. Geometry stored in nm except length in micrometers. Published means and standard deviations retained separately."
+  },
+  "measurement": {
+    "instrument": "Agilent E4980",
+    "frequencyHz": 1000000,
+    "acRmsMv": 25,
+    "biasMinMv": 0,
+    "biasMaxMv": 40000,
+    "biasStepMv": 50,
+    "integration": "Med",
+    "process": "TSMC 0.18 μm 1P6M",
+    "widthNm": 5000,
+    "gapNm": 1930,
+    "thicknessNm": 530
+  },
+  "groups": [
+    {
+      "lengthUm": 220,
+      "centivolts": [
+        1227,
+        1232,
+        1232,
+        1247,
+        1282
+      ],
+      "reportedMeanCv": 1244,
+      "reportedStdCv": 20
+    },
+    {
+      "lengthUm": 230,
+      "centivolts": [
+        1156,
+        1171,
+        1176,
+        1227,
+        1237
+      ],
+      "reportedMeanCv": 1193,
+      "reportedStdCv": 32
+    },
+    {
+      "lengthUm": 240,
+      "centivolts": [
+        1091,
+        1141,
+        1146,
+        1151,
+        1156
+      ],
+      "reportedMeanCv": 1136,
+      "reportedStdCv": 23
+    },
+    {
+      "lengthUm": 250,
+      "centivolts": [
+        976,
+        1046,
+        1071,
+        1091,
+        1111
+      ],
+      "reportedMeanCv": 1059,
+      "reportedStdCv": 47
+    },
+    {
+      "lengthUm": 260,
+      "centivolts": [
+        976,
+        1006,
+        1016,
+        1026,
+        1056
+      ],
+      "reportedMeanCv": 1016,
+      "reportedStdCv": 26
+    },
+    {
+      "lengthUm": 270,
+      "centivolts": [
+        901,
+        911,
+        952,
+        971,
+        996
+      ],
+      "reportedMeanCv": 946,
+      "reportedStdCv": 36
+    },
+    {
+      "lengthUm": 280,
+      "centivolts": [
+        881,
+        886,
+        886,
+        916,
+        951
+      ],
+      "reportedMeanCv": 904,
+      "reportedStdCv": 27
+    },
+    {
+      "lengthUm": 290,
+      "centivolts": [
+        806,
+        861,
+        886,
+        886,
+        951
+      ],
+      "reportedMeanCv": 878,
+      "reportedStdCv": 47
+    },
+    {
+      "lengthUm": 300,
+      "centivolts": [
+        806,
+        811,
+        831,
+        856,
+        861
+      ],
+      "reportedMeanCv": 833,
+      "reportedStdCv": 22
+    }
+  ]
+}
+

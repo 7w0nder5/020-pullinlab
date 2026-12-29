@@ -1,0 +1,42 @@
+name: PullInLab checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            node: 22
+          - os: windows-latest
+            node: 24
+          - os: macos-26-intel
+            node: 24
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node tools/build.mjs
+      - run: git diff --exit-code -- docs/index.html
+      - run: node tools/check.mjs --package
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends iverilog yosys
+          python3 -B validation/hardware.py
+          python3 -B validation/rtl.py --readout --netlist out/trip_netlist.v
+          python3 -B validation/threshold.py
+          python3 -B validation/rules.py
+          python3 -B validation/cutoff_hw.py
+          python3 -B stress/prefix.py
+          node tools/population.mjs --out out/population-1024 --count 1
+          node tools/population.mjs --out out/population-2048 --resolution 2048 --count 1
+          python3 -B validation/population.py generate --out out/population-reference --count 1
+          python3 -B validation/population.py compare --normal out/population-1024 --refined out/population-2048 --reference out/population-reference --count 1

@@ -1,0 +1,55 @@
+#uart .scan-title,#uart .phase-head,#uartForm,.uart-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#uartForm,.uart-actions{align-items:end;margin:12px 0}
+#uartForm label,.uart-actions label{flex:1 1 170px;min-width:0}
+#uart label span{display:block;font-weight:600;font-size:14px}
+#uart input,#uart select,.uart-actions button:not(.dark),#uartFirst,#uartRecord button{border:1px solid #adc8c9;border-radius:7px;min-height:39px;background:white;color:var(--teal);padding:8px 11px}
+#uart input,#uart select{width:100%;font:600 15px var(--mono);margin-top:4px;color:var(--ink)}
+#uart button:hover:not(:disabled){filter:brightness(.94)}
+#uart button:disabled{opacity:.5;cursor:default}
+#uart #uartStatus{font-weight:600;color:var(--ink)}
+#uartCounts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:14px}
+#uartCounts>div{background:#eaf4f2;padding:10px 14px;border-radius:7px;color:#0b544e;font-size:14px}
+#uartCounts b{font:600 22px var(--mono);display:block;margin-top:4px}
+#uartCounts .error{background:#ffecdc;color:#8b350c}
+.uart-body{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:15px}
+.uart-scope,.uart-detail{border-radius:12px;padding:16px 18px;background:#eef5f4;min-width:0}
+.uart-scope{background:var(--dark);color:white}
+#uart .uart-scope .uart-actions button,#uartFirst{background:var(--dark);color:var(--aqua);border-color:#507282;font-size:13px}
+#uartPlot{container-type:inline-size}
+#uartPlot svg{display:block;margin:12px auto 8px}
+@container(max-width:590px){
+  #uartPlot text{font-size:24px}
+  #uartPlot circle{r:8px}
+}
+@container(max-width:355px){
+  #uartPlot text{font-size:31px}
+  #uartPlot circle{r:10px}
+  #uartPlot path[fill=none]{stroke-width:5px}
+}
+#uart .uart-scope p{color:#b9d1db;font-size:13px;margin:6px 0}
+#uartBits{font:600 14px/1.55 var(--mono)}
+#uart .uart-detail h3{margin:0;font-size:18px}
+#uart .uart-detail p,#uartFrame{color:var(--ink);font-size:14px;line-height:1.65;margin:9px 0}
+#uartMargin{font-family:var(--mono)}
+#uartFrame{border-top:1px solid #bdd0d3;padding-top:10px}
+#uartDirectory{padding:11px 14px;border:1px solid var(--line);margin-top:14px;border-radius:8px}
+#uartDirectory summary{color:var(--teal);font-weight:600}
+#uartRecord{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:6px}
+#uartRecord button{padding:6px 0;font:600 15px var(--mono)}
+#uartRecord button.bad{background:#ffd7ba;color:#752f09;border-color:#cf7f49}
+#uartRecord button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
+@media(max-width:980px){
+  .uart-body{grid-template-columns:minmax(0,1fr)}
+  #uartRecord{grid-template-columns:repeat(8,minmax(0,1fr))}
+}
+@media(max-width:650px){
+  #uartCounts{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  #uartCounts>div{padding:7px;font-size:12px}
+  #uartCounts b{font-size:16px}
+  #uartForm label,.uart-actions label{flex-basis:128px}
+  .uart-scope,.uart-detail{padding:12px}
+}
+@media(max-width:480px){
+  #uartRecord{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+

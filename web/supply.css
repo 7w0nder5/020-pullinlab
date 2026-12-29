@@ -1,0 +1,40 @@
+#supplyExamples,#supplyJump,#supplyRead{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+#supplyExamples{margin-top:14px}
+#supplyExamples button,#supplyMatrix button{border:1px solid #b3cdca;font-size:13px}
+#supplySetup{margin-bottom:14px}
+#supply .design-controls{margin-bottom:4px}
+#supply .design-controls label{min-width:min(100%,155px)}
+#supply .design-controls select{min-width:0;max-width:100%;padding:7px;font:13px var(--mono)}
+#supplyPlot svg{display:block;cursor:crosshair}
+#supplyCursor{width:100%;margin:8px 0;accent-color:var(--aqua)}
+#supplyJump{margin-top:14px}
+#supplyRead{justify-content:space-between;color:#d0e8eb;font:13px/1.6 var(--mono)}
+#supplyRead span{overflow-wrap:anywhere}
+#supplyJump button,#supplyZoom{font-size:13px;color:var(--aqua);border:1px solid #547584;padding:6px 9px}
+#supplyJump button:hover,#supplyZoom:hover{background:#153d51}
+#supplyJump button:disabled{opacity:.5;cursor:default}
+#supply .beam-card h3:first-child{margin-top:0}
+#supplyMetrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#supplyMetrics div{padding:9px 12px;background:#fff;border-radius:7px;font-size:13px}
+#supplyMetrics b{display:block;font:600 15px var(--mono);overflow-wrap:anywhere;margin-top:4px}
+#supplyEnergy{display:grid;grid-template-columns:1fr auto;gap:7px;font-size:14px;margin:10px 0}
+#supplyEnergy dd{margin:0;text-align:right;font:600 14px/1.55 var(--mono)}
+#supplyBalance{border-top:1px solid #c4d2d6;padding-top:8px;font-size:13px}
+#supplyMatrix{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;margin:12px 0}
+#supplyMatrix button{text-align:left;font-weight:400;padding:8px}
+#supplyMatrix span{display:block;margin-top:5px;font-size:12px}
+#supplyMatrix i,#supplyMatrix em{display:block;height:5px;border-radius:3px}
+#supplyMatrix i{background:#849aab40;margin-top:3px;overflow:hidden}
+#supplyMatrix .clear{background:#168c7c}
+#supplyMatrix .stop{background:#ba5634}
+#supplyMatrix [aria-pressed=true] .clear{background:var(--aqua)}
+#supplyMatrix [aria-pressed=true] .stop{background:var(--orange)}
+@media(max-width:1090px){#supplyMatrix{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){
+  #supplyMatrix{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #supply .design-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  #supply .design-controls label{min-width:0;font-size:12px}
+  #supply .design-controls select{font-size:12px;padding:5px}
+  #supplyMetrics div{padding:8px}
+  #supplyMetrics b,#supplyRead,#supplyEnergy,#supplyEnergy dd{font-size:12px}
+}

@@ -1,0 +1,132 @@
+{
+  "schema": "pullinlab-cutoff-hardware-v1",
+  "commands": {
+    "write": "python -B validation/cutoff_hw.py --write",
+    "check": "python -B validation/cutoff_hw.py"
+  },
+  "sourcesSha256": {
+    "rtl/threshold_trip.sv": "43f0ee78e8e0eb9aaa6c627f6ab6b35e8409ef8e037ac8c833d912827b61d025",
+    "rtl/threshold_reference.sv": "9c11de6532394fcef65c2dea82585edcc151ee2896188ff9e80aae7a37f70307",
+    "rtl/cutoff_controller.sv": "aceb5a61ac6cfe9f1031f186d227aba0b2f340917bf968ab111c28a5ae94ffe6",
+    "rtl/cutoff_reference.sv": "b85023a1f4a1e7fc2a346ecbb1d74f5c9bae868eb69416186da4eecf97049b04",
+    "rtl/cutoff_formal.sv": "ab8c0248d1ff94abb4c6d3599abcb6ca6c0937fa239e2098519b6dd1084fc239",
+    "rtl/cutoff_prove.ys": "61bcfd2147b359823abd59f4b9ae44dee468036adb6e795603571ece43505da9",
+    "rtl/cutoff_synth.ys": "3b0fe90aec8ff51f933d588ddafeeb050d850be305ef9c7bd57598445175e6fb",
+    "rtl/cutoff_tb.sv": "0b8b4a37bf00ea25609e9b1c0e20cf7ce4fdf7c327e68c75e5cd8912e6c9b5d4",
+    "validation/cutoff_vectors.mjs": "6de00368291f5c84f0a432166f7f795ab8de66ae431fed92a7d81523b0fb5959",
+    "validation/cutoff_hw.py": "80c1e223f666f7cd5f9f20cd9f45f70c30033f1efbecca9e86e40b645b323a63",
+    "src/cutoff.mjs": "23d842aa9c01214a9ebb17469ef31ccdfe65fa09aaa511e17b602c2e795284a1",
+    "validation/cutoff.json": "3d77c48021245ac72612b62e2a423a8eae866e303891bb9aed9ee8ec0ad4b121"
+  },
+  "coverage": {
+    "cycles": 8461,
+    "validInputs": 292,
+    "directedCycles": 383,
+    "realCycles": 8078,
+    "delays": [
+      0,
+      1,
+      32,
+      64,
+      256
+    ],
+    "realCases": [
+      {
+        "label": "inertia-delay-0",
+        "threshold": 1504,
+        "n": 1,
+        "delay": 0,
+        "phase": 3,
+        "outcome": "averted",
+        "alarmTick": 323,
+        "cutTick": 323,
+        "observationTicks": 372
+      },
+      {
+        "label": "inertia-delay-32",
+        "threshold": 1504,
+        "n": 1,
+        "delay": 32,
+        "phase": 3,
+        "outcome": "coastHit",
+        "alarmTick": 323,
+        "cutTick": 355,
+        "observationTicks": 372
+      },
+      {
+        "label": "inertia-delay-64",
+        "threshold": 1504,
+        "n": 1,
+        "delay": 64,
+        "phase": 3,
+        "outcome": "lateCommand",
+        "alarmTick": 323,
+        "cutTick": null,
+        "observationTicks": 372
+      },
+      {
+        "label": "missed-trip",
+        "threshold": 1504,
+        "n": 4,
+        "delay": 32,
+        "phase": 17,
+        "outcome": "noAlarm",
+        "alarmTick": null,
+        "cutTick": null,
+        "observationTicks": 433
+      },
+      {
+        "label": "quiet-no-stop",
+        "threshold": 1504,
+        "n": 1,
+        "delay": 32,
+        "phase": 0,
+        "outcome": "quiet",
+        "alarmTick": null,
+        "cutTick": null,
+        "observationTicks": 6145
+      },
+      {
+        "label": "long-delay",
+        "threshold": 1504,
+        "n": 1,
+        "delay": 256,
+        "phase": 3,
+        "outcome": "lateCommand",
+        "alarmTick": 323,
+        "cutTick": null,
+        "observationTicks": 372
+      }
+    ]
+  },
+  "functionalResults": {
+    "rtl": {
+      "cycles": 8461,
+      "validInputs": 292,
+      "mismatches": 0
+    },
+    "genericNetlist": {
+      "cycles": 8461,
+      "validInputs": 292,
+      "mismatches": 0
+    },
+    "formalProofs": 2,
+    "mismatches": 0,
+    "vectorsSha256": "61d9d5a6e752d96756e4b901496315ac202adb8c81a6a772a957f20a9dc3d4ed"
+  },
+  "runMetadata": {
+    "generatedAtUtc": "2026-12-28T15:19:26.370894Z",
+    "runtimeSeconds": 3.5973922000048333,
+    "tools": {
+      "python": "3.14.2",
+      "yosys": "Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+      "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)"
+    },
+    "netlistSha256": "c3ea1678d5abfe154747bd0e1952341a6630acf5e412da37d97a260717522b1d"
+  },
+  "limitations": [
+    "The controller proof uses synchronous two-state semantics and does not cover metastability or clock-domain crossings.",
+    "Real vectors come from simulated PullInLab motion and readout; no measured MEMS, ADC, switch or board data are included.",
+    "The hardware asserts an ideal digital cut command; switch transition, residual charge, contact, routing, timing, power and physical-board behavior are outside this check."
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "source": "06358b147d16270b21d644fdef5e57d6e24ef788bbf4e4a98fbd0978da861097",
+  "records": "ea8eed2d3169b9143e8d79b5bd6a277fa4abb4cd7dc86e66bc2d8a53d7c2c0c7",
+  "kernelChecks": 96003,
+  "entries": 348000,
+  "tableSha256": "7a67e6d84d45190567ce68c1b31b09aef07056765714a7702b9da963ccbfa98b",
+  "results": [
+    {
+      "speed": 0,
+      "cell": 100,
+      "substeps": 1,
+      "tracker": {
+        "total": 94734,
+        "nonempty": [
+          74509,
+          21142,
+          17226
+        ],
+        "components": [
+          74509,
+          21142,
+          17226
+        ],
+        "sha256": "a41412bda0a1230ab6d917c5a636d7da480a42c6fe1061331140f57487dce872"
+      }
+    },
+    {
+      "speed": 300,
+      "cell": 100,
+      "substeps": 2,
+      "tracker": {
+        "total": 94734,
+        "nonempty": [
+          81796,
+          39985,
+          27558
+        ],
+        "components": [
+          81796,
+          39985,
+          27558
+        ],
+        "sha256": "01c0214907247759e9988d1467730ce3396932f0991c53ec72589c3285b7a34c"
+      }
+    },
+    {
+      "speed": 500,
+      "cell": 100,
+      "substeps": 2,
+      "tracker": {
+        "total": 94734,
+        "nonempty": [
+          84328,
+          63076,
+          61992
+        ],
+        "components": [
+          84328,
+          63076,
+          61992
+        ],
+        "sha256": "a667d61ef0ece2fb9f4ba2d4a38fc8d894cfa1ac4b7acc8c31322146f01f2e66"
+      }
+    },
+    {
+      "speed": 16000,
+      "cell": 100,
+      "substeps": 4,
+      "tracker": {
+        "total": 94734,
+        "nonempty": [
+          94734,
+          94734,
+          94734
+        ],
+        "components": [
+          94941,
+          94941,
+          94740
+        ],
+        "sha256": "f8221d5baa74750b6e08205c1b2596b1bbabdb691ba2c8ca9daa477a2f51f196"
+      }
+    },
+    {
+      "speed": 100,
+      "cell": 800,
+      "substeps": 1,
+      "tracker": null
+    },
+    {
+      "speed": 400,
+      "cell": 400,
+      "substeps": 4,
+      "tracker": null
+    },
+    {
+      "speed": 2000,
+      "cell": 200,
+      "substeps": 1,
+      "tracker": null
+    },
+    {
+      "speed": 800,
+      "cell": 50,
+      "substeps": 2,
+      "tracker": null
+    },
+    {
+      "speed": 500,
+      "cell": 25,
+      "substeps": 4,
+      "tracker": null
+    }
+  ]
+}

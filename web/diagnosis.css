@@ -1,0 +1,39 @@
+#diagnosisLab button:not(.dark),#diagnosisCode{border:1px solid #afc9ca}
+#diagnosisLab .beam-body{margin:14px 0}
+#diagnosisLab .meter-sliders{grid-template-columns:auto minmax(0,1fr) auto}
+#diagnosisLab .meter-sliders input{min-width:60px}
+#diagnosisGraph{cursor:crosshair;max-width:640px;margin:4px auto}
+#diagnosisGraph svg{display:block;width:100%}
+#diagnosisGraph text{font:18px var(--mono)}
+#diagnosisLegend{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;font-size:13px;color:#e1f3f6;margin:12px 0}
+#diagnosisLegend i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}
+#diagnosisBits{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:5px;margin:10px 0}
+#diagnosisBits button{background:#24475c;color:#fff;font:600 14px var(--mono);padding:6px 0}
+#diagnosisLab #diagnosisBits button{border:0;border-bottom:4px solid}
+#diagnosisBits button[aria-pressed=true]{background:#e1f7ff;color:#092536}
+#diagnosisCurrent{font:600 14px/1.55 var(--mono);color:var(--aqua)}
+#diagnosisAlarm{margin:0;font-size:18px}
+#diagnosisDelay{font:14px var(--mono);color:#82390c}
+#diagnosisAssumptions{margin:14px 0}
+#diagnosisAssumptions div{display:grid;grid-template-columns:1.5fr 1fr 1fr;font-size:14px;align-items:center;border-bottom:1px solid #bfd3d7;padding:10px 0}
+#diagnosisAssumptions span{text-align:right}
+#diagnosisAssumptions div+div span{font:600 16px var(--mono)}
+#diagnosisExplanation,#diagnosisDetail{font-size:14px;line-height:1.7}
+#diagnosisForm{font-size:14px}
+#diagnosisCode{font:16px var(--mono);padding:5px;min-height:36px;width:8ch;border-radius:6px;color:inherit}
+#diagnosisLab .diagnosis-repair-head{margin-top:18px}
+#diagnosisLab .diagnosis-repair-head h3{margin:0}
+#diagnosisCount{font-size:14px}
+#diagnosisOptions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+#diagnosisOptions button{font:600 13px var(--mono);padding:8px}
+#diagnosisOptions button[aria-pressed=true]{background:#00635f;color:white}
+@media(max-width:600px){
+  #diagnosisBits{grid-template-columns:repeat(7,minmax(0,1fr))}
+  #diagnosisGraph text{font-size:23px}
+  #diagnosisAssumptions div{font-size:13px}
+  #diagnosisLegend{display:grid;grid-template-columns:1fr 1fr;gap:5px;font-size:12px}
+}
+#diagnosisLab #diagnosisProof{font-size:14px;font-weight:600;background:#d0ebe1;color:#005345;border-radius:6px;padding:9px 12px;line-height:1.55;margin-bottom:0}
+#diagnosisProof:empty{display:none}
+#diagnosisGraph{container-type:inline-size}
+@container(max-width:360px){#diagnosisGraph text{font-size:25px;letter-spacing:-1px}}

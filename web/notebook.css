@@ -1,0 +1,33 @@
+#notebook{width:min(880px,94vw);max-height:91vh;padding:26px}
+#notebook p{line-height:1.55;margin:8px 0 12px}
+#notebook button:focus-visible{outline:3px solid #af5100;outline-offset:2px}
+#notebook button:disabled{opacity:.5;cursor:default}
+.book-row,.book-track{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.book-track{background:#e3f3ef;border-radius:10px;padding:14px;gap:12px;color:#005852}
+.book-track label{font-weight:650;font-size:14px}
+.book-track progress{min-width:90px;max-width:100%;flex:1;height:14px;accent-color:#00766b}
+.book-row button,#bookInProject{border:1px solid #b7cecc}
+#bookFilters{margin-top:15px}
+#bookFilters button{padding:6px 10px;font-size:13px}
+#bookFilters button[aria-pressed=true]{background:#00655e;color:white;border-color:#00655e}
+#bookList{display:grid;gap:5px;max-height:39vh;overflow-y:auto;overscroll-behavior:contain;padding:6px 5px;margin:8px -5px 12px;font-size:14px;line-height:1.45;color:#47636b}
+#bookList button{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(100px,auto) 96px;gap:8px;align-items:center;justify-items:start;color:#183b47;font-size:14px;text-align:left;padding:10px;border-radius:7px;background:#f0f5f6;border:1px solid transparent;overflow-wrap:anywhere}
+#bookList button:hover{border-color:#00766b;background:#e9f7f4}
+#bookList b{color:#00605a;font:600 14px var(--mono)}
+#bookList em{font-style:normal;font-size:12px;border-radius:5px;padding:4px 7px;background:#dfeaed;color:#314e57;justify-self:end}
+#bookList [data-result=matched] em{color:#00584e;background:#c8ede3}
+#bookList [data-result=different] em{color:#733609;background:#ffdfbf}
+.book-value{font:600 13px/1.4 var(--mono);justify-self:end;max-width:200px}
+#notebook #bookStatus:empty{display:none}
+#notebook #bookStatus{padding:8px 12px;border-left:3px solid #00655e;background:#e9f7f4;color:#124a46}
+@media(max-width:690px){
+ #notebook{padding:16px}
+ #bookList button{grid-template-columns:1fr auto}
+ #bookList button>span:not(.book-value){grid-column:1/-1;grid-row:2}
+ #bookList em{grid-row:1;grid-column:2}
+ .book-value{grid-column:1/-1;justify-self:start;max-width:100%}
+ .book-row button,.book-track button{font-size:13px;padding:7px 8px}
+ #bookFilters{gap:4px}
+ #bookFilters button{font-size:12px;padding:6px}
+ .book-track{padding:10px}
+}

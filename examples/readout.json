@@ -1,0 +1,18 @@
+{
+  "config": {
+    "voltagePct": 96,
+    "dampingMilli": 25,
+    "riseCycles": 4,
+    "gapUm": 2,
+    "areaUm2": 10000,
+    "springNpm": 1,
+    "frequencyKHz": 100,
+    "holdSamples": 4
+  },
+  "front": {
+    "parasiticPct": 25,
+    "bandwidthRatio": 1
+  },
+  "drive": "step",
+  "phase": 10
+}

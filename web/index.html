@@ -23,7 +23,40 @@
     </nav>
   </div>
 </header>
-<main class="wrap">
+<div class="shelf">
+  <div class="wrap">
+    <button id="directoryButton" aria-haspopup="dialog"><span aria-hidden="true">☰</span> <span data-t="directory"></span></button>
+    <button id="singleToggle" aria-pressed="false" data-t="singleMode"></button>
+    <nav id="chapters"></nav>
+    <nav id="singleNav" hidden>
+      <button id="sectionBack" aria-keyshortcuts="Shift+PageUp">←</button>
+      <span id="sectionIndex" aria-live="polite"></span>
+      <button id="sectionNext" aria-keyshortcuts="Shift+PageDown">→</button>
+    </nav>
+    <button id="pin" data-t="pin"></button>
+    <button id="projectButton" aria-haspopup="dialog"><span data-t="project"></span> <span id="pinCount"></span></button>
+  </div>
+</div>
+<main class="wrap" id="experiment">
+  <div id="lessonBox" hidden aria-labelledby="lessonQuestion" role="region">
+    <div class="lesson-prompt">
+      <span id="lessonTag"></span>
+      <h2 id="lessonQuestion"></h2>
+      <div class="lesson-actions">
+        <label for="lessonGuess" id="lessonLabel"></label>
+        <input id="lessonGuess" type="number" step="any" inputmode="decimal" autocomplete="off">
+        <span id="lessonUnit"></span>
+        <button id="lessonCheck" data-t="lessonCheck"></button>
+        <button id="lessonReturn" data-t="lessonReturn"></button>
+        <button id="lessonReset" data-t="lessonReset"></button>
+        <button id="lessonAdvance" data-t="lessonAdvance"></button>
+        <button id="bookInLesson" aria-haspopup="dialog"></button>
+        <button id="lessonUndo" data-t="lessonUndo"></button>
+        <button id="lessonExit" data-t="lessonExit"></button>
+      </div>
+    </div>
+    <div id="lessonAnswer" role="status"></div>
+  </div>
   <div class="title">
     <div><div class="eyebrow" data-t="type"></div><h1 data-t="title"></h1></div>
     <div class="cases" id="presets" role="group"></div>
@@ -63,7 +96,7 @@
       <p id="feedback" role="status"></p>
     </aside>
   </div>
-  <section class="scan">
+  <section class="scan" id="sweep">
     <div class="scan-title"><div><div class="eyebrow">02 / 186 <span data-t="runs"></span></div><h2 data-t="sweep"></h2></div>
       <button id="scanExport" data-t="table"></button></div>
     <p data-t="gridNote"></p>
@@ -79,16 +112,2121 @@
       <div class="inspect"><h3 id="hold"></h3><div id="rates"></div><p id="tradeDetail"></p><div id="replay"></div></div>
     </div>
   </section>
-  <footer><span>PullInLab　/　0.1.0</span><span data-t="foot"></span></footer>
+  <section class="scan" id="phaseLab" aria-labelledby="phaseTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="phaseLabel"></div><h2 id="phaseTitle" data-t="phaseTitle"></h2></div>
+      <button class="dark" id="phaseExport" data-t="phaseFile"></button>
+    </div>
+    <p data-t="phaseIntro"></p>
+    <div class="phase-toolbar">
+      <div id="phaseDrive" role="group"></div>
+      <span id="phaseSetup"></span>
+      <button id="phaseExample" data-t="phaseExample"></button>
+      <button id="phaseClear" data-t="phaseClear"></button>
+    </div>
+    <div class="phase-layout">
+      <div class="phase-scope">
+        <div class="phase-head"><b id="phaseVerdict"></b><span id="phaseLead"></span></div>
+        <div id="phasePlot" role="img"></div>
+        <div class="phase-key"><span data-t="filtered"></span><span data-t="idealCode"></span><span data-t="tripCode"></span></div>
+      </div>
+      <div class="phase-controls">
+        <label for="phaseHold"><span data-t="phaseHold"></span><output for="phaseHold" id="holdValue"></output></label>
+        <input id="phaseHold" type="range" min="1" max="16" step="1">
+        <label for="phaseIndex"><span data-t="phaseIndex"></span><output for="phaseIndex" id="phaseValue"></output></label>
+        <input id="phaseIndex" type="range" min="0" max="31" step="1" value="0">
+        <label for="parasiticPct"><span data-t="parasitic"></span><output for="parasiticPct" id="cpValue"></output></label>
+        <input id="parasiticPct" type="range" min="0" max="200" step="1" value="0">
+        <label for="bandwidthRatio"><span data-t="bandwidth"></span><output for="bandwidthRatio" id="bandValue"></output></label>
+        <select id="bandwidthRatio"></select>
+      </div>
+    </div>
+    <div class="phase-head"><h3 data-t="phaseMap"></h3><span id="phaseScore"></span></div>
+    <div id="phaseCells" role="group" aria-labelledby="phaseTitle"></div>
+    <p id="phaseNote" role="status"></p>
+    <div id="witness" hidden>
+      <div class="phase-head"><h3 id="witnessHeading"></h3><button id="swapPhase"></button></div>
+      <div id="clockPair"></div>
+      <p id="clockDetail"></p>
+    </div>
+    <div class="phase-tools"><button id="phaseClocks" data-t="phaseClocks"></button><button id="phaseSave" data-t="phaseSave"></button><button id="phaseLoad" data-t="open"></button><span id="phaseMessage" role="status"></span></div>
+  </section>
+  <section class="scan" id="flips">
+    <div class="scan-title"><div><div class="eyebrow" data-t="flipLabel"></div><h2 data-t="flipTitle"></h2></div><button id="flipExport" data-t="flipFile"></button></div>
+    <p data-t="flipIntro"></p>
+    <div id="flipStats"></div>
+    <div id="flipRows"></div>
+  </section>
+  <section class="scan" id="paired" aria-labelledby="pairTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="pairLabel"></div><h2 id="pairTitle" data-t="pairTitle"></h2></div>
+      <button id="pairExport" class="dark" data-t="pairExport"></button>
+    </div>
+    <p data-t="pairIntro"></p>
+    <div class="pair-options">
+      <label for="pairHold" data-t="phaseHold"></label>
+      <input type="range" id="pairHold" min="1" max="16" step="1">
+      <output id="pairN" for="pairHold"></output>
+      <span id="pairTotals"></span>
+    </div>
+    <div id="pairProfiles"></div>
+    <div class="pair-inspect">
+      <h3 id="pairHeading"></h3>
+      <div class="pair-options">
+        <label for="pairFilter" data-t="pairFilter"></label>
+        <select id="pairFilter"></select>
+        <button id="pairBack" data-t="pairBack"></button>
+        <output id="pairIndex" aria-live="polite"></output>
+        <button id="pairNext" data-t="pairNext"></button>
+      </div>
+      <div id="pairTrace"></div>
+      <div id="pairReplay"></div>
+    </div>
+    <p data-t="pairBoundary"></p>
+  </section>
+  <section class="scan" id="design" aria-labelledby="designTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="designLabel"></div><h2 id="designTitle" data-t="designTitle"></h2></div>
+      <button class="dark" id="designExport" data-t="designExport"></button>
+    </div>
+    <p data-t="designIntro"></p>
+    <div class="design-controls">
+      <label><span data-t="designFront"></span><select id="designFront"></select></label>
+      <label><span data-t="designLead"></span><select id="designLead"></select></label>
+      <label><span data-t="designCap"></span> <output id="capValue" for="designCap"></output>
+        <input type="range" id="designCap" min="0" max="100" step="1"></label>
+      <button id="designAuto" data-t="designAuto"></button>
+    </div>
+    <div class="design-body">
+      <div class="design-map">
+        <div id="designLegend"></div>
+        <div id="designMap" role="grid"></div>
+        <div id="designAxis"></div>
+        <div class="design-sliders">
+          <label><span data-t="designCode"></span> <output for="designCode" id="designCodeValue"></output>
+            <input id="designCode" type="range" min="1152" max="2176" step="32"></label>
+          <label>N <output for="designHold" id="designHoldValue"></output>
+            <input id="designHold" type="range" min="1" max="16"></label>
+        </div>
+      </div>
+      <div class="design-results">
+        <h3 id="designChoice"></h3>
+        <p id="designRank"></p>
+        <div id="designTable"></div>
+        <p id="designNote" role="status"></p>
+      </div>
+    </div>
+    <div class="design-proof">
+      <button id="designExample" data-t="designExample"></button>
+      <p id="designProbe"></p>
+    </div>
+    <p data-t="designBoundary"></p>
+  </section>
+  <section class="scan" id="noise" aria-labelledby="noiseTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="noiseLabel"></div><h2 id="noiseTitle" data-t="noiseTitle"></h2></div>
+      <button class="dark" id="noiseExport" data-t="noiseExport"></button>
+    </div>
+    <p data-t="noiseIntro"></p>
+    <div class="design-controls">
+      <label><span data-t="noiseRule"></span><select id="noiseRule"></select></label>
+      <label><span data-t="noiseAmp"></span><select id="noiseAmp"></select></label>
+      <button id="noiseExample" data-t="noiseExample"></button>
+    </div>
+    <div class="design-body">
+      <div class="design-map">
+        <strong id="noiseSetup"></strong>
+        <div id="noisePlot" role="img"></div>
+        <div id="noiseKey"></div>
+        <label class="noise-clock"><span data-t="noiseCursor"></span><output id="noiseCount" for="noiseClock"></output></label>
+        <input id="noiseClock" type="range" min="0" step="1">
+        <div id="noisePoint"></div>
+      </div>
+      <div class="design-results">
+        <h3 id="noiseOutcome"></h3>
+        <div id="noiseRates"></div>
+        <p id="noiseBounds"></p>
+        <h3 data-t="noiseHoldout"></h3>
+        <div id="noiseSummary"></div>
+      </div>
+    </div>
+    <p data-t="noiseBoundary"></p>
+  </section>
+  <section class="scan" id="cutoff" aria-labelledby="cutTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="cutLabel"></div><h2 id="cutTitle" data-t="cutTitle"></h2></div>
+      <button class="dark" id="cutExport" data-t="cutExport"></button>
+    </div>
+    <p data-t="cutIntro"></p>
+    <div class="design-controls">
+      <label><span data-t="noiseRule"></span><select id="cutRule"></select></label>
+      <label><span data-t="cutDelay"></span><select id="cutDelay"></select></label>
+      <button id="cutExample" data-t="cutExample"></button>
+    </div>
+    <div class="design-body">
+      <div class="design-map">
+        <div class="phase-head"><strong id="cutSetup"></strong><button id="cutZoom"></button></div>
+        <div id="cutPlot" role="img"></div>
+        <div id="cutLegend"></div>
+      </div>
+      <div class="design-results">
+        <h3 id="cutOutcome" role="status"></h3>
+        <dl id="cutEvents"></dl>
+        <p id="cutExplanation"></p>
+      </div>
+    </div>
+    <h3 data-t="cutGroup"></h3>
+    <p data-t="cutCompare"></p>
+    <div id="cutBars" role="group"></div>
+    <div id="cutStats"></div>
+    <p data-t="cutLimits"></p>
+  </section>
+  <section class="scan" id="discharge" aria-labelledby="rcTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="rcLabel"></div><h2 id="rcTitle" data-t="rcTitle"></h2></div>
+      <button id="rcExport" class="dark" data-t="rcExport"></button>
+    </div>
+    <p data-t="rcIntro"></p>
+    <div class="design-controls">
+      <label><span data-t="rcTime"></span><select id="rcTicks"></select></label>
+      <label><span data-t="rcShunt"></span><select id="rcShunt"></select></label>
+      <button id="rcExample" data-t="rcExample"></button>
+      <button id="rcBack" data-t="rcBack"></button>
+    </div>
+    <p id="rcSetup"></p>
+    <p id="rcEmpty" role="status"></p>
+    <div id="rcLive">
+      <div class="design-body">
+        <div class="design-map">
+          <div class="phase-head"><strong id="rcOutcome" role="status"></strong><button id="rcZoom"></button></div>
+          <div id="rcScope" role="img"></div>
+          <input id="rcCursor" type="range" min="0" step="1">
+          <div id="rcReadings"></div>
+        </div>
+        <div class="design-results">
+          <h3 data-t="rcLedger"></h3>
+          <div id="rcBalance"></div>
+          <dl id="rcEnergy"></dl>
+          <p id="rcResidual"></p>
+        </div>
+      </div>
+      <p id="rcResult"></p>
+    </div>
+    <h3 data-t="rcGroup"></h3>
+    <p data-t="rcStudy"></p>
+    <div id="rcTable"></div>
+    <div class="phase-head"><p id="rcDetail"></p><button id="rcReplay" data-t="rcReplay"></button></div>
+    <p data-t="rcLimit"></p>
+  </section>
+  <section class="scan" id="comparison" aria-labelledby="cmpTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="cmpLabel"></div><h2 id="cmpTitle" data-t="cmpTitle"></h2></div>
+      <button class="dark" id="cmpExport" data-t="cmpExport"></button>
+    </div>
+    <p data-t="cmpIntro"></p>
+    <div class="design-controls">
+      <form id="cmpForm"><label for="cmpId" data-t="cmpId"></label>
+        <div><input id="cmpId" inputmode="numeric" type="text" aria-describedby="cmpStatus" required><button data-t="cmpLoad"></button></div>
+      </form>
+      <button id="cmpFast" data-t="cmpFast"></button><button id="cmpSlow" data-t="cmpSlow"></button>
+    </div>
+    <p id="cmpStatus" role="status"></p>
+    <strong id="cmpSetup"></strong>
+    <div class="design-controls">
+      <label><span data-t="cmpA"></span><select id="cmpLeft"></select></label>
+      <label><span data-t="cmpB"></span><select id="cmpRight"></select></label>
+      <label><span data-t="cutDelay"></span><select id="cmpDelay"></select></label>
+      <label><span data-t="rcTime"></span><select id="cmpLoadTime"></select></label>
+    </div>
+    <div id="cmpSummary"></div>
+    <div id="cmpPhases" role="group"></div>
+    <div class="design-body">
+      <div class="design-map">
+        <div class="phase-head"><strong id="cmpTrace"></strong><button id="cmpZoom"></button></div>
+        <div id="cmpPlot" role="img"></div>
+        <input type="range" min="0" step="1" id="cmpCursor">
+        <div id="cmpClock"></div>
+      </div>
+      <div class="design-results">
+        <h3 id="cmpOutcome" role="status"></h3>
+        <div id="cmpTable"></div>
+        <div id="cmpReplay"></div>
+      </div>
+    </div>
+    <p id="cmpReason"></p>
+    <p data-t="cmpLimits"></p>
+    <button id="cmpCheck" class="dark" data-t="cmpCheck"></button>
+  </section>
+  <section class="scan" id="sensitivity" aria-labelledby="senseTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="senseTag"></div><h2 id="senseTitle" data-t="senseTitle"></h2></div>
+      <button class="dark" id="senseExport" data-t="senseExport"></button>
+    </div>
+    <p data-t="senseIntro"></p>
+    <div class="design-controls">
+      <label><span data-t="sensePolicy"></span><select id="senseSide"><option value="left"></option><option value="right"></option></select></label>
+      <button id="senseRemove" data-t="senseRemove"></button>
+      <button id="senseAdd" data-t="senseAdd"></button>
+      <button id="senseNeither" data-t="senseNeither"></button>
+      <button id="senseBack" data-t="senseBack"></button>
+    </div>
+    <strong id="senseSetup"></strong>
+    <p id="senseSummary"></p>
+    <div class="design-body">
+      <div class="design-map">
+        <div class="phase-head"><strong data-t="senseTrace"></strong><button id="senseAuto" data-t="senseAuto"></button></div>
+        <div id="senseMap" role="group"></div>
+        <div id="senseKey"></div>
+      </div>
+      <div class="design-results">
+        <h3 id="senseOutcome" role="status"></h3>
+        <p id="senseDelta"></p>
+        <div id="senseTable"></div>
+      </div>
+    </div>
+    <p id="senseVerdict"></p>
+    <p data-t="senseScope"></p>
+  </section>
+  <section class="scan" id="atlas" aria-labelledby="atlasTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="atlasTag"></div><h2 id="atlasTitle" data-t="atlasTitle"></h2></div>
+      <button class="dark" id="atlasExport" data-t="atlasExport" disabled></button>
+    </div>
+    <p data-t="atlasIntro"></p>
+    <div id="atlasTools">
+      <label><span data-t="cmpA"></span><select id="atlasA"></select></label>
+      <label><span data-t="cmpB"></span><select id="atlasB"></select></label>
+      <label><span data-t="atlasPhase"></span><select id="atlasPhase"></select></label>
+      <button id="atlasReset" data-t="atlasReset"></button>
+      <button id="atlasFast" data-t="atlasFast"></button>
+      <button id="atlasSlow" data-t="atlasSlow"></button>
+    </div>
+    <details id="atlasFilters">
+      <summary id="atlasBounds"></summary>
+      <div id="atlasRanges"></div>
+    </details>
+    <p id="atlasStatus" role="status"></p>
+    <div id="atlasOutput" hidden>
+      <div class="atlas-body">
+        <div class="atlas-matrix">
+          <h3 data-t="atlasNet"></h3>
+          <p data-t="atlasAxes"></p>
+          <div id="atlasCells" role="group"></div>
+        </div>
+        <div class="atlas-readings">
+          <h3 id="atlasCondition"></h3>
+          <div id="atlasCounts"></div>
+          <div id="atlasReplay"></div>
+          <p id="atlasExplain"></p>
+        </div>
+      </div>
+      <div class="atlas-chart-head">
+        <h3 id="atlasBy" data-t="atlasBy"></h3>
+        <select id="atlasAxis" aria-labelledby="atlasBy">
+          <option value="rise" data-t="atlasRise"></option>
+          <option value="voltage" data-t="atlasVoltage"></option>
+          <option value="damping" data-t="atlasDamping"></option>
+        </select>
+        <button id="atlasPrevious" data-t="atlasPrevious"></button>
+        <button id="atlasNext" data-t="atlasNext"></button>
+        <span id="atlasLegend"></span>
+      </div>
+      <div id="atlasChart" role="group"></div>
+      <div id="atlasBin"></div>
+    </div>
+    <p data-t="atlasScope"></p>
+  </section>
+  <section class="scan" id="uart" aria-labelledby="uartTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="uartTag"></div><h2 id="uartTitle" data-t="uartTitle"></h2></div>
+      <button id="uartExport" class="dark" data-t="uartExport" disabled></button>
+    </div>
+    <p data-t="uartIntro"></p>
+    <div class="uart-actions">
+      <button id="uartMatched" data-t="uartMatched"></button>
+      <button id="uartLimit" data-t="uartLimit"></button>
+      <button id="uartLate" data-t="uartLate"></button>
+      <button id="uartEarly" data-t="uartEarly"></button>
+      <button id="uartData" data-t="uartData"></button>
+    </div>
+    <p id="uartStatus" role="status"></p>
+    <div id="uartOutput" hidden>
+      <form id="uartForm">
+        <label><span data-t="uartPpm"></span><input id="uartPpm" type="number" min="-100000" max="100000" step="1" required></label>
+        <label><span data-t="uartPhase"></span><select id="uartPhase"></select></label>
+        <label><span data-t="uartByte"></span><input id="uartByte" type="number" min="0" max="81927" step="1" required></label>
+        <button id="uartGo" class="dark" data-t="uartGo"></button>
+      </form>
+      <div id="uartCounts"></div>
+      <div class="uart-body">
+        <div class="uart-scope">
+          <div class="phase-head"><strong id="uartReadout"></strong><button id="uartFirst" data-t="uartFirst"></button></div>
+          <div id="uartPlot" role="img"></div>
+          <div id="uartBits"></div>
+          <p data-t="uartScale"></p>
+          <div class="uart-actions">
+            <button id="uartPrev" data-t="uartPrev"></button>
+            <button id="uartNext" data-t="uartNext"></button>
+            <button id="uartNextError" data-t="uartNextError"></button>
+          </div>
+        </div>
+        <div class="uart-detail">
+          <h3 id="uartVerdict" role="status"></h3>
+          <p id="uartWhy"></p>
+          <p id="uartMargin"></p>
+          <div id="uartFrame"></div>
+          <button id="uartReplay" class="dark" data-t="uartReplay"></button>
+        </div>
+      </div>
+      <details id="uartDirectory">
+        <summary data-t="uartChoose"></summary>
+        <div class="uart-actions">
+          <label><span data-t="cmpId"></span><select id="uartCase"></select></label>
+          <label><span data-t="atlasPhase"></span><select id="uartOffset"></select></label>
+          <label><span data-t="uartRule"></span><select id="uartRule"></select></label>
+          <label><span data-t="cutDelay"></span><select id="uartDelay"></select></label>
+          <button class="dark" id="uartFind" data-t="uartFind"></button>
+        </div>
+        <div id="uartRecord" role="group"></div>
+      </details>
+    </div>
+    <p data-t="uartScope"></p>
+    <button class="dark" id="uartLink" data-t="uartLink" disabled></button>
+  </section>
+  <section class="scan beam-lab" id="beam" aria-labelledby="beamTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="beamTag"></div><h2 id="beamTitle" data-t="beamTitle"></h2></div>
+      <button id="beamExport" class="dark" data-t="beamExport"></button>
+    </div>
+    <p data-t="beamIntro"></p>
+    <div id="beamModels" role="group"></div>
+    <div class="beam-body">
+      <div class="beam-panel">
+        <div class="phase-head"><strong data-t="beamPlotTitle"></strong><span data-t="beamLegend"></span></div>
+        <div id="beamPlot" role="img"></div>
+        <div id="beamLengths" role="group"></div>
+      </div>
+      <div class="beam-card">
+        <h3 id="beamSelection" role="status"></h3>
+        <p id="beamObservations"></p>
+        <div id="beamValues"></div>
+        <p id="beamMaterial"></p>
+        <p id="beamRounding"></p>
+      </div>
+    </div>
+    <p id="beamExplain"></p>
+    <button id="beamContinue" class="dark" data-t="beamContinue"></button>
+    <p class="beam-source"><span data-t="beamSource"></span> Chuang, Hu &amp; Chang (2012) · <a href="https://www.mdpi.com/1424-8220/12/12/17094" target="_blank" rel="noopener noreferrer">Sensors 12, 17094–17111</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a></p>
+  </section>
+  <section class="scan beam-lab" id="repeats" aria-labelledby="repeatTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="repeatTag"></div><h2 id="repeatTitle" data-t="repeatTitle"></h2></div>
+      <button id="repeatExport" class="dark" data-t="repeatExport"></button>
+    </div>
+    <p data-t="repeatIntro"></p>
+    <form id="repeatForm">
+      <label for="repeatId" data-t="repeatId"></label>
+      <input id="repeatId" type="number" min="0" max="1953124" step="1" required>
+      <button class="dark" data-t="repeatGo"></button>
+      <button type="button" id="repeatMin" data-t="repeatMin"></button>
+      <button type="button" id="repeatMax" data-t="repeatMax"></button>
+      <button type="button" id="repeatBad" data-t="repeatBad"></button>
+    </form>
+    <div class="beam-body">
+      <div class="beam-panel">
+        <div class="phase-head"><strong data-t="repeatPlotTitle"></strong><span>GPa</span></div>
+        <div id="repeatHist" role="group"></div>
+        <div id="repeatTicks"></div>
+        <p id="repeatBin"></p>
+      </div>
+      <div class="beam-card">
+        <h3 id="repeatSummary" role="status"></h3>
+        <p id="repeatVerdict"></p>
+        <p id="repeatBoundary"></p>
+        <p id="repeatStats"></p>
+      </div>
+    </div>
+    <div class="repeat-change">
+      <p id="repeatAlternatives"></p>
+      <button id="repeatFlip" class="dark"></button>
+    </div>
+    <h3 data-t="repeatPick"></h3>
+    <div id="repeatChoices"></div>
+    <p data-t="repeatScope"></p>
+  </section>
+  <section class="scan beam-lab" id="flex" aria-labelledby="flexTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="flexTag"></div><h2 id="flexTitle" data-t="flexTitle"></h2></div>
+      <button id="flexExport" class="dark" data-t="flexExport"></button>
+    </div>
+    <p data-t="flexIntro"></p>
+    <div class="flex-settings">
+      <label><span data-t="flexModel"></span> <select id="flexModel">
+        <option value="stress" data-t="flexLinear"></option>
+        <option value="stretch" data-t="flexStretch"></option>
+      </select></label>
+      <label><span data-t="flexLength"></span> <select id="flexLength"></select></label>
+      <span id="flexMaterial"></span>
+    </div>
+    <div id="flexOrders" role="group"></div>
+    <div class="flex-graphics">
+      <div class="beam-panel">
+        <div class="phase-head"><strong data-t="flexBranch"></strong><span data-t="flexLegend"></span></div>
+        <div id="flexChart" role="img"></div>
+      </div>
+      <div class="beam-panel">
+        <div class="phase-head"><strong data-t="flexShape"></strong><span data-t="flexShapeLegend"></span></div>
+        <div id="flexDeformed" role="img"></div>
+      </div>
+    </div>
+    <div class="flex-settings flex-play">
+      <button id="flexBefore" data-t="flexBefore"></button>
+      <button id="flexPeak" data-t="flexPeak"></button>
+      <button id="flexAfter" data-t="flexAfter"></button>
+      <label for="flexCursor" data-t="flexCursor"></label>
+      <input id="flexCursor" type="range" min="0" max="65" step="1">
+      <output id="flexPercent" for="flexCursor"></output>
+    </div>
+    <div class="flex-info">
+      <div><h3 id="flexStatus" role="status"></h3><p id="flexMargins"></p><p id="flexMeaning"></p></div>
+      <div><h3 data-t="flexCompare"></h3><p id="flexAgreement"></p><p id="flexConvergence"></p></div>
+    </div>
+    <p data-t="flexScope"></p>
+  </section>
+  <section class="scan beam-lab" id="refit" aria-labelledby="refitTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="refitTag"></div><h2 id="refitTitle" data-t="refitTitle"></h2></div>
+      <button id="refitExport" class="dark" data-t="refitExport"></button>
+    </div>
+    <p data-t="refitIntro"></p>
+    <div class="flex-settings">
+      <label><span data-t="flexModel"></span> <select id="refitModel">
+        <option value="stress" data-t="flexLinear"></option>
+        <option value="stretch" data-t="flexStretch"></option>
+      </select></label>
+      <label><span data-t="refitOrder"></span> <select id="refitOrder"></select></label>
+      <span id="refitRMSE"></span>
+    </div>
+    <div class="beam-body">
+      <div class="beam-panel">
+        <div class="phase-head"><strong data-t="refitPlotTitle"></strong><span data-t="refitLegend"></span></div>
+        <div id="refitErrorChart" role="group"></div>
+        <p data-t="refitAxis"></p>
+      </div>
+      <div class="beam-card">
+        <h3 id="refitSelection" role="status"></h3>
+        <p id="refitObservation"></p>
+        <div id="refitPair"></div>
+        <p id="refitEstimate"></p>
+      </div>
+    </div>
+    <div id="refitSummary"></div>
+    <p id="refitExplain"></p>
+    <button id="refitPlan" class="dark" data-t="refitPlan"></button>
+  </section>
+  <section class="scan beam-lab" id="allocation" aria-labelledby="planTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="planTag"></div><h2 id="planTitle" data-t="planTitle"></h2></div>
+      <button id="planExport" class="dark" data-t="planExport"></button>
+    </div>
+    <p data-t="planIntro"></p>
+    <div class="flex-settings">
+      <label><span data-t="planNoise"></span> <select id="planNoise">
+        <option value="equal" data-t="planEqual"></option>
+        <option value="observed" data-t="planObserved"></option>
+      </select></label>
+      <span id="planFeasible"></span>
+    </div>
+    <div class="beam-body">
+      <div class="beam-panel">
+        <div class="phase-head"><strong data-t="planFront"></strong><span data-t="planAxis"></span></div>
+        <div id="planFrontier" role="group"></div>
+        <p id="planBest"></p>
+      </div>
+      <div class="beam-card">
+        <h3 id="planComparison" role="status"></h3>
+        <p id="planCurrent"></p>
+        <p id="planVerdict"></p>
+        <div class="flex-settings">
+          <button id="planUse" class="dark" data-t="planUse"></button>
+          <button id="planReset" data-t="planReset"></button>
+        </div>
+      </div>
+    </div>
+    <h3 data-t="planCustom"></h3>
+    <div id="planCounts"></div>
+    <div class="flex-settings">
+      <label><span data-t="planFrom"></span> <select id="planFrom"></select></label>
+      <label><span data-t="planTo"></span> <select id="planTo"></select></label>
+      <button id="planMove" class="dark" data-t="planMove"></button>
+    </div>
+    <p data-t="planScope"></p>
+  </section>
+  <section class="scan" id="proofLab" aria-labelledby="witnessTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="witnessTag"></div><h2 id="witnessTitle" data-t="witnessTitle"></h2></div>
+      <button class="dark" id="witnessExport" data-t="witnessExport"></button>
+    </div>
+    <p data-t="witnessIntro"></p>
+    <div id="witnessCases" role="group"></div>
+    <div class="witness-grid">
+      <div class="beam-panel">
+        <div class="phase-head"><strong data-t="witnessHeading"></strong><span id="witnessWindow"></span></div>
+        <div id="witnessPlot" role="img"></div>
+        <div class="witness-slide">
+          <button id="witnessPrev" aria-label="−1">−</button>
+          <input type="range" id="witnessCursor" min="1" step="1">
+          <button id="witnessNext" aria-label="+1">＋</button>
+          <output for="witnessCursor" id="witnessEdge"></output>
+        </div>
+      </div>
+      <div class="beam-card">
+        <h3 id="witnessStatus" role="status"></h3>
+        <p id="witnessConfig"></p>
+        <div id="witnessMetrics"></div>
+        <p id="witnessNote"></p>
+        <p id="witnessFault"></p>
+      </div>
+    </div>
+    <div class="flex-settings">
+      <button id="witnessTrip" data-t="witnessTrip"></button>
+      <button id="witnessCut" data-t="witnessCut"></button>
+      <button id="witnessDifference" data-t="witnessDifference"></button>
+      <button id="witnessFaultEdge" data-t="witnessFaultEdge"></button>
+    </div>
+    <div class="witness-edit">
+      <strong data-t="witnessEdit"></strong>
+      <div id="witnessActions"></div>
+      <button id="witnessUndo" class="dark" data-t="witnessUndo"></button>
+      <p id="witnessResult" role="status"></p>
+    </div>
+    <p data-t="witnessScope"></p>
+  </section>
+  <section class="scan beam-lab" id="supply" aria-labelledby="supplyTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="supplyLabel"></div><h2 id="supplyTitle" data-t="supplyTitle"></h2></div>
+      <button id="supplyExport" class="dark" data-t="supplyExport"></button>
+    </div>
+    <p data-t="supplyIntro"></p>
+    <div id="supplyExamples" role="group"></div>
+    <div class="design-controls">
+      <label><span data-t="supplySource"></span><select id="supplySource"></select></label>
+      <label><span data-t="supplyDrain"></span><select id="supplyDrain"></select></label>
+      <label><span data-t="supplyShunt"></span><select id="supplyShunt"></select></label>
+      <label><span data-t="supplyRule"></span><select id="supplyRule"></select></label>
+      <label><span data-t="supplyLag"></span><select id="supplyLag"></select></label>
+      <label><span data-t="supplyPhase"></span><select id="supplyPhase"></select></label>
+    </div>
+    <p id="supplySetup"></p>
+    <div class="beam-body">
+      <div class="beam-panel">
+        <div class="phase-head"><strong data-t="supplyTrace"></strong><button id="supplyZoom"></button></div>
+        <div id="supplyPlot" role="img"></div>
+        <input id="supplyCursor" type="range" step="1" min="0">
+        <div id="supplyRead"></div>
+        <div id="supplyJump">
+          <button data-t="supplyTrip" id="supplyTrip"></button>
+          <button data-t="supplyCut" id="supplyCut"></button>
+          <button data-t="supplyReverse" id="supplyReverse"></button>
+        </div>
+      </div>
+      <div class="beam-card">
+        <h3 id="supplyVerdict" role="status"></h3>
+        <div id="supplyMetrics"></div>
+        <p id="supplyBreak"></p>
+        <h3 data-t="supplyLedger"></h3>
+        <dl id="supplyEnergy"></dl>
+        <p id="supplyBalance"></p>
+      </div>
+    </div>
+    <h3 data-t="supplyCompare"></h3>
+    <div id="supplyMatrix" role="group"></div>
+    <p data-t="supplyScope"></p>
+    <button id="toRecovery" class="dark" data-t="toRecovery"></button>
+  </section>
+  <section class="scan beam-lab" id="recovery" aria-labelledby="recoveryTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="recoveryLabel"></div><h2 id="recoveryTitle" data-t="recoveryTitle"></h2></div>
+      <div class="recovery-tools">
+        <button id="recoveryCuts" class="dark" data-t="recoveryCuts"></button>
+        <button id="recoveryPolicies" class="dark" data-t="recoveryPolicies"></button>
+      </div>
+    </div>
+    <p data-t="recoveryIntro"></p>
+    <div class="recovery-tools" id="recoveryExamples" role="group"></div>
+    <div class="design-controls">
+      <label><span data-t="supplySource"></span><select id="recoverySource"></select></label>
+      <label><span data-t="supplyDrain"></span><select id="recoveryDrain"></select></label>
+      <label><span data-t="supplyShunt"></span><select id="recoveryShunt"></select></label>
+      <label><span data-t="supplyRule"></span><select id="recoveryRule"></select></label>
+      <label><span data-t="supplyPhase"></span><select id="recoveryPhase"></select></label>
+    </div>
+    <p id="recoverySetup"></p>
+    <div class="beam-body">
+      <div class="beam-panel">
+        <div class="phase-head"><strong data-t="recoveryMapTitle"></strong><button id="recoveryZoom"></button></div>
+        <div id="recoveryMap" role="img"></div>
+        <div id="recoveryLegend"></div>
+        <label for="recoveryDelay" data-t="supplyLag"></label>
+        <output id="recoveryTime" for="recoveryDelay"></output>
+        <input type="range" min="0" max="511" step="1" id="recoveryDelay">
+        <div id="recoveryRanges"></div>
+      </div>
+      <div class="beam-card">
+        <h3 id="recoveryVerdict" role="status"></h3>
+        <div id="recoveryStats"></div>
+        <div id="recoveryLinks" class="recovery-tools">
+          <button id="recoveryHere"></button><button id="recoveryAll"></button><button id="recoveryWorst"></button>
+        </div>
+        <p id="recoveryDetail"></p>
+        <button id="recoveryReplay" class="dark" data-t="recoveryReplay"></button>
+        <p id="recoveryReplayHint"></p>
+      </div>
+    </div>
+    <h3 data-t="recoveryBands"></h3>
+    <div id="recoveryMethods"></div>
+    <p data-t="recoveryScope"></p>
+  </section>
+  <section class="scan beam-lab" id="linkLab" aria-labelledby="linkTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="linkTag"></div><h2 id="linkTitle" data-t="linkTitle"></h2></div>
+      <button id="linkExport" class="dark" data-t="linkExport" disabled></button>
+    </div>
+    <p data-t="linkIntro"></p>
+    <p id="linkStatus" role="status"></p>
+    <div id="linkOutput" hidden>
+      <div id="linkScenarios" class="link-tools" role="group"></div>
+      <div id="linkSummary"></div>
+      <div class="beam-body">
+        <div class="beam-panel">
+          <div class="phase-head"><strong id="linkByte"></strong><span id="linkTime"></span></div>
+          <div id="linkPlot" role="img"></div>
+          <div id="linkStages"></div>
+          <form id="linkForm" class="link-tools">
+            <label for="linkPulse" data-t="linkPulse"></label>
+            <input id="linkPulse" type="number" min="0" required step="1">
+            <button data-t="linkGo"></button>
+            <button type="button" id="linkPrev" data-t="linkPrev"></button>
+            <button type="button" id="linkNext" data-t="linkNext"></button>
+          </form>
+          <input type="range" step="1" min="0" id="linkSlider">
+        </div>
+        <div class="beam-card">
+          <h3 id="linkVerdict" role="status"></h3>
+          <p id="linkExplanation"></p>
+          <dl id="linkRead"></dl>
+          <div id="linkFields"></div>
+          <div class="link-tools">
+            <button id="linkBefore"></button><button id="linkAfter"></button>
+            <button class="dark" id="linkToUart" data-t="linkToUart"></button>
+            <button id="linkToFault" data-t="linkToFault"></button>
+          </div>
+        </div>
+      </div>
+      <h3 data-t="linkFlow"></h3>
+      <div id="linkMarks" role="group"></div>
+      <p id="linkNote"></p>
+    </div>
+    <p data-t="linkScope"></p>
+  </section>
+  <section class="scan beam-lab" id="faultLab" aria-labelledby="faultTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="faultTag"></div><h2 id="faultTitle" data-t="faultTitle"></h2></div>
+      <div class="fault-tools">
+        <button class="dark" id="faultExport" data-t="faultExport" disabled></button>
+        <button class="dark" id="faultGridExport" data-t="faultGridExport" disabled></button>
+      </div>
+    </div>
+    <p data-t="faultIntro"></p>
+    <p id="faultStatus" role="status"></p>
+    <div id="faultOutput" hidden>
+      <div class="fault-tools" id="faultExamples" role="group"></div>
+      <form class="fault-tools" id="faultForm">
+        <label for="faultFrame" data-t="faultFrame"></label><input id="faultFrame" type="number" min="0" max="5119" step="1" required>
+        <button data-t="linkGo"></button>
+        <label><input type="checkbox" id="faultRepeat"> <span data-t="faultRepeat"></span></label>
+        <button type="button" id="faultNext" data-t="faultNext"></button>
+      </form>
+      <div class="beam-body">
+        <div class="beam-panel">
+          <div class="phase-head"><strong data-t="faultMapTitle"></strong><span data-t="faultAxes"></span></div>
+          <div id="faultMap" role="group"></div>
+          <div id="faultKey"></div>
+          <div id="faultCounts"></div>
+        </div>
+        <div class="beam-card">
+          <h3 id="faultVerdict" role="status"></h3>
+          <p id="faultChange"></p>
+          <div id="faultBits"></div>
+          <p id="faultExplain"></p>
+          <dl id="faultMetrics"></dl>
+          <button class="dark" id="faultReference" data-t="faultReference"></button>
+        </div>
+      </div>
+      <h3 data-t="faultGroupTitle"></h3>
+      <div id="faultGroup" role="group"></div>
+      <p id="faultGroupText"></p>
+      <p data-t="faultScope"></p>
+    </div>
+  </section>
+  <section class="scan beam-lab" id="meterLab" aria-labelledby="meterTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="meterTag"></div><h2 id="meterTitle" data-t="meterTitle"></h2></div>
+      <div class="meter-tools">
+        <button class="dark" id="meterSweep" data-t="meterSweep"></button>
+        <button class="dark" id="meterBins" data-t="meterBins"></button>
+        <button id="meterLoading" data-t="meterLoading"></button>
+      </div>
+    </div>
+    <p data-t="meterIntro"></p>
+    <div id="meterPresets" class="meter-tools" role="group"></div>
+    <div id="meterSettings"></div>
+    <div class="beam-body">
+      <div class="beam-panel">
+        <div class="phase-head"><strong id="meterShape"></strong><span id="meterDomain"></span></div>
+        <div id="meterPlot"></div>
+        <div class="meter-sliders">
+          <label for="meterPosition" data-t="meterPosition"></label>
+          <input id="meterPosition" type="range" min="0" max="800" step="1">
+          <output id="meterU" for="meterPosition"></output>
+          <label for="meterTrack" data-t="meterTrack"></label>
+          <input id="meterTrack" type="range" min="1" max="31" step="1">
+          <output id="meterT" for="meterTrack"></output>
+        </div>
+        <p id="meterPhysical"></p>
+      </div>
+      <div class="beam-card">
+        <form class="meter-tools" id="meterForm">
+          <label for="meterCode" data-t="meterDesired"></label>
+          <input id="meterCode" type="number" required min="0" max="8191" step="1">
+          <button type="submit" class="dark" data-t="meterLock"></button>
+          <button type="button" id="meterAuto" data-t="meterAuto"></button>
+        </form>
+        <h3 id="meterResult" role="status"></h3>
+        <div id="meterRanges"></div>
+        <p id="meterCenters"></p>
+        <p id="meterTip"></p>
+        <dl id="meterStats"></dl>
+      </div>
+    </div>
+    <div class="meter-ledger">
+      <section><h3 data-t="meterHardware"></h3><p id="meterParts"></p></section>
+      <section><h3 data-t="meterCapture"></h3><p id="meterSignal"></p></section>
+      <section><h3 data-t="meterBalance"></h3><p id="meterHeat"></p></section>
+    </div>
+    <p data-t="meterScope"></p>
+  </section>
+  <section class="scan beam-lab" id="loadingLab" aria-labelledby="loadingTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="loadingTag"></div><h2 id="loadingTitle" data-t="loadingTitle"></h2></div>
+      <div class="meter-tools">
+        <button class="dark" id="loadingExport" data-t="loadingExport"></button>
+        <button class="dark" id="loadingEnergy" data-t="loadingEnergy"></button>
+      </div>
+    </div>
+    <p data-t="loadingIntro"></p>
+    <div class="meter-tools" id="loadingCases" role="group"></div>
+    <div class="meter-tools" id="loadingControl">
+      <label for="loadingPhase" data-t="loadingPhase"></label><select id="loadingPhase"></select>
+      <label for="loadingBias" data-t="loadingBias"></label><select id="loadingBias"></select>
+      <label for="loadingTrack" data-t="loadingTrack"></label><select id="loadingTrack"></select>
+      <button id="loadingMeter" data-t="loadingMeter"></button>
+    </div>
+    <div id="loadingSetup"></div>
+    <div class="beam-body">
+      <div class="beam-panel">
+        <div class="phase-head"><strong id="loadingVerdict" role="status"></strong><button id="loadingZoom" data-t="loadingZoom"></button></div>
+        <div id="loadingPlot"></div>
+        <div id="loadingLegend"><span data-t="loadingOff"></span><span data-t="loadingOn"></span><span data-t="loadingError"></span></div>
+        <div class="loading-controls">
+          <label for="loadingCursor" data-t="loadingCursor"></label>
+          <input type="range" id="loadingCursor" min="0" step="1">
+          <output id="loadingNumber" for="loadingCursor"></output>
+          <button id="loadingWorst" data-t="loadingWorst"></button>
+        </div>
+      </div>
+      <div class="beam-card">
+        <dl id="loadingStats"></dl>
+        <h3 id="loadingWhen"></h3>
+        <div id="loadingCodes"></div>
+        <p id="loadingReading"></p>
+        <button class="dark" id="loadingInspect" data-t="loadingInspect"></button>
+      </div>
+    </div>
+    <div class="meter-ledger">
+      <section><h3 data-t="loadingWork"></h3><p id="loadingSource"></p></section>
+      <section><h3 data-t="loadingLoss"></h3><p id="loadingHeat"></p></section>
+      <section><h3 data-t="loadingRemaining"></h3><p id="loadingEnd"></p></section>
+    </div>
+    <p data-t="loadingScope"></p>
+  </section>
+  <section class="scan beam-lab" id="dualLab" aria-labelledby="dualTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="dualTag"></div><h2 id="dualTitle" data-t="dualTitle"></h2></div>
+      <div class="meter-tools">
+        <button id="dualCircuit" data-t="dualCircuit"></button>
+        <button id="dualDecode" data-t="dualDecode" hidden></button>
+        <button class="dark" id="dualExport" data-t="dualExport"></button>
+      </div>
+    </div>
+    <p data-t="dualIntro"></p>
+    <div class="meter-tools" id="dualExamples" role="group"></div>
+    <div id="dualControls">
+      <label><span data-t="dualBudget"></span><select id="dualBudget"></select></label>
+      <label><span data-t="dualTolerance"></span><select id="dualTolerance"></select></label>
+      <label><span data-t="dualPlan"></span><select id="dualPlan"></select></label>
+      <div id="dualParts"></div>
+    </div>
+    <div class="beam-body">
+      <div class="beam-panel">
+        <div class="phase-head"><strong data-t="dualTrade"></strong><span id="dualCount"></span></div>
+        <div id="dualPlot"></div>
+        <div id="dualLegend"><span data-t="dualSingle"></span><span data-t="dualPair"></span><span data-t="dualFrontier"></span></div>
+        <div id="dualBest">
+          <button id="dualBestSingle"></button>
+          <button id="dualBestPair"></button>
+        </div>
+      </div>
+      <div class="beam-card">
+        <div class="meter-tools">
+          <button id="dualSample" data-t="dualSample"></button>
+          <button id="dualWorst" data-t="dualWorst"></button>
+        </div>
+        <div id="dualInputs">
+          <label for="dualU" data-t="dualTravel"></label>
+          <input type="range" id="dualU" min="0" max="800" step="1"><output id="dualPosition" for="dualU"></output>
+          <div class="meter-tools">
+            <label><span data-t="dualErrorA"></span> <select id="dualOffsetA"></select></label>
+            <label id="dualB"><span data-t="dualErrorB"></span> <select id="dualOffsetB"></select></label>
+          </div>
+        </div>
+        <h3 id="dualObservation" role="status"></h3>
+        <div id="dualRanges"></div>
+        <dl id="dualMetrics"></dl>
+        <div id="dualPulses"></div>
+        <p id="dualTimes"></p>
+      </div>
+    </div>
+    <p id="dualNotes"></p>
+    <p data-t="dualScope"></p>
+  </section>
+  <section class="scan beam-lab" id="decoderLab" aria-labelledby="decoderTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="decoderTag"></div><h2 id="decoderTitle" data-t="decoderTitle"></h2></div>
+      <div class="meter-tools">
+        <button id="decoderPair" data-t="decoderPair"></button>
+        <button class="dark" id="decoderCsv" data-t="decoderCsv"></button>
+        <button class="dark" id="decoderRecords" data-t="decoderRecords"></button>
+      </div>
+    </div>
+    <p data-t="decoderIntro"></p>
+    <div id="decoderExamples" class="meter-tools" role="group"></div>
+    <form id="decoderForm" class="meter-tools">
+      <label for="decoderA" data-t="decoderA"></label>
+      <input type="number" id="decoderA" min="0" max="8191" step="1" required>
+      <label for="decoderB" data-t="decoderB"></label>
+      <input type="number" id="decoderB" min="0" max="8191" step="1" required>
+      <button class="dark" type="submit" data-t="decoderSubmit"></button>
+      <label for="decoderWait" data-t="decoderWait"></label><select id="decoderWait"></select>
+    </form>
+    <div class="beam-body">
+      <div class="beam-panel">
+        <div class="phase-head"><strong data-t="decoderHandshake"></strong><span id="decoderTransfer"></span></div>
+        <div id="decoderTiming"></div>
+        <input type="range" id="decoderCursor" min="0" max="5" value="4" step="1">
+        <div id="decoderFocus" role="status"></div>
+        <div id="decoderSignals"></div>
+        <p data-t="decoderTimingNote"></p>
+      </div>
+      <div class="beam-card">
+        <h3 id="decoderStatus" role="status"></h3>
+        <dl id="decoderRanks"></dl>
+        <div id="decoderBounds"></div>
+        <p id="decoderExplain"></p>
+      </div>
+    </div>
+    <h3 data-t="decoderSerial"></h3>
+    <div class="meter-tools" id="decoderReplay">
+      <button id="decoderPrevious" data-t="decoderPrevious"></button>
+      <span id="decoderRecord"></span>
+      <button id="decoderNext" data-t="decoderNext"></button>
+    </div>
+    <div id="decoderBytes"></div>
+    <p data-t="decoderScope"></p>
+  </section>
+  <section class="scan beam-lab" id="burstLab" aria-labelledby="burstTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="burstTag"></div><h2 id="burstTitle" data-t="burstTitle"></h2></div>
+      <div class="meter-tools">
+        <button id="burstEnvelope" data-t="burstEnvelope"></button>
+        <button id="burstDecode" data-t="burstDecode"></button>
+        <button class="dark" id="burstCsv" data-t="burstCsv"></button>
+        <button class="dark" id="burstAll" data-t="burstAll"></button>
+      </div>
+    </div>
+    <p data-t="burstIntro"></p>
+    <div id="burstExamples" class="meter-tools" role="group"></div>
+    <div id="burstControls" class="meter-tools">
+      <label><span data-t="burstOrder"></span><select id="burstOrder"></select></label>
+      <label><span data-t="burstPhase"></span><select id="burstPhase"></select></label>
+      <label><span data-t="burstArea"></span><select id="burstArea"></select></label>
+      <label><span data-t="burstBias"></span><select id="burstBias"></select></label>
+      <span id="burstDrive"></span>
+    </div>
+    <div id="burstSummary"></div>
+    <div class="beam-body">
+      <div class="beam-panel">
+        <div class="phase-head"><strong data-t="burstHeading"></strong><span id="burstAxis"></span></div>
+        <div id="burstPlot"></div>
+        <div class="meter-sliders">
+          <label for="burstCursor" data-t="burstIndex"></label>
+          <input id="burstCursor" type="range" min="0" max="191" value="0" step="1">
+          <output for="burstCursor" id="burstNumber"></output>
+        </div>
+        <div class="meter-tools" id="burstFind">
+          <button id="burstWorst" data-t="burstWorst"></button>
+          <button id="burstMiss" data-t="burstMiss"></button>
+          <button id="burstReject" data-t="burstReject"></button>
+        </div>
+        <div id="burstNote"></div>
+      </div>
+      <div class="beam-card">
+        <h3 id="burstVerdict" role="status"></h3>
+        <div id="burstCompare"></div>
+        <div id="burstPosition"></div>
+        <div id="burstOffsets" role="group"></div>
+        <div id="burstLegend"></div>
+      </div>
+    </div>
+    <p id="burstEnd"></p>
+    <p data-t="burstScope"></p>
+  </section>
+  <section class="scan beam-lab" id="envelopeLab" aria-labelledby="envelopeTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="envelopeTag"></div><h2 id="envelopeTitle" data-t="envelopeTitle"></h2></div>
+      <div class="meter-tools">
+        <button id="envelopeBurst" data-t="envelopeBurst"></button>
+        <button class="dark" id="envelopeCsv" data-t="envelopeCsv"></button>
+      </div>
+    </div>
+    <p data-t="envelopeIntro"></p>
+    <div id="envelopeExamples" class="meter-tools" role="group"></div>
+    <div id="envelopeControls" class="meter-tools">
+      <label><span data-t="envelopeSpeed"></span><select id="envelopeSpeed"></select></label>
+      <label><span data-t="envelopeCell"></span><select id="envelopeCell"></select></label>
+      <label><span data-t="envelopeSteps"></span><select id="envelopeSteps"></select></label>
+      <span id="envelopeUnits"></span>
+    </div>
+    <div class="beam-body">
+      <div class="beam-panel">
+        <div class="phase-head"><strong id="envelopeReading"></strong><span id="envelopeLag"></span></div>
+        <div id="envelopePlot"></div>
+        <div class="meter-sliders">
+          <label for="envelopeCursor" data-t="burstIndex"></label>
+          <input id="envelopeCursor" type="range" min="0" max="191" value="0" step="1">
+          <output for="envelopeCursor" id="envelopeNumber"></output>
+        </div>
+        <div class="meter-tools" id="envelopeTools">
+          <button id="envelopeAuto" data-t="envelopeAuto"></button>
+          <button id="envelopeConflict" data-t="envelopeConflict"></button>
+          <button id="envelopeZoom" data-t="envelopeZoom"></button>
+        </div>
+        <p id="envelopeScale"></p>
+      </div>
+      <div class="beam-card">
+        <h3 id="envelopeFocus" role="status"></h3>
+        <div id="envelopeBands"></div>
+        <div id="envelopeCheck"></div>
+        <p id="envelopeWarning"></p>
+      </div>
+    </div>
+    <div class="phase-head"><h3 data-t="envelopeHistory"></h3><span id="envelopeSource"></span></div>
+    <div id="envelopeTotals"></div>
+    <p data-t="envelopeScope"></p>
+  </section>
+  <section class="scan beam-lab" id="tubeLab" aria-labelledby="tubeTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="tubeTag"></div><h2 id="tubeTitle" data-t="tubeTitle"></h2></div>
+      <div class="meter-tools">
+        <button id="tubeEnvelope" data-t="tubeEnvelope"></button>
+        <button class="dark" id="tubeTicks" data-t="tubeTicks"></button>
+        <button class="dark" id="tubeSamples" data-t="tubeSamples"></button>
+      </div>
+    </div>
+    <p data-t="tubeIntro"></p>
+    <div id="tubeExamples" class="meter-tools" role="group"></div>
+    <form id="tubeForm" class="meter-tools">
+      <label for="tubeInput" data-t="tubeInput"></label>
+      <input id="tubeInput" type="number" min="0" max="800" step="0.0000001" required>
+      <button id="tubeApply" data-t="tubeApply" class="dark"></button>
+      <span id="tubeOrder"></span>
+    </form>
+    <div class="beam-body">
+      <div class="beam-panel">
+        <div class="phase-head"><strong id="tubeLocal"></strong><span data-t="tubeUnits"></span><button id="tubeZoom" data-t="tubeZoom"></button></div>
+        <div id="tubeGraph"></div>
+        <div class="meter-sliders">
+          <label for="tubeCursor" data-t="tubeOffset"></label>
+          <input id="tubeCursor" type="range" min="0" max="128" value="0" step="1">
+          <output id="tubeNumber" for="tubeCursor"></output>
+        </div>
+        <div id="tubeNow"></div>
+        <p id="tubeLegend"></p>
+      </div>
+      <div class="beam-card">
+        <h3 id="tubeInterval"></h3>
+        <dl id="tubeReadings"></dl>
+        <div id="tubeDecision" role="status"></div>
+        <p id="tubeExplain"></p>
+      </div>
+    </div>
+    <div class="phase-head"><h3 data-t="tubeList"></h3><span id="tubeCount"></span></div>
+    <div id="tubeChoices" role="group"></div>
+    <p data-t="tubeScope"></p>
+  </section>
+  <section class="scan beam-lab" id="observerLab" aria-labelledby="observerTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="observerTag"></div><h2 id="observerTitle" data-t="observerTitle"></h2></div>
+      <div class="meter-tools">
+        <button id="observerOriginal" data-t="observerOriginal"></button>
+        <button class="dark" id="observerSave" data-t="observerSave"></button>
+      </div>
+    </div>
+    <p data-t="observerIntro"></p>
+    <div class="meter-tools" id="observerExamples" role="group"></div>
+    <div class="meter-tools" id="observerSeek">
+      <button id="observerPrevious" data-t="observerPrevious"></button>
+      <label for="observerCursor" data-t="observerCursor"></label>
+      <input id="observerCursor" type="range" min="0" max="799" step="1">
+      <output id="observerPosition" for="observerCursor"></output>
+      <button id="observerNext" data-t="observerNext"></button>
+    </div>
+    <div class="beam-body">
+      <div class="beam-panel">
+        <div class="phase-head"><strong id="observerItem"></strong><span data-t="observerScale"></span></div>
+        <div id="observerGraph" aria-hidden="true"></div>
+        <div id="observerValues"></div>
+      </div>
+      <div class="beam-card">
+        <div class="phase-head"><h3 id="observerVerdict" role="status"></h3><strong id="observerWidth"></strong></div>
+        <p id="observerMeaning"></p>
+        <div id="observerMissing"></div>
+        <div id="observerCodes" role="group"></div>
+        <form id="observerForm">
+          <label for="observerInput" data-t="observerInput"></label>
+          <input id="observerInput" type="number" min="0" max="8191" step="1" required>
+          <label><input id="observerStart" type="checkbox"> <span data-t="observerStart"></span></label>
+          <button class="dark" data-t="observerApply" id="observerApply"></button>
+        </form>
+        <p id="observerChanges"></p>
+      </div>
+    </div>
+    <div id="observerBytes"></div>
+    <p data-t="observerScope"></p>
+  </section>
+  <section class="scan beam-lab" id="diagnosisLab" aria-labelledby="diagnosisTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="diagnosisTag"></div><h2 id="diagnosisTitle" data-t="diagnosisTitle"></h2></div>
+      <div class="meter-tools">
+        <button id="diagnosisObserver" data-t="diagnosisObserver"></button>
+        <button class="dark" id="diagnosisSave" data-t="diagnosisSave"></button>
+        <button class="dark" id="diagnosisMap" data-t="diagnosisMap"></button>
+      </div>
+    </div>
+    <p data-t="diagnosisIntro"></p>
+    <div id="diagnosisExamples" class="meter-tools" role="group"></div>
+    <div class="beam-body">
+      <div class="beam-panel">
+        <div class="phase-head"><strong data-t="diagnosisMatrix"></strong><span id="diagnosisOrder"></span></div>
+        <div id="diagnosisGraph" aria-hidden="true"></div>
+        <div id="diagnosisLegend"></div>
+        <div class="meter-sliders">
+          <label for="diagnosisIndex" data-t="diagnosisIndex"></label>
+          <input type="range" id="diagnosisIndex" min="0" max="383" step="1">
+          <output for="diagnosisIndex" id="diagnosisNumber"></output>
+        </div>
+        <div id="diagnosisBits" role="group"></div>
+        <div id="diagnosisCurrent"></div>
+      </div>
+      <div class="beam-card">
+        <div class="phase-head"><h3 id="diagnosisAlarm" role="status"></h3><span id="diagnosisDelay"></span></div>
+        <div id="diagnosisAssumptions"></div>
+        <p id="diagnosisExplanation"></p>
+        <form class="meter-tools" id="diagnosisForm">
+          <label for="diagnosisCode" data-t="diagnosisCode"></label>
+          <input id="diagnosisCode" type="number" min="0" max="8191" step="1" required>
+          <button class="dark" id="diagnosisApply" data-t="diagnosisApply"></button>
+          <button type="button" id="diagnosisReverse" data-t="diagnosisReverse"></button>
+        </form>
+        <div class="phase-head diagnosis-repair-head"><h3 data-t="diagnosisRepairs"></h3><span id="diagnosisCount"></span></div>
+        <div id="diagnosisOptions" role="group"></div>
+        <p id="diagnosisDetail"></p>
+        <p id="diagnosisProof" role="status"></p>
+      </div>
+    </div>
+    <p data-t="diagnosisScope"></p>
+  </section>
+  <section class="scan beam-lab" id="enduranceLab" aria-labelledby="enduranceTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="enduranceTag"></div><h2 id="enduranceTitle" data-t="enduranceTitle"></h2></div>
+      <div class="meter-tools">
+        <button class="dark" id="enduranceTicks" data-t="enduranceTicks" disabled></button>
+        <button class="dark" id="enduranceMinutes" data-t="enduranceMinutes" disabled></button>
+      </div>
+    </div>
+    <p data-t="enduranceIntro"></p>
+    <div id="enduranceProfiles" class="meter-tools">
+      <button id="enduranceControl" data-t="enduranceControl"></button>
+      <button id="enduranceMain" data-t="enduranceMain"></button>
+      <span id="enduranceSamples"></span>
+    </div>
+    <div class="meter-tools" id="enduranceExamples" role="group"></div>
+    <form id="enduranceForm" class="meter-tools">
+      <label for="enduranceOffset" data-t="enduranceOffset"></label>
+      <input type="number" id="enduranceOffset" min="0" step="1" required>
+      <button class="dark" id="enduranceApply" data-t="enduranceApply"></button>
+      <span id="enduranceMatch" role="status"></span>
+    </form>
+    <div class="beam-body">
+      <div class="beam-panel">
+        <div class="phase-head"><strong id="enduranceLocal"></strong><span id="enduranceConfig"></span></div>
+        <div id="enduranceGraph" aria-hidden="true"></div>
+        <div class="meter-sliders">
+          <label for="enduranceTick" data-t="enduranceTick"></label>
+          <input type="range" id="enduranceTick" min="0" max="2047" step="1">
+          <output id="enduranceTickNo" for="enduranceTick"></output>
+        </div>
+        <div id="enduranceEvents" role="group"></div>
+        <div id="enduranceCounter"></div>
+        <div id="enduranceIds"></div>
+      </div>
+      <div class="beam-card">
+        <h3 data-t="enduranceAfter"></h3>
+        <p id="enduranceInput"></p>
+        <table id="enduranceCompare">
+          <thead><tr><th data-t="enduranceField" scope="col"></th><th data-t="enduranceSoftware" scope="col"></th><th scope="col">RTL</th></tr></thead>
+          <tbody id="enduranceRows"></tbody>
+        </table>
+        <p id="enduranceExplanation"></p>
+      </div>
+    </div>
+    <div id="endurancePairPanel">
+      <div class="phase-head">
+        <h3 data-t="endurancePairLabel"></h3>
+        <button id="endurancePairSave" data-t="endurancePairSave" disabled></button>
+      </div>
+      <p id="endurancePairReport" role="status"></p>
+      <div id="endurancePairBody" hidden>
+        <div class="meter-tools">
+          <button id="enduranceFirstInput" data-t="enduranceFirstInput" disabled></button>
+          <button id="enduranceFirstOutput" data-t="enduranceFirstOutput" disabled></button>
+          <button id="endurancePrevious" data-t="endurancePrevious" disabled></button>
+          <button id="enduranceNext" data-t="enduranceNext" disabled></button>
+        </div>
+        <p data-t="endurancePairHint"></p>
+        <div id="enduranceDifferences"></div>
+        <p id="endurancePairNow"></p>
+        <p id="endurancePinList"></p>
+      </div>
+    </div>
+    <details id="enduranceCoverage">
+      <summary data-t="enduranceCoverageTitle"></summary>
+      <p id="enduranceShared"></p>
+      <dl id="enduranceSplit"></dl>
+      <p data-t="enduranceCoverageNote"></p>
+    </details>
+    <details id="prefixLab">
+      <summary data-t="prefixTitle"></summary>
+      <p data-t="prefixIntro"></p>
+      <div class="prefix-switches">
+        <label><input type="checkbox" id="prefixWait"> <span data-t="prefixWait"></span></label>
+        <label><input type="checkbox" id="prefixDiff"> <span data-t="prefixDiff"></span></label>
+        <button id="prefixSave" data-t="prefixSave" disabled></button>
+      </div>
+      <strong id="prefixResult" role="status"></strong>
+      <div id="prefixRows"></div>
+      <p data-t="prefixAction"></p>
+      <p id="prefixProof"></p>
+      <p id="prefixPrices"></p>
+    </details>
+    <div class="phase-head"><h3 data-t="enduranceLog"></h3><span id="enduranceTotals"></span></div>
+    <div id="enduranceHistory" aria-hidden="true"></div>
+    <div id="enduranceSeek" class="meter-tools">
+      <label for="enduranceMinute" data-t="enduranceMinute"></label>
+      <input type="range" id="enduranceMinute" min="1" max="300" step="1">
+      <output id="enduranceMinuteNo" for="enduranceMinute"></output>
+      <label for="enduranceThread" data-t="enduranceThread"></label>
+      <select id="enduranceThread"><option>0</option><option>1</option></select>
+    </div>
+    <p id="enduranceMinuteDetail"></p>
+    <p data-t="enduranceScope"></p>
+  </section>
+  <section class="scan beam-lab" id="spectrumLab" aria-labelledby="spectrumTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="spectrumTag"></div><h2 id="spectrumTitle" data-t="spectrumTitle"></h2></div>
+      <div class="meter-tools">
+        <button class="dark" id="spectrumExport" data-t="spectrumExport"></button>
+        <button class="dark" id="spectrumProfile" data-t="spectrumProfile"></button>
+      </div>
+    </div>
+    <p data-t="spectrumIntro"></p>
+    <div id="spectrumExamples" class="meter-tools" role="group"></div>
+    <div class="flex-settings">
+      <label for="spectrumModel" data-t="flexModel"></label>
+      <select id="spectrumModel">
+        <option value="stress" data-t="flexLinear"></option>
+        <option value="stretch" data-t="flexStretch"></option>
+      </select>
+      <label for="spectrumLength" data-t="flexLength"></label>
+      <select id="spectrumLength"></select>
+      <button id="spectrumFold"></button>
+    </div>
+    <div id="spectrumModes" role="group"></div>
+    <div class="flex-graphics">
+      <div class="beam-panel">
+        <div class="phase-head"><strong data-t="spectrumSpatial"></strong><span data-t="spectrumSpatialKey"></span></div>
+        <div id="spectrumShape" aria-hidden="true"></div>
+        <div class="meter-sliders">
+          <label for="spectrumSplit" data-t="spectrumSplit"></label>
+          <input type="range" id="spectrumSplit" min="0" max="100" step="1">
+          <output for="spectrumSplit" id="spectrumPercent"></output>
+        </div>
+        <dl id="spectrumSignals"></dl>
+      </div>
+      <div class="beam-panel">
+        <div class="phase-head"><strong data-t="spectrumLaw"></strong><span data-t="spectrumLawKey"></span></div>
+        <div id="spectrumScaling" aria-hidden="true"></div>
+        <div class="meter-sliders">
+          <label for="spectrumLevel" data-t="spectrumLevel"></label>
+          <input type="range" id="spectrumLevel" min="0" max="24" step="1">
+          <output for="spectrumLevel" id="spectrumLevelText"></output>
+        </div>
+        <dl id="spectrumValues"></dl>
+      </div>
+    </div>
+    <div class="flex-info">
+      <div><h3 id="spectrumParity"></h3><p id="spectrumReason"></p></div>
+      <div><h3 id="spectrumPoint"></h3><p id="spectrumApprox"></p></div>
+    </div>
+    <p data-t="spectrumScope"></p>
+  </section>
+  <section class="scan beam-lab" id="ringLab" aria-labelledby="ringTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="ringTag"></div><h2 id="ringTitle" data-t="ringTitle"></h2></div>
+      <div class="meter-tools">
+        <button class="dark" id="ringExport" data-t="ringExport"></button>
+        <button class="dark" id="ringProfileExport" data-t="ringProfileExport"></button>
+      </div>
+    </div>
+    <p data-t="ringIntro"></p>
+    <div class="meter-tools" id="ringExamples" role="group"></div>
+    <div class="flex-settings">
+      <label for="ringModel" data-t="flexModel"></label>
+      <select id="ringModel">
+        <option value="stress" data-t="flexLinear"></option>
+        <option value="stretch" data-t="flexStretch"></option>
+      </select>
+      <label for="ringLength" data-t="flexLength"></label>
+      <select id="ringLength"></select>
+      <label for="ringTerms" data-t="ringTerms"></label>
+      <select id="ringTerms"><option>2</option><option>3</option><option>4</option><option>6</option></select>
+      <span id="ringVolts"></span>
+    </div>
+    <div id="ringSliders">
+      <div class="meter-sliders">
+        <label for="ringDrive" data-t="ringDrive"></label>
+        <input type="range" id="ringDrive" min="0" max="1100" step="1">
+        <output for="ringDrive" id="ringDriveText"></output>
+      </div>
+      <div class="meter-sliders">
+        <label for="ringDamping" data-t="ringDamping"></label>
+        <input type="range" id="ringDamping" min="0" max="200" step="1">
+        <output for="ringDamping" id="ringDampingText"></output>
+      </div>
+    </div>
+    <div class="flex-graphics">
+      <div class="beam-panel">
+        <div class="phase-head"><strong data-t="ringTrace"></strong><span id="ringLegend"></span></div>
+        <div id="ringHistory" aria-hidden="true"></div>
+        <div class="meter-tools" id="ringControls">
+          <button id="ringPeak" data-t="ringPeak"></button>
+          <button id="ringEnd" data-t="ringEnd"></button>
+          <label for="ringTick" data-t="ringTick"></label>
+          <input type="range" id="ringTick" min="0" step="1">
+          <output for="ringTick" id="ringTime"></output>
+        </div>
+      </div>
+      <div class="beam-panel">
+        <div class="phase-head"><strong data-t="ringSpatial"></strong><span data-t="ringSpatialKey"></span></div>
+        <div id="ringShape" aria-hidden="true"></div>
+        <div id="ringPoint"></div>
+      </div>
+    </div>
+    <div class="flex-info">
+      <div><h3 id="ringOne"></h3><p id="ringOnePeak"></p></div>
+      <div><h3 id="ringMany"></h3><p id="ringManyPeak"></p></div>
+    </div>
+    <div class="phase-head"><h3 data-t="ringCompare"></h3><span id="ringNote"></span></div>
+    <div id="ringReference"></div>
+    <details id="ringLedger">
+      <summary data-t="ringLedger"></summary>
+      <dl id="ringEnergy"></dl>
+      <p data-t="ringBalance"></p>
+    </details>
+    <p data-t="ringScope"></p>
+  </section>
+  <section class="scan beam-lab" id="barrierLab" aria-labelledby="barrierTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="barrierTag"></div><h2 id="barrierTitle" data-t="barrierTitle"></h2></div>
+      <div class="meter-tools">
+        <button class="dark" id="barrierExport" data-t="barrierExport"></button>
+        <button class="dark" id="barrierRecord" data-t="barrierRecord"></button>
+      </div>
+    </div>
+    <p data-t="barrierIntro"></p>
+    <div id="barrierExamples" class="meter-tools" role="group"></div>
+    <div class="flex-settings">
+      <label for="barrierModel" data-t="flexModel"></label>
+      <select id="barrierModel">
+        <option value="stress" data-t="flexLinear"></option>
+        <option value="stretch" data-t="flexStretch"></option>
+      </select>
+      <label for="barrierLength" data-t="flexLength"></label>
+      <select id="barrierLength"></select>
+      <label><input type="checkbox" id="barrierEnds"> <span data-t="barrierEnds"></span></label>
+    </div>
+    <div class="beam-body">
+      <div class="beam-panel">
+        <div class="phase-head"><strong data-t="barrierCurve"></strong><span data-t="barrierLegend"></span></div>
+        <div id="barrierGraph" aria-hidden="true"></div>
+        <div class="meter-sliders">
+          <label for="barrierPct" data-t="barrierPct"></label>
+          <input type="range" id="barrierPct" min="1" max="79" step="1">
+          <output for="barrierPct" id="barrierPctText"></output>
+          <label for="barrierMv" data-t="barrierMv"></label>
+          <input type="range" id="barrierMv" min="0" max="12000" step="1">
+          <output for="barrierMv" id="barrierMvText"></output>
+        </div>
+        <div class="meter-tools" id="barrierTools">
+          <button id="barrierLimit" data-t="barrierLimit"></button>
+          <button id="barrierNext" data-t="barrierNext"></button>
+          <button id="barrierBest" data-t="barrierBest"></button>
+          <button id="barrierTight" data-t="barrierTight"></button>
+        </div>
+      </div>
+      <div class="beam-card">
+        <h3 id="barrierVerdict" role="status"></h3>
+        <p id="barrierMeaning"></p>
+        <div id="barrierCut"></div>
+        <h3 data-t="barrierChecks"></h3>
+        <dl id="barrierMargins"></dl>
+        <p data-t="barrierPrecise"></p>
+        <details id="barrierMath">
+          <summary data-t="barrierMath"></summary>
+          <div id="barrierConstants"></div>
+          <ol id="barrierFractions"></ol>
+        </details>
+      </div>
+    </div>
+    <div class="flex-info">
+      <div><h3 data-t="barrierTightText"></h3><p id="barrierSmallest"></p></div>
+      <div><h3 data-t="barrierImprovement"></h3><p id="barrierGain"></p></div>
+    </div>
+    <p data-t="barrierScope"></p>
+  </section>
+  <section class="scan beam-lab" id="robustLab" aria-labelledby="robustTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="robustTag"></div><h2 id="robustTitle" data-t="robustTitle"></h2></div>
+      <div class="meter-tools">
+        <button class="dark" id="robustExport" data-t="robustExport"></button>
+        <button class="dark" id="robustWitness" data-t="robustWitness"></button>
+      </div>
+    </div>
+    <p data-t="robustIntro"></p>
+    <div id="robustExamples" class="meter-tools" role="group"></div>
+    <div class="flex-settings">
+      <label for="robustModel" data-t="flexModel"></label>
+      <select id="robustModel">
+        <option value="stress" data-t="flexLinear"></option>
+        <option value="stretch" data-t="flexStretch"></option>
+      </select>
+      <label for="robustLength" data-t="robustLength"></label>
+      <select id="robustLength"></select>
+      <label for="robustFit" data-t="robustFit"></label>
+      <select id="robustFit"></select>
+      <button id="robustLocate" data-t="robustLocate"></button>
+    </div>
+    <div id="robustSummary"></div>
+    <div class="flex-graphics">
+      <div class="beam-panel">
+        <div class="phase-head"><strong data-t="robustPairs"></strong><span data-t="robustPairKey"></span></div>
+        <div id="robustScatter" aria-hidden="true"></div>
+        <p id="robustMaterial"></p>
+      </div>
+      <div class="beam-panel">
+        <div class="phase-head"><strong data-t="robustLimits"></strong><span data-t="robustLimitsKey"></span></div>
+        <div id="robustBars" aria-hidden="true"></div>
+        <p id="robustDelta"></p>
+      </div>
+    </div>
+    <div id="robustSliders">
+      <div class="meter-sliders">
+        <label for="robustPct" data-t="barrierPct"></label>
+        <input type="range" id="robustPct" min="1" max="79" step="1">
+        <output for="robustPct" id="robustPctText"></output>
+      </div>
+      <div class="meter-sliders">
+        <label for="robustMv" data-t="barrierMv"></label>
+        <input type="range" id="robustMv" min="0" max="12000" step="1">
+        <output for="robustMv" id="robustMvText"></output>
+      </div>
+    </div>
+    <div class="meter-tools" id="robustActions">
+      <button id="robustWorst" data-t="robustWorst"></button>
+      <button id="robustHighest" data-t="robustHighest"></button>
+      <button id="robustBeyond" data-t="robustBeyond"></button>
+    </div>
+    <div class="flex-info">
+      <div><h3 id="robustSelected"></h3><p id="robustSource"></p></div>
+      <div><h3 id="robustBound"></h3><p id="robustMeaning"></p></div>
+    </div>
+    <p data-t="robustScope"></p>
+  </section>
+  <section class="scan beam-lab" id="guardLab" aria-labelledby="guardTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="guardTag"></div><h2 id="guardTitle" data-t="guardTitle"></h2></div>
+      <div class="meter-tools">
+        <button class="dark" id="guardExport" data-t="guardExport"></button>
+        <button class="dark" id="guardSweep" data-t="guardSweep"></button>
+      </div>
+    </div>
+    <p data-t="guardIntro"></p>
+    <div id="guardExamples" class="meter-tools" role="group"></div>
+    <div id="guardControls">
+      <div class="meter-sliders">
+        <label for="guardFrame" data-t="guardFrame"></label>
+        <input type="range" id="guardFrame" min="0" max="511" step="1">
+        <output for="guardFrame" id="guardFrameText"></output>
+      </div>
+      <div class="meter-sliders">
+        <label for="guardMv" data-t="guardMv"></label>
+        <input type="range" id="guardMv" min="0" max="16383" step="1">
+        <output for="guardMv" id="guardMvText"></output>
+      </div>
+      <div class="meter-sliders">
+        <label for="guardRequest" data-t="guardRequest"></label>
+        <input type="range" id="guardRequest" min="0" max="2047" step="1">
+        <output for="guardRequest" id="guardRequestText"></output>
+      </div>
+      <div class="meter-sliders">
+        <label for="guardSource" data-t="guardSource"></label>
+        <input type="range" id="guardSource" min="0" max="2047" step="1">
+        <output for="guardSource" id="guardSourceText"></output>
+      </div>
+    </div>
+    <div class="beam-panel" id="guardPanel">
+      <div class="phase-head"><strong id="guardDevice"></strong><span id="guardOrigin"></span></div>
+      <div id="guardBits" role="group"></div>
+      <div id="guardLegend"><span data-t="guardLegend"></span><span id="guardXor"></span></div>
+    </div>
+    <div id="guardActions" class="meter-tools">
+      <button id="guardClear" data-t="guardClear"></button>
+      <button id="guardRestore" data-t="guardRestore"></button>
+      <button id="guardRaise" data-t="guardRaise"></button>
+      <button id="guardGo" data-t="guardGo"></button>
+    </div>
+    <div id="guardSummary" aria-live="polite">
+      <div><span data-t="guardOriginal"></span><b id="guardOriginal"></b></div>
+      <div><span data-t="guardCorrection"></span><b id="guardCorrection"></b></div>
+      <div><span data-t="guardOutput"></span><b id="guardOutput"></b></div>
+    </div>
+    <p id="guardVerdict"></p>
+    <div class="flex-info">
+      <div><h3 id="guardWireTitle"></h3><p id="guardWireBytes"></p><p id="guardWireTime"></p></div>
+      <div><h3 data-t="guardTriples"></h3><p id="guardCounts"></p><p id="guardClaims"></p></div>
+    </div>
+    <p data-t="guardScope"></p>
+  </section>
+  <section class="scan beam-lab" id="foldLab" aria-labelledby="foldTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="foldTagline"></div><h2 id="foldTitle" data-t="foldTitle"></h2></div>
+      <div class="meter-tools">
+        <button class="dark" id="foldExport" data-t="foldExport"></button>
+        <button class="dark" id="foldAll" data-t="foldAll"></button>
+      </div>
+    </div>
+    <p data-t="foldIntro"></p>
+    <div id="foldExamples" class="meter-tools" role="group"></div>
+    <div id="foldControls">
+      <div class="meter-sliders">
+        <label for="foldRequest" data-t="guardRequest"></label>
+        <input type="range" id="foldRequest" min="0" max="1421" step="1">
+        <output for="foldRequest" id="foldRequestText"></output>
+      </div>
+      <div class="meter-sliders">
+        <label for="foldSource" data-t="guardSource"></label>
+        <input type="range" id="foldSource" min="0" max="1421" step="1">
+        <output for="foldSource" id="foldSourceText"></output>
+      </div>
+      <div class="meter-sliders">
+        <label for="foldMv" data-t="guardMv"></label>
+        <input type="range" id="foldMv" min="0" max="12000" step="1">
+        <output for="foldMv" id="foldMvText"></output>
+      </div>
+    </div>
+    <div id="foldDashboard">
+      <div class="beam-panel">
+        <div class="phase-head"><strong data-t="foldWires"></strong><span id="foldActive"></span></div>
+        <div id="foldNetwork" aria-hidden="true"></div>
+        <div id="foldTaps" role="group"></div>
+        <p data-t="foldHint"></p>
+      </div>
+      <div class="fold-results">
+        <div id="foldSelection"></div>
+        <table id="foldTable">
+          <thead><tr><th scope="col" data-t="foldMetric"></th><th scope="col" data-t="foldBefore"></th><th scope="col" data-t="foldAfter"></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p id="foldMessage" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="meter-tools" id="foldActions">
+      <button id="foldAttach" data-t="foldAttach"></button>
+      <button id="foldRemove" data-t="foldRemove"></button>
+      <button id="foldWitness" data-t="foldWitness"></button>
+      <button id="foldLoad" data-t="foldLoad"></button>
+      <button id="foldReturn" data-t="foldReturn"></button>
+    </div>
+    <div class="flex-info">
+      <div><h3 id="foldAllHeader"></h3><p id="foldAllCounts"></p></div>
+      <div><h3 data-t="foldCosts"></h3><p data-t="foldTrade"></p></div>
+    </div>
+    <p data-t="foldScope"></p>
+  </section>
+  <section class="scan beam-lab" id="pulseLab" aria-labelledby="pulseTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="pulseTag"></div><h2 id="pulseTitle" data-t="pulseTitle"></h2></div>
+      <div class="meter-tools">
+        <button class="dark" id="pulseExport" data-t="pulseExport"></button>
+        <button class="dark" id="pulseTiming" data-t="pulseTiming"></button>
+        <button class="dark" id="pulseSave" data-t="pulseSave"></button>
+      </div>
+    </div>
+    <p data-t="pulseIntro"></p>
+    <div id="pulseExamples" class="meter-tools" role="group"></div>
+    <div class="flex-settings">
+      <label for="pulseModel" data-t="flexModel"></label>
+      <select id="pulseModel">
+        <option value="stress" data-t="flexLinear"></option>
+        <option value="stretch" data-t="flexStretch"></option>
+      </select>
+      <label for="pulseLength" data-t="pulseLength"></label>
+      <select id="pulseLength"></select>
+      <button id="pulseLast" data-t="pulseLast"></button>
+      <button id="pulseNext" data-t="pulseNext"></button>
+      <button id="pulseLocate" data-t="pulseLocate"></button>
+      <button id="pulseSim" data-t="portSim"></button>
+    </div>
+    <div id="pulseSummary"></div>
+    <div class="flex-graphics">
+      <div class="beam-panel">
+        <div class="phase-head"><strong data-t="pulseCurve"></strong><span data-t="pulseLegend"></span></div>
+        <div id="pulseGraph" aria-hidden="true"></div>
+        <p id="pulseDuration"></p>
+      </div>
+      <div class="beam-panel">
+        <div class="phase-head"><strong data-t="pulseStorage"></strong><span data-t="pulseStorageKey"></span></div>
+        <div id="pulseEnvelope" aria-hidden="true"></div>
+        <p id="pulseEnergy"></p>
+      </div>
+    </div>
+    <div id="pulseSliders">
+      <div class="meter-sliders">
+        <label for="pulseWidth" data-t="pulseWidth"></label>
+        <input type="range" id="pulseWidth" min="0" max="8192" step="1">
+        <output for="pulseWidth" id="pulseWidthText"></output>
+      </div>
+      <div class="meter-sliders">
+        <label for="pulseMv" data-t="pulseMv"></label>
+        <input type="range" id="pulseMv" min="0" max="24000" step="1">
+        <output for="pulseMv" id="pulseMvText"></output>
+      </div>
+      <div class="meter-sliders">
+        <label for="pulseShunt" data-t="pulseShunt"></label>
+        <input type="range" id="pulseShunt" min="0" max="200" step="1">
+        <output for="pulseShunt" id="pulseShuntText"></output>
+      </div>
+      <div class="meter-sliders">
+        <label for="pulsePct" data-t="barrierPct"></label>
+        <input type="range" id="pulsePct" min="1" max="79" step="1">
+        <output for="pulsePct" id="pulsePctText"></output>
+      </div>
+    </div>
+    <div class="flex-info">
+      <div><h3 id="pulseConclusion"></h3><p id="pulseText"></p></div>
+      <div><h3 id="pulseTight"></h3><p id="pulseBranch"></p></div>
+    </div>
+    <p data-t="pulseScope"></p>
+  </section>
+  <section class="scan beam-lab" id="portLab" aria-labelledby="portTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="portTag"></div><h2 id="portTitle" data-t="portTitle"></h2></div>
+      <div class="meter-tools">
+        <button class="dark" id="portExport" data-t="portExport"></button>
+        <button class="dark" id="portSweep" data-t="portSweep"></button>
+      </div>
+    </div>
+    <p data-t="portIntro"></p>
+    <div id="portExamples" class="meter-tools" role="group"></div>
+    <div class="flex-settings">
+      <label for="portModel" data-t="flexModel"></label>
+      <select id="portModel">
+        <option value="stress" data-t="flexLinear"></option>
+        <option value="stretch" data-t="flexStretch"></option>
+      </select>
+      <label for="portLength" data-t="pulseLength"></label>
+      <select id="portLength"></select>
+      <label for="portFit" data-t="portFit"></label>
+      <select id="portFit"></select>
+      <label for="portModes" data-t="portModes"></label>
+      <select id="portModes"></select>
+      <label for="portSource" data-t="portSource"></label>
+      <select id="portSource"></select>
+      <button id="portProve" data-t="portProve"></button>
+    </div>
+    <div id="portPulseControls">
+      <label><span data-t="pulseWidth"></span>
+        <input type="number" min="0" max="8192" step="1" id="portWidth">
+      </label>
+      <label><span data-t="portMv"></span>
+        <input type="number" min="0" max="24000" step="1" id="portMv">
+      </label>
+      <label><span data-t="portShunt"></span>
+        <input type="number" min="0" max="200" step="1" id="portShunt">
+      </label>
+      <label><span data-t="portDamp"></span>
+        <input type="number" min="0" max="200" step="1" id="portDamp">
+      </label>
+      <label><span data-t="portPct"></span>
+        <input type="number" min="1" max="79" step="1" id="portPct">
+      </label>
+    </div>
+    <div id="portSummary" aria-live="polite"></div>
+    <div class="flex-graphics">
+      <div class="beam-panel">
+        <div class="phase-head"><strong data-t="portTrace"></strong><span data-t="portLegend"></span></div>
+        <div id="portGraph" aria-hidden="true"></div>
+        <p id="portReading"></p>
+      </div>
+      <div class="beam-panel">
+        <div class="phase-head"><strong data-t="portHeat"></strong><span data-t="portLoss"></span></div>
+        <div id="portEnergy" aria-hidden="true"></div>
+        <p id="portResidual"></p>
+      </div>
+    </div>
+    <div class="flex-settings">
+      <label for="portCursor" data-t="portCursor"></label>
+      <input type="range" id="portCursor" min="0" max="4096" step="1">
+      <button id="portCut" data-t="portCut"></button>
+      <button id="portPeak" data-t="portPeak"></button>
+      <button id="portEnd" data-t="portEnd"></button>
+    </div>
+    <p id="portDetail"></p>
+    <p id="portResolution"></p>
+    <div class="port-table">
+      <table>
+        <caption data-t="portPaths"></caption>
+        <thead><tr><th scope="col" data-t="portDrain"></th><th scope="col" data-t="portPeak"></th><th scope="col" data-t="portTime"></th><th scope="col" data-t="portHit"></th><th scope="col" data-t="portWhen"></th><th scope="col" data-t="portJoule"></th></tr></thead>
+        <tbody id="portRows"></tbody>
+      </table>
+    </div>
+    <div class="flex-info">
+      <div><h3 id="portConclusion"></h3><p id="portBound"></p></div>
+      <div><h3 id="portClock"></h3><p id="portScope"></p></div>
+    </div>
+    <p data-t="portNote"></p>
+  </section>
+  <section class="scan beam-lab" id="packedLab" aria-labelledby="packedTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="packedTag"></div><h2 id="packedTitle" data-t="packedTitle"></h2></div>
+      <div class="meter-tools">
+        <button class="dark" id="packedExport" data-t="packedExport"></button>
+        <button class="dark" id="packedBlock" data-t="packedBlock"></button>
+      </div>
+    </div>
+    <p data-t="packedIntro"></p>
+    <div id="packedExamples" class="meter-tools" role="group"></div>
+    <div class="flex-settings">
+      <label for="packedProfile" data-t="packedProfile"></label>
+      <select id="packedProfile"></select>
+      <label for="packedWidth" data-t="pulseWidth"></label>
+      <input type="number" min="0" max="16383" step="1" required id="packedWidth">
+      <label for="packedMv" data-t="portMv"></label>
+      <input type="number" min="0" max="32767" step="1" required id="packedMv">
+      <button id="packedMatch" data-t="packedMatch"></button>
+      <button id="packedProve" data-t="packedProve"></button>
+    </div>
+    <div id="packedSummary" aria-live="polite"></div>
+    <div class="flex-graphics">
+      <div class="beam-panel">
+        <div class="phase-head"><strong id="packedHead"></strong><span data-t="packedKey"></span></div>
+        <div id="packedGrid" aria-hidden="true"></div>
+        <p id="packedFormula"></p>
+      </div>
+      <div class="beam-panel">
+        <div class="phase-head"><strong data-t="packedTrace"></strong><span id="packedRead"></span></div>
+        <div id="packedChart" aria-hidden="true"></div>
+        <p id="packedAction"></p>
+      </div>
+    </div>
+    <div class="flex-settings">
+      <label for="packedCursor" data-t="packedTick"></label>
+      <button id="packedPrev" data-t="packedPrev"></button>
+      <input type="range" min="0" max="26" id="packedCursor">
+      <button id="packedNext" data-t="packedNext"></button>
+      <button id="packedEnd" data-t="packedEnd"></button>
+    </div>
+    <div id="packedWord" aria-hidden="true"></div>
+    <p id="packedStatus"></p>
+    <div class="flex-info">
+      <div><h3 data-t="packedWire"></h3><p id="packedPacket"></p></div>
+      <div>
+        <div class="meter-tools">
+          <label for="packedFrame" data-t="packedFrame"></label>
+          <input id="packedFrame" type="number" min="0" max="511" step="1" required>
+          <button id="packedLoad" data-t="packedLoad"></button>
+        </div>
+        <p id="packedReply"></p>
+      </div>
+    </div>
+    <p data-t="packedNote"></p>
+  </section>
+  <section class="scan beam-lab" id="gateLab" aria-labelledby="gateTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="gateTag"></div><h2 id="gateTitle" data-t="gateTitle"></h2></div>
+      <div class="meter-tools">
+        <button class="dark" id="gateExport" data-t="packedExport"></button>
+        <button class="dark" id="gateSweep" data-t="gateSweep"></button>
+      </div>
+    </div>
+    <p data-t="gateIntro"></p>
+    <div id="gateExamples" class="meter-tools" role="group"></div>
+    <div class="flex-settings">
+      <label for="gateProfile" data-t="packedProfile"></label>
+      <select id="gateProfile"></select>
+      <button id="gateLookup" data-t="gateLookup"></button>
+      <button id="gateSim" data-t="gateSim"></button>
+    </div>
+    <div id="gateInputs">
+      <label><span data-t="gateTicks"></span>
+        <input id="gateTicks" type="number" min="0" max="8191" step="1" required>
+      </label>
+      <label><span data-t="gateTail"></span>
+        <input id="gateTail" type="number" min="0" max="63" step="1" required>
+      </label>
+      <label><span data-t="gateRc"></span>
+        <input id="gateRc" type="number" min="0" max="16383" step="1" required>
+      </label>
+      <label><span data-t="portMv"></span>
+        <input id="gateMv" type="number" min="0" max="32767" step="1" required>
+      </label>
+      <label><span data-t="gateCancel"></span>
+        <input id="gateCancel" type="number" min="0" max="8191" step="1" required>
+      </label>
+    </div>
+    <div id="gateSummary" aria-live="polite"></div>
+    <div class="flex-graphics">
+      <div class="beam-panel">
+        <div class="phase-head"><strong data-t="gateClock"></strong><span id="gatePhase"></span></div>
+        <div id="gateScope" aria-hidden="true"></div>
+        <p id="gateRead"></p>
+      </div>
+      <div class="beam-panel">
+        <div class="phase-head"><strong data-t="gateCompare"></strong><span id="gateRatio"></span></div>
+        <div id="gateAlternatives"></div>
+        <p id="gateDigit"></p>
+      </div>
+    </div>
+    <div class="flex-settings">
+      <label for="gateCursor" data-t="packedTick"></label>
+      <input id="gateCursor" type="range" min="0" max="8243" step="1">
+      <button id="gateDivide" data-t="gateDivide"></button>
+      <button id="gateDecision" data-t="gateDecision"></button>
+      <button id="gateDone" data-t="gateDone"></button>
+    </div>
+    <h3 data-t="gateScan"></h3>
+    <div id="gateStrip" aria-hidden="true"></div>
+    <p id="gateExplain"></p>
+    <div class="flex-info">
+      <div>
+        <h3 data-t="gateReplay"></h3>
+        <div class="meter-tools">
+          <label for="gateFrame" data-t="packedFrame"></label>
+          <input id="gateFrame" type="number" min="0" max="255" step="1" required value="0">
+          <button id="gateLoad" data-t="packedLoad"></button>
+        </div>
+      </div>
+      <div><h3 id="gateLock"></h3><p data-t="gateRest"></p></div>
+    </div>
+    <p data-t="gateNote"></p>
+  </section>
+  <section class="scan beam-lab" id="durationLab" aria-labelledby="durationTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="durationTag"></div><h2 id="durationTitle" data-t="durationTitle"></h2></div>
+      <div class="meter-tools">
+        <button class="dark" id="durationExport" data-t="durationExport"></button>
+        <button class="dark" id="durationRecord" data-t="durationRecord"></button>
+      </div>
+    </div>
+    <p data-t="durationIntro"></p>
+    <div id="durationExamples" class="meter-tools" role="group"></div>
+    <div class="flex-settings">
+      <label for="durationProfile" data-t="packedProfile"></label>
+      <select id="durationProfile"></select>
+      <label for="durationMv" data-t="portMv"></label>
+      <input id="durationMv" type="number" min="1" max="24000" step="1" required>
+    </div>
+    <div id="durationGroups" role="group"></div>
+    <div class="flex-graphics">
+      <div class="beam-panel">
+        <div class="phase-head"><strong data-t="durationDistribution"></strong><span id="durationPeak"></span></div>
+        <div id="durationChart" aria-hidden="true"></div>
+        <p id="durationBand"></p>
+      </div>
+      <div class="beam-panel">
+        <div class="phase-head"><strong data-t="durationBoundary"></strong><span id="durationProof"></span></div>
+        <div id="durationDetails"></div>
+        <p id="durationFormula"></p>
+      </div>
+    </div>
+    <div class="flex-settings">
+      <label for="durationRank" data-t="durationRank"></label>
+      <input id="durationRank" type="number" min="0" step="1" required>
+      <span id="durationRange"></span>
+      <button id="durationPrev" data-t="durationPrev"></button>
+      <button id="durationNext" data-t="durationNext"></button>
+      <button id="durationLast" data-t="durationLast"></button>
+      <button id="durationGate" data-t="durationGate"></button>
+    </div>
+    <div id="durationSelection" aria-live="polite"></div>
+    <p id="durationExplain"></p>
+    <p data-t="durationNote"></p>
+  </section>
+  <section class="scan beam-lab" id="ratioLab" aria-labelledby="ratioTitle">
+    <div class="scan-title">
+      <div><div class="eyebrow" data-t="ratioTag"></div><h2 id="ratioTitle" data-t="ratioTitle"></h2></div>
+      <div class="meter-tools">
+        <button id="ratioClear" data-t="ratioClear"></button>
+        <button class="dark" id="ratioExport" data-t="ratioExport"></button>
+      </div>
+    </div>
+    <p data-t="ratioIntro"></p>
+    <div id="ratioExamples" class="meter-tools" role="group"></div>
+    <div class="flex-settings">
+      <label for="ratioProfile" data-t="packedProfile"></label>
+      <select id="ratioProfile"></select>
+      <button id="ratioSync" data-t="ratioSync"></button>
+      <button id="ratioGate" data-t="ratioGate"></button>
+    </div>
+    <div id="ratioInputs">
+      <label><span data-t="portMv"></span><input id="ratioMv" type="number" min="0" max="32767" step="1" required></label>
+      <label><span data-t="gateTicks"></span><input id="ratioTicks" type="number" min="0" max="8191" step="1" required></label>
+      <label><span data-t="gateTail"></span><input id="ratioTail" type="number" min="0" max="63" step="1" required></label>
+      <label><span data-t="gateRc"></span><input id="ratioRc" type="number" min="0" max="16383" step="1" required></label>
+      <label><span data-t="ratioPage"></span><input id="ratioPage" type="number" min="0" max="93" step="1" required></label>
+      <label><span data-t="ratioLoaded"></span><input id="ratioLoaded" type="number" min="0" max="93" step="1" required></label>
+      <label><span data-t="ratioSwap"></span><input id="ratioSwap" type="number" min="0" max="2047" step="1" required></label>
+    </div>
+    <div id="ratioSummary" aria-live="polite"></div>
+    <div class="flex-graphics">
+      <div class="beam-panel">
+        <div class="phase-head"><strong data-t="ratioProduct"></strong><span id="ratioPhase"></span></div>
+        <div id="ratioScope" aria-hidden="true"></div>
+        <p id="ratioDigit"></p>
+      </div>
+      <div class="beam-panel">
+        <div class="phase-head"><strong data-t="ratioCompare"></strong><span id="ratioAddress"></span></div>
+        <div id="ratioDetails"></div>
+        <p id="ratioSyndrome"></p>
+      </div>
+    </div>
+    <div class="flex-settings">
+      <label for="ratioCursor" data-t="packedTick"></label>
+      <input id="ratioCursor" type="range" min="0" max="16" step="1">
+      <button id="ratioRead" data-t="ratioRead"></button>
+      <button id="ratioDigitEnd" data-t="ratioDigitEnd"></button>
+      <button id="ratioDone" data-t="ratioDone"></button>
+    </div>
+    <div class="phase-head"><h3 data-t="ratioWord"></h3><b id="ratioWordHex"></b></div>
+    <div id="ratioBits" role="group"></div>
+    <p id="ratioExplain"></p>
+    <div class="flex-info">
+      <div>
+        <h3 data-t="ratioPlayback"></h3>
+        <div class="meter-tools">
+          <label for="ratioFrame" data-t="packedFrame"></label>
+          <input id="ratioFrame" type="number" min="0" max="255" step="1" required value="0">
+          <button id="ratioLoad" data-t="packedLoad"></button>
+        </div>
+      </div>
+      <div><h3 id="ratioImage"></h3><p data-t="ratioNote"></p></div>
+    </div>
+  </section>
+  <footer><span>PullInLab　/　0.45.0</span><span data-t="foot"></span></footer>
 </main>
-<dialog id="guide"><button id="close">×</button><div id="copy"></div></dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div id="guideHeader"><h2 id="guideTitle" data-t="guideTitle"></h2><button id="close">×</button></div>
+  <div id="guideViews">
+    <button id="guideModel" data-t="guideModel" aria-controls="copy"></button>
+    <button id="guideRoutes" data-t="guideRoutes" aria-controls="routeMap"></button>
+  </div>
+  <div id="copy"></div>
+  <div id="routeMap" hidden>
+    <label for="routeChoice" data-t="routeChoice"></label>
+    <select id="routeChoice"></select>
+    <p id="routeTask"></p>
+    <div id="routeLedger">
+      <span id="routeCount" role="status"></span>
+      <progress id="routeProgress" aria-labelledby="routeCount"></progress>
+      <button class="dark" id="routeResume"></button>
+    </div>
+    <p data-t="routeInstructions"></p>
+    <ol id="routeItems"></ol>
+  </div>
+</dialog>
+<dialog id="directory" aria-labelledby="directoryTitle">
+  <form method="dialog"><button class="dismiss">×</button></form>
+  <h2 id="directoryTitle" data-t="directory"></h2>
+  <div class="directory-view" role="group">
+    <button id="sectionList" aria-pressed="true"></button>
+    <button id="lessonList" aria-pressed="false"></button>
+  </div>
+  <label for="findLab" data-t="findLab"></label>
+  <input type="search" autocomplete="off" id="findLab" aria-controls="labResults" autofocus>
+  <div id="labTopics" role="group"></div>
+  <div id="labMatches" role="status"></div>
+  <div id="labResults"></div>
+  <p data-t="keyHint"></p>
+</dialog>
+<dialog id="notebook" aria-labelledby="bookTitle">
+  <form method="dialog"><button class="dismiss">×</button></form>
+  <h2 id="bookTitle" data-t="bookTitle"></h2>
+  <p data-t="bookIntro"></p>
+  <div class="book-track">
+    <label for="bookProgress" id="bookCount"></label>
+    <progress id="bookProgress"></progress>
+    <button class="dark" id="bookResume"></button>
+  </div>
+  <div class="book-row" id="bookFilters" role="group"></div>
+  <div id="bookList"></div>
+  <div class="book-row">
+    <button class="dark" id="bookSave" data-t="bookSave"></button>
+    <button id="bookExport" data-t="bookExport"></button>
+    <button id="bookLoad" data-t="bookLoad"></button>
+    <input type="file" id="bookFile" accept=".json,application/json" hidden>
+    <button id="bookUndo" data-t="bookUndo" hidden></button>
+  </div>
+  <p id="bookStatus" role="status"></p>
+  <p data-t="bookPrivacy"></p>
+</dialog>
+<dialog id="project" aria-labelledby="projectTitle">
+  <form method="dialog"><button class="dismiss">×</button></form>
+  <h2 id="projectTitle" data-t="projectTitle"></h2>
+  <p data-t="projectIntro"></p>
+  <div class="project-actions">
+    <button id="pinInProject" data-t="pinInProject"></button>
+    <button id="projectSave" class="dark" data-t="projectSave"></button>
+    <button id="projectLoad" data-t="projectLoad"></button>
+    <button id="bookInProject" aria-haspopup="dialog"></button>
+    <button id="projectLink" data-t="projectLink"></button>
+  </div>
+  <div id="shareBox" hidden>
+    <label for="projectURL" data-t="linkHint"></label>
+    <textarea id="projectURL" rows="3" readonly></textarea>
+  </div>
+  <h3 data-t="pinTitle"></h3>
+  <div id="pinBoard"></div>
+  <p id="projectStatus" role="status"></p>
+</dialog>
+<div id="notice" role="status"></div>
 <noscript>请开启 JavaScript 以运行本地仿真。Enable JavaScript to run this experiment.</noscript>
 <script>
 /*CORE*/
 /*STUDY*/
+/*PHASEDATA*/
+/*PAIRDATA*/
+/*DESIGNDATA*/
+/*NOISEDATA*/
+/*CUTDATA*/
+/*RCDATA*/
 /*DEVICE*/
 /*PLOT*/
 /*APP*/
+/*READOUT*/
+/*PAIRED*/
+/*DESIGN*/
+/*NOISE*/
+/*CUTOFF*/
+/*DISCHARGE*/
+/*COMPARISON*/
+/*SENSITIVITY*/
+/*ATLASDATA*/
+/*ATLAS*/
+/*UARTDATA*/
+/*UART*/
+/*BEAMDATA*/
+/*BEAM*/
+/*FLEXDATA*/
+/*FLEX*/
+/*REFITDATA*/
+/*REFIT*/
+/*WITNESSDATA*/
+/*WITNESS*/
+/*SUPPLY*/
+/*RECOVERY*/
+/*LINK*/
+/*FAULTS*/
+/*METER*/
+/*LOADING*/
+/*DUAL*/
+/*DECODERDATA*/
+/*DECODER*/
+/*BURST*/
+/*ENVELOPE*/
+/*TUBEDATA*/
+/*TUBE*/
+/*OBSERVERDATA*/
+/*OBSERVER*/
+/*DIAGNOSISMAP*/
+/*DIAGNOSIS*/
+/*ENDURANCELOG*/
+/*ENDURANCERTL*/
+/*ENDURANCE*/
+/*PREFIX*/
+/*SPECTRUM*/
+/*RINGCHECKS*/
+/*RING*/
+/*BARRIERDATA*/
+/*BARRIER*/
+/*ROBUSTDATA*/
+/*ROBUST*/
+/*GUARDDATA*/
+/*GUARD*/
+/*FOLDDATA*/
+/*FOLD*/
+/*PULSEDATA*/
+/*PULSE*/
+/*PORT*/
+/*PACKEDDATA*/
+/*PACKED*/
+/*GATE*/
+/*DURATION*/
+/*RATIOREPLAY*/
+/*RATIO*/
+/*PROJECT*/
+/*LESSONS*/
+/*NOTEBOOK*/
+/*ROUTES*/
 /*SESSION*/
 </script>
 </body>

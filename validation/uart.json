@@ -1,0 +1,19 @@
+{
+  "format": "PullInLab/TX/1",
+  "ticks": 15000000,
+  "transitions": 315088,
+  "bytes": 81928,
+  "firstStart": 9,
+  "lastStart": 12439427,
+  "lastEdge": 12439535,
+  "maxGap": 797,
+  "tickDifferences": 0,
+  "edgeSha256": "6b55b146e23b924fc80f304b4f1873a3f015b0c0245261bd8c3b2db21da5975a",
+  "netlistSha256": "10020d7f6b6092478907e538d19b007f15a55118d1980252a175a91c39915a80",
+  "sourceSha256": {
+    "validation/uart_trace_tb.sv": "d3c7d10bf5aa614a70ea3bbf99cf28d4fc53a96a5e0362ce969c7f022bfce435",
+    "validation/uart_capture.py": "7aa7035e77ab40da072679d14e3fbc04b9d54806cfb3b7807b2adaf41fa23b0a",
+    "fpga/expected.bin": "2ae5cdf6425fdbca81d7d829798af436114abe6b8f78c61dcf5af11a9862e27d",
+    "fpga/implementation.json": "1735dc53694aaccc4c12c484d99795d9c0b601a1bc51e0e53c12bc215028c583"
+  }
+}

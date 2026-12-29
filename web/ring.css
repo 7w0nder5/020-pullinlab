@@ -1,0 +1,38 @@
+#ringLab .scan-title{justify-content:space-between}
+#ringExamples button,#ringControls button{border:1px solid #b4cdcf}
+#ringExamples button[aria-pressed=true]{color:white;background:#00635f}
+#ringVolts,#ringPoint,#ringTime{font:600 15px var(--mono)}
+#ringSliders{display:grid;grid-template-columns:1fr 1fr;gap:10px 30px;margin:14px 0}
+#ringSliders .meter-sliders{grid-template-columns:auto minmax(0,1fr) 7ch}
+#ringSliders input{accent-color:#00635f}
+#ringHistory svg{cursor:crosshair}
+#ringControls,#ringPoint{min-height:36px;margin-top:8px}
+#ringPoint{display:flex;align-items:center;justify-content:center;text-align:center;color:var(--aqua)}
+#ringControls{font-size:14px}
+#ringControls input{min-width:68px;flex:1 1 80px;accent-color:var(--aqua)}
+#ringLab .flex-info{margin-top:14px}
+#ringLab .flex-info h3{margin-top:0}
+#ringLab .phase-head h3{margin:10px 0}
+#ringNote{font-size:14px}
+#ringReference,#ringEnergy{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+#ringReference div,#ringEnergy div{border-radius:7px;background:#eef6f5;color:var(--ink);padding:9px 12px;font-size:14px}
+#ringReference b,#ringEnergy dd{display:block;margin:4px 0 0;font:600 15px var(--mono)}
+#ringReference .ring-selected{box-shadow:inset 0 0 0 2px #00635f}
+#ringLedger{margin:12px 0 0}
+#ringLedger summary{cursor:pointer;font-weight:600;color:var(--teal)}
+#ringEnergy{grid-template-columns:repeat(6,minmax(0,1fr));margin:8px 0}
+@media(max-width:1030px){
+ #ringReference{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #ringEnergy{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:860px){#ringSliders{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){
+ #ringReference,#ringEnergy,#ringLab .flex-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ #ringVolts,#ringLab .flex-settings select,#ringLab .flex-settings label{grid-column:1/-1}
+ #ringLab .flex-settings select{width:100%}
+ #ringSliders .meter-sliders label{grid-column:1/-1}
+ #ringSliders .meter-sliders{grid-template-columns:minmax(0,1fr) 7ch}
+ #ringTime,#ringPoint,#ringVolts{font-size:13px}
+ #ringControls label{flex:0 0 100%}
+ #ringReference div,#ringEnergy div{padding:8px}
+}

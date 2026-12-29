@@ -1,0 +1,10 @@
+read_verilog -sv link/uart_rx_12x.sv link/pl20_parser.sv link/link_top.sv
+read_verilog -sv integrity/consistency.sv integrity/checked_link.sv
+hierarchy -check -top checked_link
+proc
+opt
+memory_dff
+memory_collect
+opt
+stat
+write_verilog -noattr out/integrity/netlist.v

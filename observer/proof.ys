@@ -1,0 +1,10 @@
+read_verilog -formal -sv observer.sv properties.sv
+design -save original
+prep -top membership -flatten
+sat -prove invariant 1 -verify
+sat -prove ordered 1 -verify
+sat -prove reason 1 -verify
+design -load original
+prep -top control_proof -flatten
+sat -seq 2 -set-at 1 reset 1 -prove-skip 1 -prove invariant 1 -verify
+sat -seq 2 -set-at 1 invariant 1 -prove-skip 1 -prove invariant 1 -verify

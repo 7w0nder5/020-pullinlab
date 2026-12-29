@@ -1,0 +1,27 @@
+#noise .scan-title,#noiseKey,#noisePoint,.noise-clock{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+#noisePlot{margin-top:12px;cursor:crosshair}
+#noisePlot svg{display:block}
+#noiseKey,#noisePoint,.noise-clock{justify-content:space-between;font-size:13px;line-height:1.6}
+#noiseKey span:before{content:"";display:inline-block;width:22px;margin-right:6px;vertical-align:middle;border-top:2px solid}
+#noiseKey span:nth-child(2):before{border-top-style:dashed}
+#noiseKey span:nth-child(3):before{border-top-style:dotted}
+.noise-clock{border-top:1px solid #395361;margin-top:14px;padding-top:12px}
+#noiseClock{accent-color:var(--aqua)}
+#noisePoint{margin-top:8px}
+#noisePoint span{flex:1}
+#noisePoint b,#noisePoint small{display:block}
+#noisePoint b{font:600 18px/1.6 var(--mono);color:var(--aqua)}
+#noisePoint small{color:#d0e3ec}
+#noise .design-results h3:not(:first-child){margin-top:26px}
+#noise table{width:100%;border-collapse:collapse;font-size:14px;margin:13px 0}
+#noise td,#noise th{padding:9px 2px;text-align:right;border-bottom:1px solid #c7d9db}
+#noise th:first-child{text-align:left}
+#noise td{font-family:var(--mono)}
+#noiseExample{white-space:normal}
+@media(max-width:510px){
+  #noise table,#noiseKey,#noisePoint,.noise-clock{font-size:11px}
+  #noisePoint b{font-size:14px}
+  #noiseKey span:before{width:11px;margin-right:3px}
+  #noiseSetup{font-size:13px}
+  #noiseKey,#noisePoint,.noise-clock{gap:4px}
+}

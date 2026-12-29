@@ -1,0 +1,163 @@
+{
+  "format": "PullInLab/Consistency/1",
+  "sources": {
+    "link/uart_rx_12x.sv": "5783da29431d461197caf2d52259874a4003214e41344fb7f30ac1d2b61c1b48",
+    "link/pl20_parser.sv": "693c53cb82ed1cee9dca0e0b6df4c9236bad7d4b97a0eaad480d85b26d7eae21",
+    "link/link_top.sv": "bdd10571a8dc300f8bb57f162dbdd95a4c31569f4487356a239a0885045ba44f",
+    "integrity/consistency.sv": "09f47a1c95646e4d2c1477433cea1b804e96ab9a84673643be795b2cf7ed1c66",
+    "integrity/checked_link.sv": "0ab740e107b9d0fe2ca16f5ff458e9a2018b967b16865f5cf3fe7a2098f1fc0d",
+    "integrity/pin_tb.sv": "d367a13fb3c06a552dc9f86814e9c89b77dac8ef9b3cd01812c90074d29f06d9",
+    "integrity/consistency_proof.sv": "456ec73a95befea063720c7ff34162c2655e1c83852895dc990261f01b92492d",
+    "integrity/consistency.ys": "8014853447079dcfb061179dd30689fdb816e2425a1eb73ceaa88002f4afa90d",
+    "integrity/build.ys": "9406b7afe76d62187617bbe3d21dfc0a88b465c25eb0f35a55b336d7c31058a7",
+    "integrity/check.py": "a78e82229b7b291b6c90a1cd684f776b8209c236faaf18f1f137a7e344bb8f48",
+    "fpga/expected.bin": "2ae5cdf6425fdbca81d7d829798af436114abe6b8f78c61dcf5af11a9862e27d",
+    "validation/uart-edges.gz": "e751e34c926c2220cf4bafadec75d2ba109e5187fd7d6687be07c5ea17d52889"
+  },
+  "results": {
+    "original": {
+      "ticks": 15000000,
+      "edges": 315088,
+      "stimulusSha256": "219b699cd3036e666ab8f5d75797c78c4eb0aea64619fa69503dc5b2a58e69a4",
+      "summary": [
+        "END",
+        1,
+        5120,
+        512,
+        0,
+        0,
+        81928
+      ],
+      "rtlSha256": "99da9db20b64618b7e0ff5098380db00f773608e71bac3d0b3407457015ee2bd",
+      "netlistSha256": "99da9db20b64618b7e0ff5098380db00f773608e71bac3d0b3407457015ee2bd"
+    },
+    "baseline": {
+      "ticks": 20384,
+      "edges": 608,
+      "stimulusSha256": "83cca2fa780584095dff71cd9e8566194adac446dd9a1f7cf0efb5bb9af3b49a",
+      "summary": [
+        "END",
+        1,
+        10,
+        1,
+        0,
+        0,
+        168
+      ],
+      "rtlSha256": "49eb8c0536709536c290acae409004ba21c091890042c9c52b5001870aad38ef",
+      "netlistSha256": "49eb8c0536709536c290acae409004ba21c091890042c9c52b5001870aad38ef"
+    },
+    "first_run": {
+      "ticks": 20384,
+      "edges": 606,
+      "stimulusSha256": "bacede1b8dda814af45788d84b9315621a04bbc691846cc0c46119bd5ee61edd",
+      "summary": [
+        "END",
+        1,
+        10,
+        1,
+        0,
+        1,
+        168
+      ],
+      "rtlSha256": "823e1f9faeb5fe50df0595191e7551f50df30f82117502a29349d8e72b09cf6a",
+      "netlistSha256": "823e1f9faeb5fe50df0595191e7551f50df30f82117502a29349d8e72b09cf6a"
+    },
+    "last_samples": {
+      "ticks": 20384,
+      "edges": 608,
+      "stimulusSha256": "7a5596ec1d42af34076ab08f0412c80dfa3bf086a6a3116f8eb3998f95daea29",
+      "summary": [
+        "END",
+        1,
+        10,
+        1,
+        0,
+        1,
+        168
+      ],
+      "rtlSha256": "f0cd8a99cf6837fcff78b671c8adf5cb8048b369807cf5df2359a69b188a4dd1",
+      "netlistSha256": "f0cd8a99cf6837fcff78b671c8adf5cb8048b369807cf5df2359a69b188a4dd1"
+    },
+    "combined": {
+      "ticks": 20384,
+      "edges": 606,
+      "stimulusSha256": "35b97567dbc8f82f6659bf7c1fdd0cd98880901ee3994984a2402eef035f37b7",
+      "summary": [
+        "END",
+        1,
+        10,
+        1,
+        0,
+        1,
+        168
+      ],
+      "rtlSha256": "7a91161282aa109f58b6754aacc89c24003576c9dd0621dfe795081c78c8b50f",
+      "netlistSha256": "7a91161282aa109f58b6754aacc89c24003576c9dd0621dfe795081c78c8b50f"
+    },
+    "common": {
+      "ticks": 20384,
+      "edges": 608,
+      "stimulusSha256": "5ca0dee44ef3040974fe8d0dcdacabcafc019f9ae63e48f6a7878253f53d916c",
+      "summary": [
+        "END",
+        1,
+        10,
+        1,
+        0,
+        0,
+        168
+      ],
+      "rtlSha256": "49eb8c0536709536c290acae409004ba21c091890042c9c52b5001870aad38ef",
+      "netlistSha256": "49eb8c0536709536c290acae409004ba21c091890042c9c52b5001870aad38ef"
+    },
+    "restart_field": {
+      "ticks": 40544,
+      "edges": 1218,
+      "stimulusSha256": "e647ab2c97cf06425993b959c259c56f705dea812cf77f1fd72ea8f5a7ab607e",
+      "summary": [
+        "END",
+        2,
+        19,
+        1,
+        1,
+        0,
+        336
+      ],
+      "rtlSha256": "1c03f727200488bd055bf71d25491a0725dd4f7c1af9f66b2e0bf77567f8bf9f",
+      "netlistSha256": "1c03f727200488bd055bf71d25491a0725dd4f7c1af9f66b2e0bf77567f8bf9f"
+    },
+    "restart_order": {
+      "ticks": 40544,
+      "edges": 1218,
+      "stimulusSha256": "0b1bf052d286bcb9f46a19e50fd7481387bc190c104d3d04a89cea0d00bbe024",
+      "summary": [
+        "END",
+        2,
+        19,
+        1,
+        1,
+        0,
+        336
+      ],
+      "rtlSha256": "b03baf34e48e17afb634693a5542a9c9b76b5c8332c969bd91c8d514586849fd",
+      "netlistSha256": "b03baf34e48e17afb634693a5542a9c9b76b5c8332c969bd91c8d514586849fd"
+    }
+  },
+  "yosys": "Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+  "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+  "cells": 394,
+  "digests": {
+    "netlist.v": "76f5a16620dea97e5bdf608a952490703dc48d137fa1d9c8817d854fe7367af6",
+    "proof.log": "483172fbaad25243d0a52113f0ff39830d70c93950fcbfe21f15ace6fdc8a380",
+    "build.log": "68aae2189aa5c57cbf83d6cf4a3e69826db2bdc4679b11c1c3c8b8fef135971d",
+    "original.log": "99da9db20b64618b7e0ff5098380db00f773608e71bac3d0b3407457015ee2bd",
+    "baseline.log": "49eb8c0536709536c290acae409004ba21c091890042c9c52b5001870aad38ef",
+    "first_run.log": "823e1f9faeb5fe50df0595191e7551f50df30f82117502a29349d8e72b09cf6a",
+    "last_samples.log": "f0cd8a99cf6837fcff78b671c8adf5cb8048b369807cf5df2359a69b188a4dd1",
+    "combined.log": "7a91161282aa109f58b6754aacc89c24003576c9dd0621dfe795081c78c8b50f",
+    "common.log": "49eb8c0536709536c290acae409004ba21c091890042c9c52b5001870aad38ef",
+    "restart_field.log": "1c03f727200488bd055bf71d25491a0725dd4f7c1af9f66b2e0bf77567f8bf9f",
+    "restart_order.log": "b03baf34e48e17afb634693a5542a9c9b76b5c8332c969bd91c8d514586849fd"
+  }
+}

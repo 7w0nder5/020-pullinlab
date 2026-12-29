@@ -1,0 +1,23 @@
+read_verilog -formal -sv ratio.sv properties.sv
+design -save original
+prep -top code_properties -flatten
+sat -prove single_error 1 -verify
+sat -prove double_error 1 -verify
+sat -prove wrong_key 1 -verify
+sat -prove mixed_error 1 -verify
+sat -prove digit_ok 1 -verify
+design -load original
+prep -top timing_properties -flatten
+memory_map
+opt
+sat -seq 2 -prove-skip 1 -prove restart 1 -verify
+sat -seq 2 -prove-skip 1 -prove capture 1 -verify
+sat -seq 2 -prove-skip 1 -prove hold 1 -verify
+sat -seq 2 -prove-skip 1 -prove progress 1 -verify
+sat -seq 2 -prove-skip 1 -prove report 1 -verify
+sat -seq 2 -prove-skip 1 -prove fail_closed 1 -verify
+sat -seq 2 -prove-skip 1 -prove quiet 1 -verify
+sat -seq 2 -prove-skip 1 -prove correct_read 1 -verify
+sat -seq 2 -prove-skip 1 -prove retain 1 -verify
+sat -seq 2 -prove-skip 1 -prove range_step 1 -verify
+sat -seq 2 -prove-skip 1 -prove initial_products 1 -verify

@@ -1,0 +1,18 @@
+read_verilog -formal -sv gate.sv properties.sv
+design -save original
+prep -top digit_properties -flatten
+sat -prove remainder 1 -verify
+sat -prove identity 1 -verify
+sat -prove range_safe 1 -verify
+design -load original
+prep -top driver_properties -flatten
+sat -seq 2 -prove-skip 1 -prove reset_safe 1 -verify
+sat -seq 2 -prove-skip 1 -prove entry 1 -verify
+sat -seq 2 -prove-skip 1 -prove progress 1 -verify
+sat -seq 2 -prove-skip 1 -prove stop 1 -verify
+sat -seq 2 -prove-skip 1 -prove locked 1 -verify
+sat -seq 2 -prove-skip 1 -prove arm 1 -verify
+sat -seq 2 -prove-skip 1 -prove capture 1 -verify
+sat -seq 2 -prove-skip 1 -prove timeout 1 -verify
+sat -seq 2 -prove-skip 1 -prove cancellation 1 -verify
+sat -seq 2 -prove-skip 1 -prove checked 1 -verify

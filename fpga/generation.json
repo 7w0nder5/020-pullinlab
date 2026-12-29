@@ -1,0 +1,163 @@
+{
+  "schema": "pullinlab-fpga-generation-v1",
+  "header": "PL20v001",
+  "recordBytes": 16,
+  "frameCount": 5120,
+  "expectedBytes": 81928,
+  "ordering": [
+    "case",
+    "phase",
+    "rule",
+    "delay"
+  ],
+  "caseIds": [
+    9,
+    171,
+    173,
+    23248
+  ],
+  "phases": 32,
+  "rules": [
+    {
+      "threshold": 1504,
+      "n": 1
+    },
+    {
+      "threshold": 1504,
+      "n": 4
+    },
+    {
+      "threshold": 1536,
+      "n": 4
+    },
+    {
+      "threshold": 1696,
+      "n": 1
+    }
+  ],
+  "delays": [
+    0,
+    8,
+    16,
+    24,
+    32,
+    48,
+    64,
+    96,
+    128,
+    256
+  ],
+  "cases": [
+    {
+      "id": 9,
+      "drive": "step",
+      "voltagePct": 94,
+      "dampingMilli": 0,
+      "riseCycles": 0,
+      "observationTicks": 458,
+      "hitUs": 8.939909862120032,
+      "romWords": 1024,
+      "romSha256": "a5f903ee2d6de4162a6029d68f4be28192636f9bd6913b4dc254d09eb0f16e60"
+    },
+    {
+      "id": 171,
+      "drive": "step",
+      "voltagePct": 96,
+      "dampingMilli": 5,
+      "riseCycles": 0,
+      "observationTicks": 408,
+      "hitUs": 7.955809027326382,
+      "romWords": 1024,
+      "romSha256": "e023a0b861a52af801872474723fec1bbd09ef2df367c9d6b2b870bc9124dc05"
+    },
+    {
+      "id": 173,
+      "drive": "step",
+      "voltagePct": 98,
+      "dampingMilli": 5,
+      "riseCycles": 0,
+      "observationTicks": 372,
+      "hitUs": 7.257802905802748,
+      "romWords": 1024,
+      "romSha256": "015f477b876e9487a24555bf30c3cdbdfb81822bd8921b566c08e7fc36910769"
+    },
+    {
+      "id": 23248,
+      "drive": "ramp",
+      "voltagePct": 101,
+      "dampingMilli": 214,
+      "riseCycles": 0.5,
+      "observationTicks": 780,
+      "hitUs": 15.224896910895895,
+      "romWords": 1024,
+      "romSha256": "cbef3d3a9ea201f6595025449646946bcd389b42944a42b8a9b12567db7cb400"
+    }
+  ],
+  "record": {
+    "byteOrder": "big-endian",
+    "fields": [
+      {
+        "bytes": "0-3",
+        "name": "caseId",
+        "absent": null
+      },
+      {
+        "bytes": "4",
+        "name": "phase",
+        "absent": null
+      },
+      {
+        "bytes": "5",
+        "name": "rule",
+        "absent": null
+      },
+      {
+        "bytes": "6-7",
+        "name": "delayTicks",
+        "absent": null
+      },
+      {
+        "bytes": "8-9",
+        "name": "firstAlarmTick",
+        "absent": 65535
+      },
+      {
+        "bytes": "10-11",
+        "name": "cutTick",
+        "absent": 65535
+      },
+      {
+        "bytes": "12",
+        "name": "finalRunLength",
+        "absent": null
+      },
+      {
+        "bytes": "13",
+        "name": "flags",
+        "bits": {
+          "0": "alarm",
+          "1": "overflow",
+          "2": "sawFirstTrip",
+          "3": "cutActive"
+        }
+      },
+      {
+        "bytes": "14",
+        "name": "firstIndex",
+        "absent": null
+      },
+      {
+        "bytes": "15",
+        "name": "validSamples",
+        "absent": null
+      }
+    ]
+  },
+  "summary": {
+    "alarms": 3800,
+    "cuts": 2252,
+    "overflows": 0
+  },
+  "expectedSha256": "2ae5cdf6425fdbca81d7d829798af436114abe6b8f78c61dcf5af11a9862e27d",
+  "generatedIncludeSha256": "fca2256949ced91bff061d21c5a2cba6eea7846a93732d6901b601fd23af541f"
+}

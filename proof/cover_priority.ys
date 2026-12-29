@@ -1,0 +1,3 @@
+read_verilog -D FORMAL -sv -formal rtl/threshold_trip.sv rtl/threshold_reference.sv rtl/cutoff_controller.sv proof/full_parameter_formal.sv
+prep -top full_parameter_formal -flatten
+sat -seq 4 -set reset 0 -set arm 0 -set valid 0 -set hold_minus_one 0 -set threshold 8 -set sample 0 -set delay_ticks 0 -set-at 1 reset 1 -set-at 1 arm 1 -set-at 1 valid 1 -set-at 2 arm 1 -set-at 2 valid 1 -set-at 2 threshold 7 -set-at 2 delay_ticks 511 -set-at 2 cover_reset_priority 1 -set-at 3 cover_arm_priority 1 -set-at 4 cover_valid_pause 1 -set-at 4 cover_config_held 1 -show-inputs -show-outputs -dump_vcd out/proof/cover_priority.vcd

@@ -47,8 +47,7 @@ function audit(hold){
       if (run.alarmUs===null && run.hitUs===null) throw Error('Expected a trip or stop')
       range.value=Math.floor((run.alarmUs??run.samples.at(-1).us)/result.device.periodUs*128+1e-8)
       paintTime()
-      el('time').focus({preventScroll:true})
-      document.querySelector('main').scrollIntoView()
+      jumpLab('experiment','time')
     }
     replay.append(btn)
   }
@@ -83,18 +82,22 @@ function sweep(){
     btn.tabIndex=-1
     btn.onclick=()=>{
       preset({...DEFAULTS,voltagePct:pct,dampingMilli:damping})
-      el('voltagePct').focus({preventScroll:true})
-      document.querySelector('main').scrollIntoView()
+      jumpLab('experiment','voltagePct')
     }
     grid.append(btn)
   }
   const buttons=[...grid.querySelectorAll('button')]
   buttons[0].tabIndex=0
+  grid.onfocusin=event=>{
+    if(buttons.includes(event.target)) for(const b of buttons)b.tabIndex=b===event.target?0:-1
+  }
   grid.onkeydown=event=>{
     const i=buttons.indexOf(event.target)
     const delta={ArrowLeft:-1,ArrowRight:1,ArrowDown:voltages.length,ArrowUp:-voltages.length}[event.key]
     if(i<0||!delta)return
     event.preventDefault()
+    if((event.key==='ArrowRight' && i%voltages.length===voltages.length-1) ||
+       (event.key==='ArrowLeft' && i%voltages.length===0))return
     const next=buttons[i+delta]
     if(next){
       for(const b of buttons)b.tabIndex=b===next?0:-1
@@ -124,11 +127,29 @@ el('file').onchange=async event=>{
   if(!file)return
   try{
     if(file.size>16384)throw Error('size')
-    const data=validate(JSON.parse((await file.text()).replace(/^\uFEFF/,'')))
-    update(data,true)
-    text('feedback',tr('已载入，曲线已复算。','Loaded and recomputed.'))
+    const data=JSON.parse((await file.text()).replace(/^\uFEFF/,''))
+    if(data && Object.hasOwn(data,'format')){
+      restoreProject(projectSetup(data,PAIR_DATA))
+      notifyLab(tr('项目已恢复。','Project restored.'))
+      return
+    }else if(data && Object.hasOwn(data,'front')){
+      loadProbe(data)
+      if(el('project').open)el('project').close()
+      jumpLab('phaseLab','phaseIndex')
+    }else {
+      loadProbe({config:validate(data),drive:'step',phase:0,front:IDEAL})
+      if(el('project').open)el('project').close()
+      jumpLab('experiment','voltagePct')
+    }
+    const message=tr('已载入，曲线已复算。','Loaded and recomputed.')
+    text('feedback',message)
+    text('phaseMessage',message)
   }catch{
-    text('feedback',tr('参数无效，已保留当前设置。请使用本页面保存的 JSON。','Invalid settings. The current case is unchanged. Use JSON saved by this lab.'))
+    const message=tr('参数无效，已保留当前设置。请使用本页面保存的 JSON。','Invalid settings. The current case is unchanged. Use JSON saved by this lab.')
+    text('feedback',message)
+    text('phaseMessage',message)
+    text('projectStatus',message)
+    notifyLab(message)
   }finally{event.target.value=''}
 }
 function guide(){
@@ -143,7 +164,10 @@ m x″ + b x′ + kx = εAV² / [2(g − x)²]
 Vπ = √[8kg³ / (27εA)]</code>
     <h3>3　判断报警是否可靠</h3>
     <p>在「报警反例」里，电容比跨过 1.5 后极板仍可回落。把连续样本数调高，再回到默认工况观察报警延时。CSV 包含两路轨迹至触限或观察结束，空白的扫描时间表示未发生事件。</p>
-    <h3>适用范围</h3><p>模型使用线性弹簧、黏性阻尼和理想平行板，忽略边缘场、板弯曲、寄生与接触反弹。静态点表明自由平衡位置，动态触限仅表示本次观测到达数值限位。本页面在本机运行。</p>`,
+    <h3>4　改变采样时钟</h3><p>第 04 区载入临界案例，将偏移从 10 调至 9。机械触限时刻不变，读出判定发生变化。第 05 区可逐一回放理想读出下的翻转。用「保存读出实验」保留全部读出设置，侧栏「保存参数」只保留器件、驱动和 N。</p>
+    <h3>5　从读出到控制</h3><p>第 06 区拆开寄生和限带的影响。第 07 区只在选型组调整报警规则，再查看不同阻尼下的结果。第 08 区比较逐拍变化和整帧不变的码误差。</p>
+    <h3>6　检查断电后的运动</h3><p>在第 09 区载入惯性触限案例，将延迟改为零。再到第 10 区改变放电电阻，观察位移峰值和电荷。第 09 区和第 10 区共用一次报警，均关闭码误差。</p>
+    <h3>适用范围</h3><p>模型使用线性弹簧、黏性阻尼和理想平行板，忽略边缘场、板弯曲与接触反弹。第 04 区的寄生电容仅进入读出链路。动态触限仅表示本次观测到达数值限位。本页面在本机运行。</p>`,
     `<h2>Reading the experiment</h2>
     <h3>1　Apply the same final voltage</h3>
     <p>Both start at rest. Orange applies a step. Teal rises linearly and holds. The window spans twelve natural periods (${fmt(PERIODS*d.periodUs)} µs). Select a trace or drag the timeline. Integration ends at 80% of the initial gap and the plate freezes at the stop.</p>
@@ -152,7 +176,11 @@ Vπ = √[8kg³ / (27εA)]</code>
 m x″ + b x′ + kx = εAV² / [2(g − x)²]
 Vπ = √[8kg³ / (27εA)]</code>
     <h3>3　Check the trip</h3><p>In False alarm, capacitance exceeds 1.5 C₀ but the plate returns. Try changing the persistence on the default setup. Traces end at the stop or the end of the window. Blank times in the grid CSV mean an event was not observed.</p>
-    <h3>Scope</h3><p>Linear spring, viscous damping and ideal parallel plates. No fringing, plate bending, parasitics or rebound. A stop means the simulated travel reached a defined limit. All computation is local.</p>`)
+    <h3>4　Shift the clock</h3><p>In 04 load the close call, then change the offset from 10 to 9. The stop stays fixed as the verdict changes. Replay ideal switches in 05. Save readout JSON retains the full experiment. The sidebar saves device, drive settings and N only.</p>
+    <h3>5　From readout to control</h3><p>Separate parasitics and bandwidth in 06. Tune the alarm on one group in 07, then inspect unseen damping values. In 08 compare fresh code errors with a fixed offset.</p>
+    <h3>6　Follow the plate after a trip</h3><p>Load the inertia example in 09 and set the delay to zero. In 10 vary the discharge resistor and inspect peak travel and charge. Both sections share one alarm with code errors turned off.</p>
+    <h3>Scope</h3><p>Linear spring, viscous damping and ideal parallel plates. No fringing, plate bending or rebound. The parasitic in 04 affects readout only. A stop means travel reached a defined limit. All computation is local.</p>`)
+  openStudyGuide()
   el('guide').showModal()
 }
 el('help').onclick=()=>{pause();guide()}
@@ -171,9 +199,43 @@ function language(){
   audit(params.holdSamples)
   paintControls()
   paintMetrics()
+  renderReadout()
+  bookShowCount()
+  renderProjectNavigation()
+  renderDesign()
+  renderComparison()
+  renderAtlas()
+  renderUart()
+  renderLink()
+  renderFaults()
+  renderDecoder()
+  renderBurst()
+  renderTube()
+  renderObserver()
+  renderDiagnosis()
+  renderEndurance()
+  renderSpectrum()
+  renderRing()
+  renderBarrier()
+  renderRobust()
+  renderGuard()
+  renderFold()
+  renderPulse()
+  renderPort()
+  renderPacked()
+  renderGate()
+  renderDuration()
+  renderRatio()
+  renderBeam()
+  renderRepeat()
+  renderFlex()
+  renderRefit()
+  renderPlan()
+  renderProofLab()
   draw()
 }
 el('lang').onclick=()=>{english=!english;text('feedback','');language()}
 language()
+openLabHash()
 new ResizeObserver(draw).observe(el('chart'))
 document.addEventListener('visibilitychange',()=>{if(document.hidden) pause()})

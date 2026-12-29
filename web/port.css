@@ -1,0 +1,45 @@
+#portLab .scan-title{justify-content:space-between}
+#portExamples button,#portLab .flex-settings button{border:1px solid #b5cdce}
+#portExamples button[aria-pressed=true]{background:#00635f;color:white}
+#portLab button:disabled{opacity:.55}
+#portSummary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
+#portSummary div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px 8px;background:#e8f5f2;color:#00544e;border-radius:8px;padding:11px 14px;font-size:14px}
+#portSummary b{font:600 17px var(--mono)}
+#portSummary div[data-pass=false]{background:#fff1e4;color:#8a3b03}
+#portLab .beam-panel p{color:var(--aqua);font:600 15px/1.45 var(--mono);text-align:center;margin:11px 0 0}
+#portGraph svg{cursor:crosshair}
+#portLab .beam-panel svg{display:block}
+#portPulseControls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0}
+#portPulseControls label{display:grid;grid-template-rows:1fr auto;gap:6px;font-size:14px;font-weight:600}
+#portPulseControls input{border:1px solid #b5cdce;border-radius:7px;padding:9px;min-width:0;font:600 15px var(--mono);width:100%}
+#portCursor{flex:1;min-width:100px;accent-color:var(--teal)}
+#portLab .flex-settings [aria-pressed=true],#portRows [aria-pressed=true]{background:#00635f;color:#fff}
+#portLab .port-table{overflow-x:auto;margin:15px 0}
+#portLab table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font:14px var(--mono)}
+#portLab caption{text-align:left;white-space:normal;font:600 15px/1.5 system-ui;padding:6px 0}
+#portLab table th,#portLab table td{padding:7px 10px;border-bottom:1px solid #c3d5d7}
+#portLab table th{font:600 14px system-ui}
+#portLab table button{padding:7px 12px;min-width:70px;border:1px solid #b5cdce}
+#portRows tr[data-chosen=true]{background:#e8f5f2;color:#00544e}
+#portLab table th:first-child{text-align:left}
+#portLab button:focus-visible{outline:3px solid #b75900;outline-offset:2px}
+#portLab .flex-info{margin-top:12px}
+#portLab .flex-info h3{margin:0 0 6px}
+@container(max-width:440px){
+ #portLab .beam-panel text{font-size:18px}
+}
+#portDetail{display:flex;flex-wrap:wrap;gap:8px 20px;font:14px/1.6 var(--mono)}
+#portDetail i{display:inline-block;height:11px;width:11px;border:1px solid #2345;margin-right:6px;border-radius:2px}
+#portLab .beam-panel p{font-size:14px}
+@media(max-width:860px){
+ #portPulseControls{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #portSummary div{display:grid}
+}
+@media(max-width:540px){
+ #portLab .flex-settings{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+ #portSummary{grid-template-columns:minmax(0,1fr)}
+ #portSummary div{display:flex;padding:8px;font-size:13px}
+ #portSummary b{font-size:14px}
+ #portPulseControls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #portCursor{width:100%}
+}

@@ -1,5 +1,6 @@
 :root{--ink:#122f3c;--muted:#516b75;--line:#dce4e4;--teal:#006d68;--bg:#f3f6f5;--dark:#0a202f;--light:#a9c1d0;--orange:#ffad6b;--aqua:#51e3cf;--mono:"Cascadia Mono",Consolas,monospace}
 *{box-sizing:border-box}
+[hidden]:not([hidden="until-found"]){display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
 button,summary,input{font:inherit}
 button,summary{cursor:pointer;color:inherit;touch-action:manipulation}

@@ -1,0 +1,35 @@
+#observerLab button:not(.dark),#observerForm input{border:1px solid #abc5c8}
+#observerLab button:disabled{opacity:.55;cursor:default}
+#observerSeek{margin:16px 0 12px;gap:9px}
+#observerCursor{flex:1 1 180px;min-width:80px;accent-color:#00645f}
+#observerPosition{font:600 14px var(--mono)}
+#observerGraph{margin-top:15px}
+#observerGraph div{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 10px}
+#observerGraph span{font:14px/1.5 var(--mono)}
+#observerGraph svg{width:100%;display:block;margin:3px 0 12px}
+#observerValues{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#observerVerdict{color:#00593e;margin:0}
+#observerVerdict:not([data-status="0"]){color:#943c02}
+#observerWidth{font:600 14px var(--mono)}
+#observerLab .beam-card p,#observerMissing{font-size:14px;line-height:1.55;margin:10px 0}
+#observerMissing{font-weight:600}
+#observerCodes{display:flex;gap:5px;flex-wrap:wrap}
+#observerCodes button{font:600 14px var(--mono);padding:7px 8px}
+#observerLab #observerCodes button[aria-pressed=true]{background:#00635f;color:white;border-color:#00635f}
+#observerForm{display:flex;align-items:center;gap:7px 10px;flex-wrap:wrap;font-size:14px;margin-top:12px;border-top:1px solid #c9dede;padding-top:12px}
+#observerInput{font:16px var(--mono);min-height:36px;padding:5px;width:8ch;color:inherit;border-radius:6px}
+#observerStart{accent-color:#00645f}
+#observerLab #observerChanges{margin-bottom:0}
+#observerBytes{display:grid;gap:6px;margin-top:12px}
+#observerBytes>div{display:grid;grid-template-columns:6em repeat(8,minmax(0,1fr));gap:4px;align-items:center;font-size:14px}
+#observerBytes code{padding:6px 0;border-radius:4px;background:#e1efee;text-align:center;font:600 15px var(--mono);color:#183f4b}
+#observerBytes code span{font:12px/1.5 var(--sans,sans-serif);display:block}
+#observerBytes code.changed{color:#7c3000;background:#ffddbd}
+@media(max-width:720px){
+  #observerBytes>div{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #observerBytes strong{grid-column:1/-1}
+  #observerSeek>button{order:2}
+  #observerCursor{flex-basis:42%}
+  #observerGraph span{font-size:13px}
+  #observerGraph svg{min-height:14px}
+}

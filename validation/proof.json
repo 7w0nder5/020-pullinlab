@@ -1,0 +1,190 @@
+{
+  "schema": "pullinlab-full-parameter-proof-v1",
+  "generatedAtUtc": "2026-12-28T17:00:45.496976Z",
+  "commands": {
+    "recompute": "python -B proof/run.py --yosys <yosys-executable> --iv-root <Icarus-root>",
+    "pathMode": "When both tools are on PATH, omit --yosys and --iv-root."
+  },
+  "tools": {
+    "yosys": "Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+    "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)"
+  },
+  "sourceSha256": {
+    "rtl/threshold_trip.sv": "43f0ee78e8e0eb9aaa6c627f6ab6b35e8409ef8e037ac8c833d912827b61d025",
+    "rtl/threshold_reference.sv": "9c11de6532394fcef65c2dea82585edcc151ee2896188ff9e80aae7a37f70307",
+    "rtl/cutoff_controller.sv": "aceb5a61ac6cfe9f1031f186d227aba0b2f340917bf968ab111c28a5ae94ffe6",
+    "proof/cover_delay0.ys": "c25f512536de89367ff2bd5ba234f4999b931bf65954c9d61d03c38783307b38",
+    "proof/cover_delay1.ys": "ed30bc4b6933acc4c31c6f552355d8007e2e8f8a3ae4bac44623a4583befc17a",
+    "proof/cover_delay511.ys": "bbc337e878542a3fc92578e1e67e7083c88a94ad1562cad7750a9afcb32ff633",
+    "proof/cover_index255.ys": "a7b63678d167bdb82d9f3a447b7c1e4f652e04ca13b5cdddf92ef1ce9d9b243c",
+    "proof/cover_overflow257.ys": "86b4b4a52199e2cfda814a7729d912c2631b08274befbb8d518d9e239ad88ff6",
+    "proof/cover_priority.ys": "49db599fb9353790dc72257034c8a647a60953eed0b3478716fc44bf99a65a78",
+    "proof/cutoff_controller_mutant.sv": "fe797a391d5e38c7d0f6ab960942210658e3ab94f1e31ca93e66cb2a55e70773",
+    "proof/full_parameter_formal.sv": "4822a0b5d580d119cc6ab80a02122bfd400b6cbe4916e6d95cb223cccdad2e07",
+    "proof/mutation_tb.sv": "f83513b62a65ed11e24e272d09daaf42929d63f0b8ab33feb56b56ae0f42c4fa",
+    "proof/prove.ys": "e92eba04c3ac15afec9c091507ae3468d0903f8eeb4cef65d39661812cf2613f",
+    "proof/README.md": "517621b9887e3ce827a5d716ac9cfeb391374969996f963b2554217d613144ff",
+    "proof/replay_tb.sv": "d802e2eaf45a50189e1d2d395b6d5d69ea9925c74afab39d1da91bdbe40ac0a5",
+    "proof/run.py": "5230b9977de73329f2149ea3e33826ac90a578af771b3626ff7ac0486d7271d8"
+  },
+  "formal": {
+    "proofSuccesses": 4,
+    "proofSeconds": 1.2214194999978645,
+    "semantics": "synchronous two-state, arbitrary inputs; reset establishes the relation, consistent and properties_ok each have a one-step inductive proof, and properties_ok also has a reset-based depth-3 check",
+    "parameterBounds": {
+      "threshold": [
+        0,
+        8191
+      ],
+      "holdMinusOne": [
+        0,
+        15
+      ],
+      "delayTicks": [
+        0,
+        511
+      ]
+    },
+    "absoluteDeadlineCounterBits": 10,
+    "maximumDeadlineDistance": 511
+  },
+  "covers": [
+    {
+      "label": "priority",
+      "targets": [
+        "cover_reset_priority",
+        "cover_arm_priority",
+        "cover_valid_pause",
+        "cover_config_held"
+      ],
+      "formalDepth": 4,
+      "formalSeconds": 0.7735096000033082,
+      "stimulusRows": 3,
+      "finalVcdTime": 4,
+      "vcdSha256": "c43631c6e6c4c021073f5bd8a1cb7844b5ee118c06037484d0ab10c9f1e59f88",
+      "stimulusSha256": "2b5af0683a7c000126e274a395508316dbf8c502da8974ff9c8b41da9d0e6ee3"
+    },
+    {
+      "label": "delay0",
+      "targets": [
+        "cover_delay0_trip",
+        "cover_alarm_lock",
+        "cover_cut_lock"
+      ],
+      "formalDepth": 5,
+      "formalSeconds": 0.7962446999954409,
+      "stimulusRows": 4,
+      "finalVcdTime": 5,
+      "vcdSha256": "4d04e106c2866fed0d61fa9c5e12f892c8fc0e037b9eb50f7653430fd3a59f79",
+      "stimulusSha256": "dba6b323473bc2328a7d7a5350d262a0b71b50bc42fea63ccfba28ceceb9f631"
+    },
+    {
+      "label": "delay1",
+      "targets": [
+        "cover_delay1_cut"
+      ],
+      "formalDepth": 5,
+      "formalSeconds": 0.7957918999964022,
+      "stimulusRows": 4,
+      "finalVcdTime": 5,
+      "vcdSha256": "522cb1c8b92490ff99464747718ab8ffdd9c3983fcb2b89b90f3795fad3f53f1",
+      "stimulusSha256": "0649010b8201697c5f0913999829b9e2d8e7d6f222e3943d1818e23630edf711"
+    },
+    {
+      "label": "delay511",
+      "targets": [
+        "cover_delay511_cut"
+      ],
+      "formalDepth": 515,
+      "formalSeconds": 25.960483199996816,
+      "stimulusRows": 514,
+      "finalVcdTime": 515,
+      "vcdSha256": "55e2121d20abcedd16f3073599e72c85deffca00e0d866ab1266d7d53a1c1c56",
+      "stimulusSha256": "6bc3d6b6d70fe7b86ce7bc4f31ad98021aea434960b436d5b3a51aafef400e7c"
+    },
+    {
+      "label": "index255",
+      "targets": [
+        "cover_index255"
+      ],
+      "formalDepth": 259,
+      "formalSeconds": 13.00222400000348,
+      "stimulusRows": 258,
+      "finalVcdTime": 259,
+      "vcdSha256": "bc3c538d62150b3b95369aefb1dc9b6e310ac7f0d9a4790845fd0621909c7636",
+      "stimulusSha256": "a6c36a15ff9ec2f66c7c0a48c9930d25f7a6606d422be6a305f8bb4a3d13dcc1"
+    },
+    {
+      "label": "overflow257",
+      "targets": [
+        "cover_overflow257"
+      ],
+      "formalDepth": 260,
+      "formalSeconds": 12.767116200004239,
+      "stimulusRows": 259,
+      "finalVcdTime": 260,
+      "vcdSha256": "de82e1d7654e9ae70c28a8b103da4306ecd8283ed888614f94631f4bd50acec5",
+      "stimulusSha256": "100a21cc8995164e6900b7ff3f113b47cfdd8f78278f0368571fc026b1fe404e"
+    }
+  ],
+  "rtlReplay": {
+    "compileSeconds": 0.18490510000265203,
+    "results": [
+      {
+        "label": "priority",
+        "rows": 3,
+        "mismatches": 0,
+        "seconds": 0.05207700000028126
+      },
+      {
+        "label": "delay0",
+        "rows": 4,
+        "mismatches": 0,
+        "seconds": 0.035328300000401214
+      },
+      {
+        "label": "delay1",
+        "rows": 4,
+        "mismatches": 0,
+        "seconds": 0.03478059999906691
+      },
+      {
+        "label": "delay511",
+        "rows": 514,
+        "mismatches": 0,
+        "seconds": 0.0398295999984839
+      },
+      {
+        "label": "index255",
+        "rows": 258,
+        "mismatches": 0,
+        "seconds": 0.0368979999984731
+      },
+      {
+        "label": "overflow257",
+        "rows": 259,
+        "mismatches": 0,
+        "seconds": 0.04151570000249194
+      }
+    ],
+    "mismatches": 0
+  },
+  "mutation": {
+    "description": "D=1 waits one extra physical edge",
+    "detected": true,
+    "witnessEdge": 4,
+    "goodCut": 1,
+    "mutatedCut": 0,
+    "compileSeconds": 0.1433104999960051,
+    "seconds": 0.03513150000071619
+  },
+  "protectedSourcesUnchanged": true,
+  "runtimeSeconds": 56.811509999999544,
+  "limitations": [
+    "The proof uses synchronous two-state semantics and does not model metastability, clock-domain crossings, analog switch delay, placement, routing, timing, power or a physical board.",
+    "The modulo-1024 deadline reference is valid because delay_ticks is at most 511; no scheduled event can survive a full counter wrap.",
+    "Cover traces establish reachability for the listed transition classes. They do not enumerate every possible input history.",
+    "RTL replay checks stimuli exported from formal witnesses; it is not a gate-level or post-route replay."
+  ],
+  "evidenceSha256": "9229dfa477633519fb2b56c3d7a1cbaa799d937b96ae20e5d5af1b03cecd7bd1"
+}

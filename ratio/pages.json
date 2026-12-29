@@ -1,0 +1,853 @@
+{
+  "valid": 192000,
+  "reduced": 93287,
+  "passes": 1347025603148256,
+  "pages": [
+    {
+      "page": 0,
+      "valid": 2040,
+      "reduced": 0,
+      "maxA": 8,
+      "maxB": 1,
+      "passes": 16969107289920,
+      "sha256": "91cf91c359407e4b41f317a3bb13445ddc2643d20265f4b56eaf013e0dee5841"
+    },
+    {
+      "page": 1,
+      "valid": 2048,
+      "reduced": 0,
+      "maxA": 8,
+      "maxB": 1,
+      "passes": 17035652808704,
+      "sha256": "b9a3f7377d7b0b782f82cd1f9a142d361b05acc82141a2d26c0f00faab09623e"
+    },
+    {
+      "page": 2,
+      "valid": 2048,
+      "reduced": 0,
+      "maxA": 8,
+      "maxB": 1,
+      "passes": 17035652808704,
+      "sha256": "ada604011a2fcb7e1bc61c2c631f355b220858ded8d093715e016d49cd15eafd"
+    },
+    {
+      "page": 3,
+      "valid": 2048,
+      "reduced": 0,
+      "maxA": 8,
+      "maxB": 1,
+      "passes": 17035652808704,
+      "sha256": "262ca7580e2a44487c06a2a893a0512273d1453431b8055428c7675b39027b66"
+    },
+    {
+      "page": 4,
+      "valid": 2048,
+      "reduced": 0,
+      "maxA": 8,
+      "maxB": 1,
+      "passes": 17035652808704,
+      "sha256": "b8f79ecd778e9a8c9db7bae96719900b95290b28731a95b7a9750d6c5ae9beea"
+    },
+    {
+      "page": 5,
+      "valid": 2048,
+      "reduced": 0,
+      "maxA": 8,
+      "maxB": 1,
+      "passes": 17035652808704,
+      "sha256": "63f0feb7e40214232b1d34cad184225fdeca6dc71056dc81e34192b5748adbc3"
+    },
+    {
+      "page": 6,
+      "valid": 2048,
+      "reduced": 0,
+      "maxA": 8,
+      "maxB": 1,
+      "passes": 17035652808704,
+      "sha256": "a73b6fc33dc73e7a813ca54e9b2d59c78bb6da52d982fb67c72c3d96a9e731ee"
+    },
+    {
+      "page": 7,
+      "valid": 2048,
+      "reduced": 0,
+      "maxA": 8,
+      "maxB": 1,
+      "passes": 17035652808704,
+      "sha256": "19addfad1dc14d368d441ed010a422fc4310574b45c09493d32aff3ca5ba4b32"
+    },
+    {
+      "page": 8,
+      "valid": 2048,
+      "reduced": 0,
+      "maxA": 8,
+      "maxB": 1,
+      "passes": 17035652808704,
+      "sha256": "433cff89c66c412c3021958c3a4d807146c23e0daa891e8b47e4234478c59df5"
+    },
+    {
+      "page": 9,
+      "valid": 2048,
+      "reduced": 0,
+      "maxA": 8,
+      "maxB": 1,
+      "passes": 17035652808704,
+      "sha256": "818f2ead0f5009b766f8aa25e5d75e4cc09920ab7f4419030ac9126dfa59c1b8"
+    },
+    {
+      "page": 10,
+      "valid": 2048,
+      "reduced": 0,
+      "maxA": 8,
+      "maxB": 1,
+      "passes": 17035652808704,
+      "sha256": "b44136a585cdf4ee96c5f26e648e1f531f73eb3d9a2a974244013a3098105bc9"
+    },
+    {
+      "page": 11,
+      "valid": 2048,
+      "reduced": 0,
+      "maxA": 8,
+      "maxB": 1,
+      "passes": 17035652808704,
+      "sha256": "b4c3d3372ae1a0cbd0b8036f6a34a793bdc449ddb5cae31d9e7cf03c55fa241f"
+    },
+    {
+      "page": 12,
+      "valid": 2048,
+      "reduced": 0,
+      "maxA": 8,
+      "maxB": 1,
+      "passes": 17035652808704,
+      "sha256": "a8f3279517c6445421f1477dc5d39865b7a1a6ea77cae61eb50c6692b88e0054"
+    },
+    {
+      "page": 13,
+      "valid": 2048,
+      "reduced": 0,
+      "maxA": 8,
+      "maxB": 1,
+      "passes": 17035652808704,
+      "sha256": "e4c081f4196f2037a0d87ecf5d6a20e4c59b3fb451b5cf4642045cb9f465f6ba"
+    },
+    {
+      "page": 14,
+      "valid": 2048,
+      "reduced": 0,
+      "maxA": 8,
+      "maxB": 1,
+      "passes": 17035652808704,
+      "sha256": "0edcbd2394a5ce4be4a77a6e0c00b65208c7896fc5a98f0daec924c90111e418"
+    },
+    {
+      "page": 15,
+      "valid": 2048,
+      "reduced": 0,
+      "maxA": 8,
+      "maxB": 1,
+      "passes": 17035652808704,
+      "sha256": "4e25932d77846a492cb1af8583f3cd483e75ec1c856e73f482e59124e4c4b8cb"
+    },
+    {
+      "page": 16,
+      "valid": 2048,
+      "reduced": 37,
+      "maxA": 8117,
+      "maxB": 1091,
+      "passes": 17035129480047,
+      "sha256": "da227b18da9de9bc16bcdbb6ee7d9d868b0602fc1ec1c9479e322ac4198efa12"
+    },
+    {
+      "page": 17,
+      "valid": 2048,
+      "reduced": 433,
+      "maxA": 8252,
+      "maxB": 1559,
+      "passes": 17004448421163,
+      "sha256": "312fff74e933185fab498457e384be74ed6b504d5126e0f1d85b24d734ab6dc8"
+    },
+    {
+      "page": 18,
+      "valid": 2048,
+      "reduced": 478,
+      "maxA": 8251,
+      "maxB": 1982,
+      "passes": 16954486069908,
+      "sha256": "02c7a31edd07fb6f7450535c65f1a1916aa44616061f8592e006b47c268c2c50"
+    },
+    {
+      "page": 19,
+      "valid": 2048,
+      "reduced": 466,
+      "maxA": 8251,
+      "maxB": 2349,
+      "passes": 16911058235299,
+      "sha256": "d0e5124f18bab72518e403b00fb11ed5bc7d18367e74396aef88e7d3c4a1e421"
+    },
+    {
+      "page": 20,
+      "valid": 2048,
+      "reduced": 461,
+      "maxA": 8253,
+      "maxB": 2601,
+      "passes": 16871352666635,
+      "sha256": "494e676f10ae6ef1d05f072bebe3f90623f404cbdc37ac378ea0af2f18b0fd97"
+    },
+    {
+      "page": 21,
+      "valid": 2048,
+      "reduced": 454,
+      "maxA": 8253,
+      "maxB": 2926,
+      "passes": 16834200224188,
+      "sha256": "b10a0a790bba93723526c31654668e22b46305bed33066fd26abfbafe3370ec6"
+    },
+    {
+      "page": 22,
+      "valid": 2048,
+      "reduced": 450,
+      "maxA": 8253,
+      "maxB": 3285,
+      "passes": 16799068282732,
+      "sha256": "b97e2c00a6dd1edb69cde9a9da2456bcfd36a98baecb7a9df93597312d84df04"
+    },
+    {
+      "page": 23,
+      "valid": 2048,
+      "reduced": 449,
+      "maxA": 8252,
+      "maxB": 3548,
+      "passes": 16765671289933,
+      "sha256": "961162766f07cd3a9b79df7ccef79c23092850af1024b4d21432404012e789e5"
+    },
+    {
+      "page": 24,
+      "valid": 2048,
+      "reduced": 588,
+      "maxA": 8254,
+      "maxB": 3816,
+      "passes": 16724657253366,
+      "sha256": "fa89aa1f83791127262a13bae0b6bf55359158ee9c698508b4eb9e4d392060d4"
+    },
+    {
+      "page": 25,
+      "valid": 2048,
+      "reduced": 1236,
+      "maxA": 8253,
+      "maxB": 4127,
+      "passes": 16594237557591,
+      "sha256": "86c07eb898aa479229f440d809992cb2c8110f737de7580f728e42f40ca0e39f"
+    },
+    {
+      "page": 26,
+      "valid": 2048,
+      "reduced": 1810,
+      "maxA": 8254,
+      "maxB": 4359,
+      "passes": 16406373980380,
+      "sha256": "9d06ede67956ffaf3d3d72948a7c901d399f29cd2de04d15c95b8513e962fcf2"
+    },
+    {
+      "page": 27,
+      "valid": 2048,
+      "reduced": 1868,
+      "maxA": 8253,
+      "maxB": 4635,
+      "passes": 16243622281783,
+      "sha256": "f7a4373d7a6b074632cdf8f58cc0c9c1fef72a07ae64182d778770a52ea2637e"
+    },
+    {
+      "page": 28,
+      "valid": 2048,
+      "reduced": 1815,
+      "maxA": 8254,
+      "maxB": 4895,
+      "passes": 16107081412219,
+      "sha256": "d978ccad02071253c8a95de8b89e2803b174a0109520b5ab9d1b27fa1d94a7ef"
+    },
+    {
+      "page": 29,
+      "valid": 2048,
+      "reduced": 1806,
+      "maxA": 8254,
+      "maxB": 5133,
+      "passes": 15984506550535,
+      "sha256": "d559e05cb20b7c587ef5ea90d971b0ba3fa0c4bdb8442fef164c1243e197d2ec"
+    },
+    {
+      "page": 30,
+      "valid": 2048,
+      "reduced": 1801,
+      "maxA": 8254,
+      "maxB": 5309,
+      "passes": 15871510881329,
+      "sha256": "9479a6a9f12ae36c0fa3a28b9efe679e97014f7d916fd19e76e5604ffd9606a6"
+    },
+    {
+      "page": 31,
+      "valid": 2048,
+      "reduced": 1785,
+      "maxA": 8252,
+      "maxB": 5487,
+      "passes": 15765502142605,
+      "sha256": "1ad2b148cbd510d9bb263d79adb8cd37cb1f5ffe3bfd5c729ec47b08f9405678"
+    },
+    {
+      "page": 32,
+      "valid": 2048,
+      "reduced": 1776,
+      "maxA": 8253,
+      "maxB": 5765,
+      "passes": 15664785089269,
+      "sha256": "0336a29cb96e4a24839f6957397b5a0e8a96233cb281ff764143659b334cbb8c"
+    },
+    {
+      "page": 33,
+      "valid": 2048,
+      "reduced": 1747,
+      "maxA": 8254,
+      "maxB": 5902,
+      "passes": 15568211070624,
+      "sha256": "4071ca45974078632bf8133e7e4508086dc8184cac6d7e0a45107e494120f334"
+    },
+    {
+      "page": 34,
+      "valid": 2048,
+      "reduced": 1710,
+      "maxA": 8254,
+      "maxB": 6139,
+      "passes": 15474930407795,
+      "sha256": "7dad78a88ee01edd604e06cea4ff1c54aa44998196ef520874fe7009d8fe04b3"
+    },
+    {
+      "page": 35,
+      "valid": 2048,
+      "reduced": 1731,
+      "maxA": 8254,
+      "maxB": 6326,
+      "passes": 15384065728826,
+      "sha256": "169bbe4a3dcdf6f1a04a76f863f5e9500a431476ba40d94bbe6f82150a6dcf34"
+    },
+    {
+      "page": 36,
+      "valid": 2048,
+      "reduced": 1697,
+      "maxA": 8254,
+      "maxB": 6527,
+      "passes": 15294705176464,
+      "sha256": "19f1598885c6d65829b72d40e32b088e1d5f04641ac22e83ad5fe1337ccd66f7"
+    },
+    {
+      "page": 37,
+      "valid": 2048,
+      "reduced": 1670,
+      "maxA": 8254,
+      "maxB": 6725,
+      "passes": 15206680573320,
+      "sha256": "7aefc80692f52b5df1986fd9ce14103bfbd4937a48d9f16551159aad0e83625b"
+    },
+    {
+      "page": 38,
+      "valid": 2048,
+      "reduced": 1683,
+      "maxA": 8254,
+      "maxB": 6967,
+      "passes": 15119909364901,
+      "sha256": "b79321af0972eb7054f08666484cfd7010d02203beb2da5fab966f1e368218f7"
+    },
+    {
+      "page": 39,
+      "valid": 2048,
+      "reduced": 1635,
+      "maxA": 8254,
+      "maxB": 7141,
+      "passes": 15034319702366,
+      "sha256": "fbb7e8b66d579173901e31f5fd0e79dbc85414ebb50135fc01443155ce2dc0fd"
+    },
+    {
+      "page": 40,
+      "valid": 2048,
+      "reduced": 1659,
+      "maxA": 8254,
+      "maxB": 7337,
+      "passes": 14949709472649,
+      "sha256": "166836e130f76b26248ba4455c6f9fc41abef17c8377b5016ca8762567f5113a"
+    },
+    {
+      "page": 41,
+      "valid": 2048,
+      "reduced": 1642,
+      "maxA": 8254,
+      "maxB": 7539,
+      "passes": 14865751808895,
+      "sha256": "31e56493dbeee50e5bd24c76ebd8605e0aa106b996ad4a61650c129c59a48024"
+    },
+    {
+      "page": 42,
+      "valid": 2048,
+      "reduced": 1584,
+      "maxA": 8254,
+      "maxB": 7772,
+      "passes": 14782380461885,
+      "sha256": "70a95e749744f4b2bf6d0cedeb37c66109081b7497066e486a5127dc18f43425"
+    },
+    {
+      "page": 43,
+      "valid": 2048,
+      "reduced": 1604,
+      "maxA": 8252,
+      "maxB": 7975,
+      "passes": 14699418159039,
+      "sha256": "4a3e1b704d11f5518ef61068bb41b3d8f9eb903ad79a54c1ea9b0ada85226b32"
+    },
+    {
+      "page": 44,
+      "valid": 2048,
+      "reduced": 1581,
+      "maxA": 8254,
+      "maxB": 8189,
+      "passes": 14616573640100,
+      "sha256": "9a284d4fa8b6bfd380e7ff708bb24bc34dd2bea33ea1ec660289e214fe3be4fc"
+    },
+    {
+      "page": 45,
+      "valid": 2048,
+      "reduced": 1532,
+      "maxA": 8254,
+      "maxB": 8353,
+      "passes": 14533809689232,
+      "sha256": "26bf13ef29945abd13e22f7c4e89971e34feb91d59c2efb72c97bea9802258e9"
+    },
+    {
+      "page": 46,
+      "valid": 2048,
+      "reduced": 1587,
+      "maxA": 8254,
+      "maxB": 8537,
+      "passes": 14451119047711,
+      "sha256": "cb78bc2b8f85c99042e09bf5b2cbe5b87881a98714cff194b5e0af2be24854d3"
+    },
+    {
+      "page": 47,
+      "valid": 2048,
+      "reduced": 1526,
+      "maxA": 8254,
+      "maxB": 8754,
+      "passes": 14368495711887,
+      "sha256": "36cbf1cb044d41b018bf28af9de95febd074d3b2e533e1b130c5f180daf12e90"
+    },
+    {
+      "page": 48,
+      "valid": 2048,
+      "reduced": 1503,
+      "maxA": 8253,
+      "maxB": 8962,
+      "passes": 14285934119408,
+      "sha256": "02bfcd005ea865cd3ceff3a27b19dfaab07edb75db2ad8e9d45484f1fa437264"
+    },
+    {
+      "page": 49,
+      "valid": 2048,
+      "reduced": 1469,
+      "maxA": 8254,
+      "maxB": 9149,
+      "passes": 14203429762195,
+      "sha256": "e14213efc64a7f98bf482598c75256eb5699948bf7745fddd1d9eae9ea837471"
+    },
+    {
+      "page": 50,
+      "valid": 2048,
+      "reduced": 1531,
+      "maxA": 8254,
+      "maxB": 9358,
+      "passes": 14120977660941,
+      "sha256": "93f4d0acd3c6489c2a1e36b1d7f2520a98862641aabd78adfc3651b75e8e46a5"
+    },
+    {
+      "page": 51,
+      "valid": 2048,
+      "reduced": 1453,
+      "maxA": 8253,
+      "maxB": 9617,
+      "passes": 14038574602936,
+      "sha256": "f443957d4179ecc223e782401da44cdfee9599c6147b4ed01715ebc211d54c04"
+    },
+    {
+      "page": 52,
+      "valid": 2048,
+      "reduced": 1448,
+      "maxA": 8254,
+      "maxB": 9805,
+      "passes": 13956216639493,
+      "sha256": "28ad96588f539a01cd5bea3a3850382e8ddbbda0e9dcc6674a2b3cc8498651ff"
+    },
+    {
+      "page": 53,
+      "valid": 2048,
+      "reduced": 1442,
+      "maxA": 8254,
+      "maxB": 9977,
+      "passes": 13873900898143,
+      "sha256": "7fa64d79b4de83313d260aa26222a2db8ee0363e1db879f780ae279fc1004b66"
+    },
+    {
+      "page": 54,
+      "valid": 2048,
+      "reduced": 1420,
+      "maxA": 8254,
+      "maxB": 10159,
+      "passes": 13791623722928,
+      "sha256": "06eb7c1f89bd550f1d5439fd350c076e24d91e0eea97da5c0c9a48927c52c231"
+    },
+    {
+      "page": 55,
+      "valid": 2048,
+      "reduced": 1404,
+      "maxA": 8254,
+      "maxB": 10344,
+      "passes": 13709383229119,
+      "sha256": "a9d08bc22b12f805ec0ea8ff0fdef6841336dd87c7657c60c413f62505b67395"
+    },
+    {
+      "page": 56,
+      "valid": 2048,
+      "reduced": 1384,
+      "maxA": 8252,
+      "maxB": 10509,
+      "passes": 13627176827806,
+      "sha256": "3068e89e71c14d3d727e1c15e429e30f2469d4cd70af4e86a118019af01344e4"
+    },
+    {
+      "page": 57,
+      "valid": 2048,
+      "reduced": 1412,
+      "maxA": 8254,
+      "maxB": 10813,
+      "passes": 13545002373091,
+      "sha256": "05cf3264734ee7c8e93f53f4f079f87d4da4d39bd25e625def9a783de30b38ca"
+    },
+    {
+      "page": 58,
+      "valid": 2048,
+      "reduced": 1361,
+      "maxA": 8254,
+      "maxB": 10941,
+      "passes": 13462857745943,
+      "sha256": "a94503f6b127fc468329802bd6d041ed35da8301ec394359aed8a92f47d74e96"
+    },
+    {
+      "page": 59,
+      "valid": 2048,
+      "reduced": 1322,
+      "maxA": 8252,
+      "maxB": 11198,
+      "passes": 13380741021246,
+      "sha256": "1095c8127f651119ee36ddb80285929da0a7591f4342ede8040cfab5a14949d6"
+    },
+    {
+      "page": 60,
+      "valid": 2048,
+      "reduced": 1307,
+      "maxA": 8254,
+      "maxB": 11393,
+      "passes": 13298650856402,
+      "sha256": "9811bf2d08ca1011bb00ef4fa6ce983952305d0beacf3902b7eeccbb02b1f5ee"
+    },
+    {
+      "page": 61,
+      "valid": 2048,
+      "reduced": 1300,
+      "maxA": 8251,
+      "maxB": 11537,
+      "passes": 13216585221264,
+      "sha256": "0b5f68c9fbbd9a725bd7c5210f8d3ac14749e0a26b4f970d0d8d516cc57a4bfe"
+    },
+    {
+      "page": 62,
+      "valid": 2048,
+      "reduced": 1266,
+      "maxA": 8254,
+      "maxB": 11819,
+      "passes": 13134542962770,
+      "sha256": "80f18a082fdd6e11ea36346b7714dbece5448fb4c2be27f84198b53e95dc2c18"
+    },
+    {
+      "page": 63,
+      "valid": 2048,
+      "reduced": 1265,
+      "maxA": 8253,
+      "maxB": 12022,
+      "passes": 13052522866402,
+      "sha256": "4d6af9b6d75bce85a05531c8d9fba8e3d92e7632e064db75f420ffb2329450ba"
+    },
+    {
+      "page": 64,
+      "valid": 2048,
+      "reduced": 1247,
+      "maxA": 8254,
+      "maxB": 12224,
+      "passes": 12970523349090,
+      "sha256": "42d7011f1574fa12a372cf425b516c1af6bcae917aac99c084dd579cc8ca3da5"
+    },
+    {
+      "page": 65,
+      "valid": 2048,
+      "reduced": 1235,
+      "maxA": 8254,
+      "maxB": 12380,
+      "passes": 12888543748113,
+      "sha256": "cff448dadd7f1d41817b78981cabfc9ded5f870936789027f70ad2fd84982b5d"
+    },
+    {
+      "page": 66,
+      "valid": 2048,
+      "reduced": 1248,
+      "maxA": 8254,
+      "maxB": 12607,
+      "passes": 12806582763902,
+      "sha256": "6f7a19c278bf78182982458c38b223d92063f8d6b5fb120b3fbdf2ae268009a0"
+    },
+    {
+      "page": 67,
+      "valid": 2048,
+      "reduced": 1201,
+      "maxA": 8252,
+      "maxB": 12813,
+      "passes": 12724639447033,
+      "sha256": "bac80489ad4b43f41d94ab0bde53a96d029674f9a63bb04fe7445e49ba8a3190"
+    },
+    {
+      "page": 68,
+      "valid": 2048,
+      "reduced": 1186,
+      "maxA": 8253,
+      "maxB": 13009,
+      "passes": 12642712730655,
+      "sha256": "25799d5153fd9f3daa511d7264bc47e28325916bdba6eb57632dede573f288fd"
+    },
+    {
+      "page": 69,
+      "valid": 2048,
+      "reduced": 1186,
+      "maxA": 8249,
+      "maxB": 13246,
+      "passes": 12560801892969,
+      "sha256": "cbf87fa694b25ad44630ce3c77c34794bf1a43ab341b495e9469ed995cdc56db"
+    },
+    {
+      "page": 70,
+      "valid": 2048,
+      "reduced": 1150,
+      "maxA": 8254,
+      "maxB": 13405,
+      "passes": 12478906144672,
+      "sha256": "edb976e41fc137694618d8214963d8fbd12478f784204f4950ac7c8599583c26"
+    },
+    {
+      "page": 71,
+      "valid": 2048,
+      "reduced": 1146,
+      "maxA": 8253,
+      "maxB": 13615,
+      "passes": 12397024713350,
+      "sha256": "0b3b8b321c23d6bd64efc6c8d28fbee54fe83a8aafa66dc9d136f81b45872573"
+    },
+    {
+      "page": 72,
+      "valid": 2048,
+      "reduced": 1127,
+      "maxA": 8253,
+      "maxB": 13781,
+      "passes": 12315157176831,
+      "sha256": "91a63869ec266e8be19ed0049cb0a528fbae2a08429e495e385bc9b327bf076d"
+    },
+    {
+      "page": 73,
+      "valid": 2048,
+      "reduced": 1143,
+      "maxA": 8254,
+      "maxB": 13996,
+      "passes": 12233302431715,
+      "sha256": "d752d72134a5a0b46a22eeeb37c64c576af214472bfb77671d96fd674e54eb44"
+    },
+    {
+      "page": 74,
+      "valid": 2048,
+      "reduced": 1052,
+      "maxA": 8254,
+      "maxB": 14246,
+      "passes": 12151459930517,
+      "sha256": "19a28f571bcd6617e4ba42d7bf63d5cb76a38ebaf7145c26f8a7b8718ce97468"
+    },
+    {
+      "page": 75,
+      "valid": 2048,
+      "reduced": 1009,
+      "maxA": 8254,
+      "maxB": 14366,
+      "passes": 12069629548745,
+      "sha256": "9d0722e37401b61ec94b91bd971f8aeb40b7f151a8d6a1184b87a4e87438ca32"
+    },
+    {
+      "page": 76,
+      "valid": 2048,
+      "reduced": 1029,
+      "maxA": 8254,
+      "maxB": 14617,
+      "passes": 11987810396978,
+      "sha256": "0c01736121c5230d930d992255d1da60f1b27471036413599e8eec50b8f12343"
+    },
+    {
+      "page": 77,
+      "valid": 2048,
+      "reduced": 982,
+      "maxA": 8254,
+      "maxB": 14783,
+      "passes": 11906001925858,
+      "sha256": "44eedc1ccc93122ea7e708eb416ab7c865d8b75bf00ba05da127d2ff3cfb7293"
+    },
+    {
+      "page": 78,
+      "valid": 2048,
+      "reduced": 960,
+      "maxA": 8254,
+      "maxB": 15041,
+      "passes": 11824203901387,
+      "sha256": "79b8c28542fc678b1f51b4df1b57905152439df21eb2a8b1aa3c875a5972c51e"
+    },
+    {
+      "page": 79,
+      "valid": 2048,
+      "reduced": 934,
+      "maxA": 8254,
+      "maxB": 15208,
+      "passes": 11742415661507,
+      "sha256": "b7a51819ee48b2d0a7c2795670e41e25102a5b38963f4087d36c6a40ddeac5f9"
+    },
+    {
+      "page": 80,
+      "valid": 2048,
+      "reduced": 961,
+      "maxA": 8253,
+      "maxB": 15389,
+      "passes": 11660636907175,
+      "sha256": "978866e6e012b9737ff280b862052d0f3d25022de304fb9bd525f7acca47927d"
+    },
+    {
+      "page": 81,
+      "valid": 2048,
+      "reduced": 918,
+      "maxA": 8254,
+      "maxB": 15503,
+      "passes": 11578867196549,
+      "sha256": "eff70a695b6108776736eb2710be9938fd380f3011a2e51e49cba5ebc350024a"
+    },
+    {
+      "page": 82,
+      "valid": 2048,
+      "reduced": 935,
+      "maxA": 8253,
+      "maxB": 15815,
+      "passes": 11497106320598,
+      "sha256": "8a01b8d45e874816661f5efdd9b6a56ef41a2dfe9a24435af794416eb9c28177"
+    },
+    {
+      "page": 83,
+      "valid": 2048,
+      "reduced": 859,
+      "maxA": 8254,
+      "maxB": 15941,
+      "passes": 11415353556947,
+      "sha256": "677eaf911e6c91e44833c809df2b51453bb05bae99705d10f69d354be0b4eff1"
+    },
+    {
+      "page": 84,
+      "valid": 2048,
+      "reduced": 816,
+      "maxA": 8254,
+      "maxB": 16177,
+      "passes": 11333609004302,
+      "sha256": "7916fc14d1d62d836c9cd13200392e01e9aca68bb1c215f6a70124b8fc286e6b"
+    },
+    {
+      "page": 85,
+      "valid": 2048,
+      "reduced": 822,
+      "maxA": 8254,
+      "maxB": 16382,
+      "passes": 11251873274894,
+      "sha256": "16044825fb180fd1f9bc36a71337e8dd502e89659db0c77bf566553ddea7456b"
+    },
+    {
+      "page": 86,
+      "valid": 2048,
+      "reduced": 769,
+      "maxA": 8253,
+      "maxB": 16383,
+      "passes": 11170238095040,
+      "sha256": "3406cbf33bf306ed32a277ac79e086081a8e0ded8f03a736aa7e4431f65e569e"
+    },
+    {
+      "page": 87,
+      "valid": 2048,
+      "reduced": 765,
+      "maxA": 8254,
+      "maxB": 16333,
+      "passes": 11088899130338,
+      "sha256": "80b662b14662ad703aa7439c185dd5fecba904aeb25c92eed40b7b2405343811"
+    },
+    {
+      "page": 88,
+      "valid": 2048,
+      "reduced": 781,
+      "maxA": 8253,
+      "maxB": 16357,
+      "passes": 11007878979413,
+      "sha256": "28ffd3ad67063199dae7f96c7cda17685e0ded04b7f6699e7b95858c2ca2f3d2"
+    },
+    {
+      "page": 89,
+      "valid": 2048,
+      "reduced": 731,
+      "maxA": 8254,
+      "maxB": 16369,
+      "passes": 10927165938149,
+      "sha256": "231b66f6f9493f92dff74e62e028488deecf44986fc7764b4b51b52cd5ff98f6"
+    },
+    {
+      "page": 90,
+      "valid": 2048,
+      "reduced": 691,
+      "maxA": 8254,
+      "maxB": 16342,
+      "passes": 10846749919181,
+      "sha256": "3846d9ed29f21ded1605ccff224cc8cabc922882a683592f528491d37226e3bc"
+    },
+    {
+      "page": 91,
+      "valid": 2048,
+      "reduced": 684,
+      "maxA": 8254,
+      "maxB": 16379,
+      "passes": 10766620183671,
+      "sha256": "b65f4384c6646d656726aaa8c7c8e3591c72f308909f31de7723f3a6c3d57ac9"
+    },
+    {
+      "page": 92,
+      "valid": 2048,
+      "reduced": 649,
+      "maxA": 8254,
+      "maxB": 16383,
+      "passes": 10686783468407,
+      "sha256": "992b629989c081b43ee52ff9c091a26b30b85a47a6bba4cf4de5ad7f796ef1eb"
+    },
+    {
+      "page": 93,
+      "valid": 1544,
+      "reduced": 483,
+      "maxA": 8254,
+      "maxB": 16376,
+      "passes": 8004313645027,
+      "sha256": "23e51d935f7cf10103c6f0a22fadc1da93eb70c8c732a27c6d0c4d87234085ed"
+    }
+  ]
+}

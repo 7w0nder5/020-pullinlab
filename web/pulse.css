@@ -1,0 +1,31 @@
+#pulseLab .scan-title{justify-content:space-between}
+#pulseExamples button,#pulseLab .flex-settings button{border:1px solid #b5cdce}
+#pulseExamples button[aria-pressed=true]{background:#00635f;color:white}
+#pulseLab button:disabled{opacity:.55}
+#pulseSummary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
+#pulseSummary div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px 8px;background:#e8f5f2;color:#00544e;border-radius:8px;padding:11px 14px;font-size:14px}
+#pulseSummary b{font:600 17px var(--mono)}
+#pulseSummary div[data-pass=false]{background:#fff1e4;color:#8a3b03}
+#pulseLab .beam-panel p{color:var(--aqua);font:600 15px/1.45 var(--mono);text-align:center;margin:11px 0 0}
+#pulseGraph svg{cursor:crosshair}
+#pulseLab .beam-panel svg{display:block}
+#pulseSliders{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+#pulseSliders .meter-sliders{grid-template-columns:auto minmax(0,1fr) 9ch}
+#pulseSliders input{accent-color:var(--teal)}
+#pulseLab .flex-info{margin-top:12px}
+#pulseLab .flex-info h3{margin:0 0 6px}
+@container(max-width:440px){
+ #pulseLab .beam-panel text{font-size:18px}
+}
+@media(max-width:860px){
+ #pulseSliders{grid-template-columns:minmax(0,1fr)}
+ #pulseSummary div{display:grid}
+}
+@media(max-width:540px){
+ #pulseLab .flex-settings{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+ #pulseSummary{grid-template-columns:minmax(0,1fr)}
+ #pulseSummary div{display:flex;padding:8px;font-size:13px}
+ #pulseSummary b{font-size:14px}
+ #pulseSliders .meter-sliders{grid-template-columns:minmax(0,1fr) 9ch}
+ #pulseSliders label{grid-column:1/-1}
+}

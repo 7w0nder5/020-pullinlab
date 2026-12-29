@@ -1,0 +1,5 @@
+read_verilog -sv rtl/threshold_trip.sv
+synth -top threshold_trip
+check -assert
+write_verilog -noattr out/threshold-validation/threshold_netlist.v
+stat

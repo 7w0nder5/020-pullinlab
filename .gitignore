@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 *.vvp
 *.vcd
+/endurance/*.exe

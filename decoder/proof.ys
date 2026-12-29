@@ -1,0 +1,11 @@
+read_verilog -formal -sv decoder.sv properties.sv
+design -save original
+prep -top front_proof -flatten
+sat -prove invariant 1 -verify
+design -load original
+prep -top join_proof -flatten
+sat -prove invariant 1 -verify
+design -load original
+prep -top sequencer_proof -flatten
+sat -seq 2 -set-at 1 reset 1 -prove-skip 1 -prove invariant 1 -verify
+sat -seq 2 -set-at 1 invariant 1 -prove-skip 1 -prove invariant 1 -verify
