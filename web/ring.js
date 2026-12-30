@@ -9,7 +9,7 @@ Object.assign(strings,{
   ringCompare:['独立复算 · 触限时刻 / T₀','Independent check · Stop time / T₀'],
   ringLedger:['展开当前时刻的能量收支','Inspect energy at this instant'],
   ringBalance:['所有项采用同一个无量纲能量单位。电势项包含理想电压源的功，并以初始构型为零点。机械能、电势项与耗散之和应为零。','All terms use the same dimensionless energy unit. The electric potential includes ideal source work and uses the initial shape as its zero. Mechanical energy, electric potential and dissipation should sum to zero.'],
-  ringScope:['T₀ 为零偏基频周期。中点首次达到 80% 气隙即终止，最长计算四个周期。未触限仅描述观察窗。均匀偏压和对称初态下只计算对称振型，采用质量比例阻尼。模型没有接触反弹或动态实测校准。','T₀ is the unbiased fundamental period. Each trace ends at 80% midpoint travel or after four periods. A clear window gives no long-term guarantee. Uniform bias and symmetric initial data allow even modes only. Damping is mass proportional. There is no rebound or dynamic measurement calibration.']
+  ringScope:['T₀ 是零偏压下的基频周期。梁中点首次走完气隙的 80% 即停止计算，最长算四个周期。「未触限」只描述这段时间。偏压均匀、初始状态对称，只计算对称振型，采用质量比例阻尼。模型未考虑接触反弹，未用动态实测校准。','T₀ is the fundamental period at zero bias. Each trace ends when the midpoint reaches 80% of the gap or after four periods. A trace that stays clear in this window gives no long-term guarantee. Uniform bias and symmetric initial conditions allow only symmetric modes. Damping is proportional to mass. The model excludes rebound and lacks calibration against measured motion.']
 })
 let ringState={...RING_DEFAULT},ringView=null
 const ringNames={

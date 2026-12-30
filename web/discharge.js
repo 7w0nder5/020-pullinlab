@@ -1,7 +1,7 @@
 Object.assign(strings,{
   rcLabel:['10 / 有限放电','10 / Resistive discharge'],
   rcTitle:['放电电阻对剩余电荷和位移的影响','Residual charge and travel by drain resistance'],
-  rcIntro:['沿用第 09 区的报警和断电时刻，断开电源后将电阻接到极板两端。极板在运动，电容随之改变。比较瞬间清零和经电阻放电的位移。','Use the trip and switch time from 09. Connect a resistor across the moving plates after disconnecting the source. Compare immediate voltage removal with discharge through the changing capacitance.'],
+  rcIntro:['沿用第 09 区的报警和断电时刻。断开电源后，在极板两端接入电阻。电容随极板运动而改变。对比两条位移曲线，一条按电压瞬间归零计算，另一条按电阻放电计算。','Use the trip and switch-off times from section 09. After the source disconnects, a resistor discharges the plates as their motion changes the capacitance. Compare the resulting displacement with the ideal case where voltage drops to zero instantly.'],
   rcExport:['放电过程 CSV','Discharge CSV'],rcTime:['R C₀ 时间尺度','R C₀ time scale'],
   rcShunt:['驱动端并联电容','Actuator shunt capacitance'],rcExample:['载入残余电荷案例','Load stored-charge example'],
   rcBack:['更改断电条件 ↗','Edit switch-off in 09 ↗'],

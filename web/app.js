@@ -4,7 +4,7 @@ let english=new URLSearchParams(location.search).get('lang')==='en'
 const tr=(zh,en)=>english?en:zh
 const strings={
   trials:['条轨迹','traces'],trade:['连续越阈点数与误报、漏报','False alarms and misses by run length'],
-  tradeNote:['对第 02 区的 372 条轨迹逐条计数。误报率按未触限轨迹计算，漏报率按已触限轨迹计算，观察时间均为 12 个周期。','Replay both drives from the fixed grid. Choose the required streak. False alarms are counted among traces without a stop, misses among traces reaching the stop within twelve cycles.'],
+  tradeNote:['选择连续越阈点数 N，对照第 02 区的 372 条轨迹。每条观察 12 个周期。计算误报率时，分母是未触限的轨迹数。计算漏报率时，分母是触限的轨迹数。','Choose how many consecutive samples must reach the threshold. Section 02 provides 372 traces, each 12 cycles long. The false-alarm rate uses only traces that stayed clear. The miss rate uses only those that reached the stop.'],
   tripFile:['报警 CSV','Trip CSV'],
   type:['01 / 平行板模型 · 瞬态仿真','01 / Parallel plates · Transient simulation'],
   title:['阶跃与斜坡驱动下的静电拉入','Electrostatic pull-in under step and ramp drive'],
@@ -13,9 +13,9 @@ const strings={
   input:['实验参数','Settings'],reset:['重置','Reset'],voltage:['终值电压','Final bias'],
   geometry:['结构与固有频率','Geometry & resonance'],open:['载入参数','Load JSON'],save:['保存参数','Save JSON'],
   runs:['组预计算','grid cases'],sweep:['各阻尼比下的首次触限电压','First stop voltage at each damping ratio'],
-  gridNote:['横轴为终值电压占静态拉入电压的百分比，纵轴为阻尼比 ζ。器件采用默认值。斜坡上升时间为 4 个周期，每个工况持续 12 个周期。第 01 区的调参不影响这张表。','Columns show bias as a percentage of the static limit. Rows show damping ratio ζ. This fixed study uses the default device, a four-cycle ramp and a twelve-cycle window.'],
+  gridNote:['横轴是终值电压占静态拉入电压的百分比，纵轴是阻尼比 ζ。每格用默认器件仿真 12 个周期，斜坡在 4 个周期内升至终值。第 01 区调参不会改变这张表。','Columns give the final bias as a percentage of the static pull-in voltage. Rows give the damping ratio ζ. Each run uses the default device for 12 cycles, with a four-cycle rise for the ramp. Settings in section 01 leave this grid unchanged.'],
   table:['扫描 CSV','Grid CSV'],select:['点击色块，载入对应的整组参数','Select a cell to load its complete setup'],
-  foot:['剖面纵向放大。动态过程采用仿真，未上板。','Local computation · Vertical gap exaggerated · No board measurements']
+  foot:['剖面纵向放大。动态响应为仿真结果，未上板。','Vertical scale exaggerated · Dynamics simulated locally · No board measurements']
 }
 const names={
   split:['阶跃触限','Step only'],warning:['报警反例','False alarm'],damped:['增强阻尼','Damped'],over:['均触限','Both hit'],
@@ -113,7 +113,7 @@ function paintMetrics(){
       return run.alarmUs===null?tr('漏报','miss'):tr('触限前报警','trip before stop')
     }
     title=tr('阶跃','Step')+' · '+verdict(a)+'　 /　 '+tr('斜坡','Ramp')+' · '+verdict(b)
-    note=tr('每周期采样 16 次，将 C/C₀ 乘 1024 四舍五入。读数连续达到 1536 才锁存报警。圆点标出首次报警，曲线在最后一个采样点终止。','Each cycle has 16 samples. Round 1024 C/C₀ to the nearest integer. A run of codes ≥ 1536 latches the alarm. Markers show first trips. Traces end at the last sampled value.')
+    note=tr('每周期采样 16 次，把 1024 × C/C₀ 四舍五入为整数码。连续 N 个码值都不低于 1536 时锁存报警。圆点标出首报时刻，曲线止于最后一个样本。','The readout takes 16 samples per cycle and rounds 1024 × C/C₀ to the nearest integer. The alarm latches after N consecutive codes of 1536 or higher. Dots mark the first alarms. Each trace ends at the last sample.')
   }else{
     metrics=event(tr('阶跃触限','Step stop'),a.hitUs)+event(tr('斜坡触限','Ramp stop'),b.hitUs)+
       value(tr('阶跃峰值','Step peak'),fmt(a.peak*100),'% g',a.hitUs===null?'clear':'warn')+
@@ -121,12 +121,12 @@ function paintMetrics(){
     const both=a.hitUs!==null&&b.hitUs!==null, neither=a.hitUs===null&&b.hitUs===null
     title=both?tr('两条轨迹都触及机械限位','Both drives reach the mechanical stop'):
       neither?tr('两条轨迹在观测窗口内均未触限','Neither drive reaches the stop in this window'):
-      a.hitUs!==null?tr('同一终值电压，只有阶跃触及限位','Same final bias, only the step reaches the stop'):
-      tr('同一终值电压，只有斜坡触及限位','Same final bias, only the ramp reaches the stop')
+      a.hitUs!==null?tr('终值电压相同，只有阶跃使极板触限','Only the step drives the plate to the stop at this final voltage'):
+      tr('终值电压相同，只有斜坡使极板触限','Only the ramp drives the plate to the stop at this final voltage')
     const extra=neither&&(a.alarmUs!==null||b.alarmUs!==null)?
       tr('电容报警已触发，切到「电容读出」检查误报。','The alarm fired. Look at Sensor to inspect the false alarm.'):
-      d.voltagePct<100&&a.hitUs!==null?tr('突加电压时，惯性可使动极板越过不稳定平衡点。','With a sudden step, inertia can carry the plate beyond the unstable equilibrium.'):
-      tr('虚线是静态临界位移，瞬态越过这条线仍有机会回落。','The dashed line marks the static fold. Transient motion can cross it and return.')
+      d.voltagePct<100&&a.hitUs!==null?tr('电压突然升高时，动极板可能因惯性越过不稳定平衡点。','With a sudden step, inertia can carry the plate beyond the unstable equilibrium.'):
+      tr('虚线标出静态临界位移。极板运动时即使越过这条线，也可能回落。','The dashed line marks the static fold. Transient motion can cross it and return.')
     note=extra+tr(' 观察 '+fmt(PERIODS*d.periodUs,2)+' µs，位移达到间隙的 80% 即停止积分。',' Observe for '+fmt(PERIODS*d.periodUs,2)+' µs. Integration ends at 80% travel.')
   }
   el('metrics').innerHTML=metrics

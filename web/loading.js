@@ -1,7 +1,7 @@
 Object.assign(strings,{
   loadingTag:['26 / 检测反作用 · 运动电容','26 / Probe loading · Moving capacitance'],
   loadingTitle:['检测支路引起的额外位移','Extra travel caused by sensing'],
-  loadingIntro:['点「检测诱发」，比较同一驱动下的两条轨迹。下图每根竖线表示实际读数减去把极板固定在本次充电末位时的读数。','Choose Probe-induced and compare both traces under the same drive. Each bar shows the moving code minus the code for a plate clamped at the end position of that charge.'],
+  loadingIntro:['点「检测诱发」，对比相同驱动下的两条轨迹。每根竖线表示两个码值之差。先取极板运动时的读数，再减去把极板固定在本次充电结束位置时的读数。','Choose Probe-induced to compare two traces under the same drive. Each bar gives the reading for the moving plate minus the reading for a plate held at the position it reached when charging ended.'],
   loadingExport:['读数 CSV','Readings CSV'],loadingEnergy:['能量 CSV','Energy CSV'],
   loadingPhase:['首拍','First tick'],loadingBias:['激励 / Vπ','Bias / Vπ'],loadingTrack:['充电拍数','Charge ticks'],
   loadingMeter:['改检测电路 ↗','Edit circuit ↗'],loadingInspect:['在 25 区反查动态码 ↗','Invert moving code in 25 ↗'],

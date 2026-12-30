@@ -1,7 +1,7 @@
 Object.assign(strings,{
   recoveryLabel:['22 / 切断时限 · 32 相位 × 512 档','22 / Switch timing · 32 phases × 512 delays'],
   recoveryTitle:['报警至断电的最大允许延迟','Latest permissible cutoff after a trip'],
-  recoveryIntro:['选「八格源端」，比较相位 0 和最紧相位。把延迟从 25 拨到 26，找出哪个相位最先失去保护。点击图中任意位置可同时选择相位和延迟。','Choose 8-tick source and compare phase 0 with the tightest phase. Raise the delay from 25 to 26 to locate the first loss of protection. Click the map to set both controls.'],
+  recoveryIntro:['选「八格源端」。先看相位 0，再找出允许延迟最短的相位。把延迟从 25 格加到 26 格，观察哪个相位最先失去保护。点图中任意一格可同时选定相位和延迟。','Choose 8-tick source. Compare phase 0 with the phase that allows the least delay. Raise the delay from 25 to 26 ticks and see which phase loses protection first. Select a cell to set both phase and delay.'],
   recoveryCuts:['切断逐格 CSV','Switches CSV'],recoveryPolicies:['延迟区间 CSV','Delays CSV'],
   recoveryMapTitle:['纵向相位 · 横向延迟','Phase ↓  ·  Delay →'],
   recoveryReplay:['在 21 区回放双轨迹 ↗','Replay both traces in 21 ↗'],

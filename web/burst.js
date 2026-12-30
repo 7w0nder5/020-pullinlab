@@ -1,12 +1,12 @@
 Object.assign(strings,{
   burstTag:['29 / 运动中的双次读出','29 / Two readings in motion'],
   burstTitle:['两次采样之间的极板位移','Plate travel between readings'],
-  burstIntro:['点「四周期斜坡」，从第 65 组开始。A 充电 1 拍，B 充电 29 拍，各用 1 拍放空。把两码送入 28 区的静态解码器，检查返回区间能否包住第二次采样时的真实位置。','Choose Four-period ramp and start with frame 65. Charge A for one tick and B for 29 ticks, with one reset tick after each. Check whether the static interval from 28 contains the true position at the second sample.'],
+  burstIntro:['点「四周期斜坡」，查看第 65 组。A 充电 1 拍，B 充电 29 拍，各用 1 拍放空。把两次读数送入第 28 区的静态解码器，检查返回区间是否包含第二次采样时的仿真位置。','Choose Four-period ramp and inspect frame 65. Charge A for one tick and B for 29 ticks, allowing one reset tick after each. Check whether the static decoder in section 28 returns an interval containing the simulated position at the second sample.'],
   burstDecode:['在 28 区解码 ↗','Decode in 28 ↗'],burstCsv:['两种顺序 CSV','Both orders CSV'],burstAll:['九种偏移 CSV','All offsets CSV'],
   burstOrder:['顺序','Order'],burstPhase:['首拍','First tick'],burstArea:['检测面积比','Sense area'],burstBias:['激励 / Vπ','Bias / Vπ'],
-  burstHeading:['末位到区间的距离','Final position relative to interval'],burstIndex:['组号','Frame'],
+  burstHeading:['第二次采样位置与区间的距离','Final position relative to interval'],burstIndex:['组号','Frame'],
   burstWorst:['最大偏差','Largest miss'],burstMiss:['下次未覆盖','Next miss'],burstReject:['下一次拒绝','Next rejection'],
-  burstScope:['驱动沿用 04 区。仅检测面积与激励跟随 25 区，其余电路参数按 28 区固定。两种顺序各自积分，检测力也随充电时序改变。返回区间按初始间隙的 1/65536 向外取整。统计只含两次采样均完成的组，每格代表一对固定码偏移。','The drive follows 04. Only area and bias follow 25. All other circuit parameters use the calibration in 28. Each order has its own trajectory because the charge schedule changes the sense force. Intervals round outward in units of 1/65536 gap. Counts include complete pairs only. Each cell applies a fixed pair of code offsets.']
+  burstScope:['驱动波形取自第 04 区。检测电极面积和激励电压取自第 25 区，其余电路参数按第 28 区固定。交换充电顺序会改变检测力，两种顺序分别积分。返回区间以初始间隙的 1/65536 为单位向外取整。每格固定两个读数的码偏移，只统计两次采样都完成的组。','The drive follows 04. Only area and bias follow 25. All other circuit parameters use the calibration in 28. Each order has its own trajectory because the charge schedule changes the sense force. Intervals round outward in units of 1/65536 gap. Counts include complete pairs only. Each cell applies a fixed pair of code offsets.']
 })
 const burstNames={ramp:['四周期斜坡','Four-period ramp'],reverse:['长脉冲在先','Long first'],step:['阶跃','Step'],
   rescue:['长码加一','Long code +1'],return:['回程','Return'],partial:['末尾缺码','Unpaired sample'],alone:['仅检测激励','Probe alone']}
@@ -134,17 +134,17 @@ function renderBurst(force=false){
   if(f){
     const {a,b,u,atEnd,decision:r}=f
     const labels=[['','A · 1','B · 29'],[tr('采样拍','Tick'),a.tick,b.tick],
-      [tr('动态码','Moving'),a.code,b.code],[tr('各自末位静态码','Own end, fixed'),a.stationary,b.stationary],
-      [tr('共同末位静态码','Final, fixed'),atEnd?.[0]??'—',atEnd?.[1]??'—'],
+      [tr('动态码','Moving'),a.code,b.code],[tr('各自采样位置的静态码','Fixed at each sample'),a.stationary,b.stationary],
+      [tr('第二次采样位置的静态码','Fixed at second sample'),atEnd?.[0]??'—',atEnd?.[1]??'—'],
       [tr('送入解码器','Reported'),r.first,r.second]]
     text('burstVerdict','#'+f.index+' · '+tr(...burstWords[r.state])+
       (r.status?' · status '+r.status:' · '+burstSigned(r.error*nm,3)+' nm'))
     el('burstCompare').innerHTML=labels.map(([l,x,y])=>'<span>'+l+'</span><b>'+x+'</b><b>'+y+'</b>').join('')
     const range=r.status?'—':[r.lo,r.hi].map(n=>fmt(n*nm/65536,3)).join(' – ')+' nm'
-    text('burstPosition',tr('末位 ','Final ')+fmt(u*nm,3)+' nm · '+tr('返回区间 ','Interval ')+range)
+    text('burstPosition',tr('第二次采样位置 ','Final ')+fmt(u*nm,3)+' nm · '+tr('返回区间 ','Interval ')+range)
     text('burstNote',tr('采样间位移 ','Between samples ')+burstSigned(f.deltaU*nm,3)+' nm · '+fmt(f.us,5)+' µs · '+
       tr('本组供能 ','Pair input ')+fmt(f.supplied*d.energyPJ*1000,3)+' fJ'+
-      tr('。真实位置低于区间时距离为负。','. Distance is negative below the interval.'))
+      tr('。仿真位置低于区间下界，距离记为负。','. Distance is negative below the interval.'))
     const legend=tr('行是 A 偏移，列是 B 偏移。','Rows shift A, columns shift B. ')
     text('burstLegend',legend+tr('数值为有符号偏差，单位 nm。','Numbers give signed misses in nm.'))
     el('burstOffsets').setAttribute('aria-label',legend)

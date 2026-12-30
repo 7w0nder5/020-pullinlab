@@ -1,7 +1,7 @@
 Object.assign(strings,{
   observerTag:['32 / 数字电路 · 在线位置估计','32 / Digital logic · Online position estimation'],
   observerTitle:['双区间观测器保留的位置缺口','Gaps preserved by the two-interval observer'],
-  observerIntro:['选「落在缺口」。第 785 条留下两段位置。下一次读数恰好落在两段之间。若只存最小值和最大值，电路会接受这个矛盾的读数。','Choose Inside the gap. Record 785 leaves two intervals. The next reading lies between them. Saving only the extremes would let a contradictory reading through.'],
+  observerIntro:['选「落在缺口」。处理完第 785 条读数后，极板的位置只可能落在两个分开的区间里。下一次读数对应的位置恰在两者之间。只保存最小值和最大值，电路就会误收这条读数。','Choose Inside the gap. After reading 785, the plate position must lie in one of two disjoint intervals. The next reading falls in the gap. A circuit that stores only the lowest and highest positions would accept it.'],
   observerOriginal:['撤销修改','Undo edit'],observerSave:['800 条 CSV','800 records CSV'],
   observerPrevious:['← 上一条','← Previous'],observerNext:['下一条 →','Next →'],observerCursor:['记录','Record'],
   observerScale:['位置 / ppm','Position / ppm'],observerInput:['本条读数','Code'],observerStart:['从本条重新开始','Restart here'],

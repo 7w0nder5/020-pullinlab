@@ -1,7 +1,7 @@
 Object.assign(strings,{
   noiseLabel:['08 / 首次报警分布','08 / First-trip distribution'],
   noiseTitle:['读数误差的时间相关性与误报概率','Error correlation and false alarm probability'],
-  noiseIntro:['取第 04 区的器件、驱动与采样起点，固定 25% 寄生和截止频率 f₀。在每个采样码上叠加均匀整数误差。分别让偏移逐拍重抽、以 7/8 的概率保留上一拍、或整帧固定。','Use the device, waveform and phase in 04 with 25% added capacitance and cutoff f₀. Add a uniform integer error to the code. Redraw every clock, retain the prior offset with probability 7/8, or keep it for the entire frame.'],
+  noiseIntro:['沿用第 04 区的器件、驱动和采样起点，固定 25% 寄生电容和截止频率 f₀。采样码叠加服从均匀分布的整数误差。误差可以每拍重抽，也可以每拍以 7/8 的概率沿用上一次的值，或整帧固定。','Use the device, waveform and sampling phase from section 04, with 25% parasitic capacitance and cutoff f₀. Add a uniform integer error to each code. Draw a new error at every sample, reuse the previous one with probability 7/8, or keep one error for the entire frame.'],
   noiseExport:['概率 CSV','Probability CSV'],noiseRule:['码阈值与连续点数','Threshold and persistence'],
   noiseAmp:['码误差范围','Code error range'],noiseExample:['载入本规则最大差异案例','Load largest contrast for this rule'],
   noiseCursor:['采样时钟','Sample clock'],noiseHoldout:['检验组 · 9,920 个序列','Holdout · 9,920 sequences'],

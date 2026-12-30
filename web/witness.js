@@ -1,7 +1,7 @@
 Object.assign(strings,{
   witnessTag:['20 / 数字电路 · 形式验证','20 / Digital logic · Formal verification'],
   witnessTitle:['无新采样时的断电倒计时','Cutoff countdown during a sampling pause'],
-  witnessIntro:['选择一段由形式验证生成的输入。在 D = 1 示例中，第 3 拍报警，即使没有新采样，第 4 拍仍会切断。点击波形查看当前拍，也可以替换一拍输入。','Select a formal witness. In the D = 1 example the alarm fires on edge 3. Its delay expires on edge 4 even without another valid sample. Click the waveform to inspect an edge or replace its input.'],
+  witnessIntro:['选一段由形式验证生成的输入。D = 1 时，第 3 拍报警。即使下一拍没有新样本，控制器也会在第 4 拍切断。点波形查看当前拍，或替换这一拍的输入。','Choose an input trace from formal verification. In the D = 1 example, the alarm fires on edge 3. The controller cuts power on edge 4 even without a new sample. Select an edge to inspect or replace its input.'],
   witnessExport:['逐拍 CSV','Edge CSV'],witnessHeading:['上升沿后 · 逻辑电平','After each rising edge'],
   witnessTrip:['首次报警','First trip'],witnessCut:['首次切断','First cut'],witnessDifference:['改动造成的首处差异','First edit effect'],
   witnessFaultEdge:['首处故障差异','First fault effect'],witnessEdit:['替换当前一拍','Replace this edge'],

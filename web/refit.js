@@ -2,7 +2,7 @@ Object.assign(strings,{
   refitTag:['18 / 参数反演 · 整组留出','18 / Material inference · Grouped predictions'],
   refitTitle:['梁模型阶数与留出预测误差','Model order and held-out prediction error'],
   refitExport:['重拟合 CSV','Refit CSV'],
-  refitIntro:['第 17 区固定材料参数。这里每换一次项数，都重新估计杨氏模量和拉应力。每个预测只用其余八种梁长，点击一列比较误差。','Section 17 holds the material parameters fixed. Here each order gets a new modulus and tensile stress. Predictions use the other eight lengths. Select a column to compare errors.'],
+  refitIntro:['第 17 区固定了材料参数。这里每次改变项数都要重新拟合杨氏模量和拉应力。预测某一梁长时只用其余八种长度拟合。点一列比较该梁长的预测误差。','Section 17 keeps the material parameters fixed. Here each change in the number of terms triggers a new fit for Young’s modulus and tensile stress. Each prediction uses only the other eight lengths. Select a column to compare errors for that length.'],
   refitOrder:['形函数项数','Terms'],refitPlotTitle:['预测 − 实测 / V','Predicted − measured / V'],
   refitLegend:['橙色单项 · 青色当前','Orange one term · Teal selected'],
   refitAxis:['梁长 / µm · 中线为 0，上正下负，范围 ±0.4 V','Length / µm · Zero at center, positive above, range ±0.4 V'],
@@ -10,13 +10,13 @@ Object.assign(strings,{
   planTag:['19 / 实验设计 · 九次预算','19 / Experimental design · Nine readings'],
   planTitle:['九次测量的梁长分配方案','Allocating nine readings across beam lengths'],
   planExport:['分配方案 CSV','Allocation CSV'],
-  planIntro:['选择至少覆盖几种长度。程序枚举 24,310 种分配，在两种 12 项模型的 20 组拟合参数下，寻找最差 D 效率最高的方案。用下方控件调配自己的九次测量。','Choose the minimum number of lengths. The lab enumerates 24,310 allocations and maximizes the worst D-efficiency across 20 fits of the two 12-term models. Reassign your nine readings below.'],
+  planIntro:['先设定九次测量至少要覆盖几种梁长。程序枚举 24,310 种分配。对每种分配，取两种 12 项模型的 20 组拟合参数中最低的 D 效率作为得分，再选得分最高的方案。也可以自己调整各梁长的测量次数。','Choose the minimum number of lengths. The lab enumerates 24,310 allocations and maximizes the worst D-efficiency across 20 fits of the two 12-term models. Reassign your nine readings below.'],
   planNoise:['误差设定','Error scale'],planEqual:['各梁长相同','Equal for all lengths'],planObserved:['各组五次读数的标准差','SD of five readings per length'],
   planFront:['最优方案的最差 D 效率','Best worst-case D-efficiency'],planAxis:['横轴为最少梁长数','Minimum lengths'],
   planUse:['采用最优方案','Use optimum'],planReset:['每种一次','One each'],
   planCustom:['我的分配 · 每格代表一次测量','My plan · One block per reading'],
   planFrom:['从 / µm','From / µm'],planTo:['到 / µm','To / µm'],planMove:['移动一次','Move one'],
-  planScope:['假设误差相互独立。每组用两参数信息矩阵行列式与该组不限制梁长数时最大值的比值开平方，再取 20 组的最小值。只在两端重复能提高参数辨识效率，却缺少中间长度来检验模型。五次读数估计的标准差也有不确定性。','Errors are assumed independent. For each fit, take the square root of the information determinant divided by its unrestricted maximum, then take the minimum over 20 fits. Repeating only the two endpoints can improve precision but leaves no interior lengths for checking the model. Each estimated SD uses only five readings.']
+  planScope:['假设测量误差相互独立。对每组参数，用两参数信息矩阵的行列式除以不限制梁长数时能取得的最大值，再开平方。分配得分取 20 组中的最小值。只反复测最长和最短的梁可以提高辨识效率，但缺少中间长度来检验模型。每组只有五次读数，标准差的估计也有不确定性。','Errors are assumed independent. For each fit, take the square root of the information determinant divided by its unrestricted maximum, then take the minimum over 20 fits. Repeating only the two endpoints can improve precision but leaves no interior lengths for checking the model. Each estimated SD uses only five readings.']
 })
 let refitView={...REFIT_DEFAULT},planView=planSettings(PLAN_DEFAULT)
 const planProblems=new Map()

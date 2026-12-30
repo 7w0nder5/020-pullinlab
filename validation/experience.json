@@ -3,9 +3,9 @@
   "offline": true,
   "trials": 5,
   "sha256": {
-    "018": "97d2a5a591530ad943c049c38c1a93cf33dcb5ea176c1573e5a7b13a294604d5",
-    "019": "57a24c03c82f1b4557c621a7870050b487f096b4f919437b0fe556a23f2255b0",
-    "020": "830edaec8107d3806f9e3c10dfc380a6181c0e79d16ba13a3434c99dab66d03d"
+    "018": "4fbd92bc7f016e9d8c1ef27dc95b257fb5922b27cd21c1ba9e7c6df5a61fef8d",
+    "019": "498742b74b024a411ad24a3a48d51ee2bcedc9b1c37decd66d2e3efd1c9f0006",
+    "020": "b969022b80320da85b8ca1a77117bc56654083caea54bd7ed707a0902500c00d"
   },
   "summary": [
     {
@@ -13,54 +13,54 @@
       "viewport": 1366,
       "height": 1260,
       "nodes": 321,
-      "load": 572.2,
-      "paint": 588,
-      "language": 39.7
+      "load": 573,
+      "paint": 604,
+      "language": 40.6
     },
     {
       "project": "019",
       "viewport": 1366,
       "height": 1026,
       "nodes": 429,
-      "load": 140.1,
-      "paint": 148,
-      "language": 57
+      "load": 145.5,
+      "paint": 168,
+      "language": 58.8
     },
     {
       "project": "020",
       "viewport": 1366,
       "height": 929,
       "nodes": 4108,
-      "load": 443,
-      "paint": 84,
-      "language": 42.7
+      "load": 444.4,
+      "paint": 88,
+      "language": 41.9
     },
     {
       "project": "018",
       "viewport": 390,
       "height": 1948,
       "nodes": 321,
-      "load": 500.5,
-      "paint": 512,
-      "language": 28.8
+      "load": 516,
+      "paint": 540,
+      "language": 30.4
     },
     {
       "project": "019",
       "viewport": 390,
-      "height": 1052,
+      "height": 1073,
       "nodes": 429,
-      "load": 84.5,
-      "paint": 96,
-      "language": 41.4
+      "load": 91.3,
+      "paint": 124,
+      "language": 46.4
     },
     {
       "project": "020",
       "viewport": 390,
       "height": 974,
       "nodes": 4104,
-      "load": 407.6,
-      "paint": 80,
-      "language": 34.9
+      "load": 418.2,
+      "paint": 88,
+      "language": 37.7
     }
   ],
   "samples": [
@@ -70,43 +70,43 @@
       "iteration": 0,
       "height": 1260,
       "width": 1366,
-      "load": 616.5,
-      "paint": 988,
+      "load": 627.2999999998137,
+      "paint": 1020,
       "nodes": 321,
-      "language": 158.60000000149012
+      "language": 38.299999999813735
     },
     {
       "project": "019",
       "viewport": 1366,
       "iteration": 0,
+      "height": 1026,
+      "width": 1366,
+      "load": 138.40000000037253,
+      "paint": 444,
+      "nodes": 429,
+      "language": 56.299999999813735
+    },
+    {
+      "project": "020",
+      "viewport": 1366,
+      "iteration": 0,
+      "height": 929,
+      "width": 1366,
+      "load": 444.40000000037253,
+      "paint": 84,
+      "nodes": 4108,
+      "language": 52
+    },
+    {
+      "project": "019",
+      "viewport": 1366,
+      "iteration": 1,
       "height": 1026,
       "width": 1366,
       "load": 145.19999999925494,
-      "paint": 468,
+      "paint": 164,
       "nodes": 429,
-      "language": 57
-    },
-    {
-      "project": "020",
-      "viewport": 1366,
-      "iteration": 0,
-      "height": 929,
-      "width": 1366,
-      "load": 401.19999999925494,
-      "paint": 76,
-      "nodes": 4108,
-      "language": 41.19999999925494
-    },
-    {
-      "project": "019",
-      "viewport": 1366,
-      "iteration": 1,
-      "height": 1026,
-      "width": 1366,
-      "load": 140.09999999776483,
-      "paint": 148,
-      "nodes": 429,
-      "language": 57.5
+      "language": 68.90000000037253
     },
     {
       "project": "020",
@@ -114,10 +114,10 @@
       "iteration": 1,
       "height": 929,
       "width": 1366,
-      "load": 454.69999999925494,
-      "paint": 84,
+      "load": 463.70000000018626,
+      "paint": 116,
       "nodes": 4108,
-      "language": 41.399999998509884
+      "language": 40.89999999944121
     },
     {
       "project": "018",
@@ -125,10 +125,10 @@
       "iteration": 1,
       "height": 1260,
       "width": 1366,
-      "load": 592.3999999985099,
-      "paint": 620,
+      "load": 573.1000000005588,
+      "paint": 604,
       "nodes": 321,
-      "language": 40.29999999701977
+      "language": 40
     },
     {
       "project": "020",
@@ -136,10 +136,10 @@
       "iteration": 2,
       "height": 929,
       "width": 1366,
-      "load": 443,
+      "load": 489.1000000005588,
       "paint": 84,
       "nodes": 4108,
-      "language": 42.69999999925494
+      "language": 43.69999999925494
     },
     {
       "project": "018",
@@ -147,10 +147,10 @@
       "iteration": 2,
       "height": 1260,
       "width": 1366,
-      "load": 572.1999999992549,
-      "paint": 588,
+      "load": 573,
+      "paint": 600,
       "nodes": 321,
-      "language": 39.100000001490116
+      "language": 41.5
     },
     {
       "project": "019",
@@ -158,10 +158,10 @@
       "iteration": 2,
       "height": 1026,
       "width": 1366,
-      "load": 138.39999999850988,
-      "paint": 148,
+      "load": 146.09999999962747,
+      "paint": 164,
       "nodes": 429,
-      "language": 56.30000000074506
+      "language": 58.200000000186265
     },
     {
       "project": "018",
@@ -169,10 +169,10 @@
       "iteration": 3,
       "height": 1260,
       "width": 1366,
-      "load": 552.3999999985099,
-      "paint": 572,
+      "load": 559.2000000001863,
+      "paint": 600,
       "nodes": 321,
-      "language": 39
+      "language": 40.60000000055879
     },
     {
       "project": "019",
@@ -180,10 +180,10 @@
       "iteration": 3,
       "height": 1026,
       "width": 1366,
-      "load": 142.30000000074506,
-      "paint": 152,
+      "load": 145.5,
+      "paint": 168,
       "nodes": 429,
-      "language": 54.69999999925494
+      "language": 58.799999999813735
     },
     {
       "project": "020",
@@ -191,164 +191,164 @@
       "iteration": 3,
       "height": 929,
       "width": 1366,
-      "load": 453.69999999925494,
-      "paint": 80,
+      "load": 404,
+      "paint": 88,
       "nodes": 4108,
-      "language": 42.70000000298023
-    },
-    {
-      "project": "019",
-      "viewport": 1366,
-      "iteration": 4,
-      "height": 1026,
-      "width": 1366,
-      "load": 136.5,
-      "paint": 148,
-      "nodes": 429,
-      "language": 57.19999999925494
-    },
-    {
-      "project": "020",
-      "viewport": 1366,
-      "iteration": 4,
-      "height": 929,
-      "width": 1366,
-      "load": 435.1000000014901,
-      "paint": 84,
-      "nodes": 4108,
-      "language": 48.399999998509884
-    },
-    {
-      "project": "018",
-      "viewport": 1366,
-      "iteration": 4,
-      "height": 1260,
-      "width": 1366,
-      "load": 566.8999999985099,
-      "paint": 584,
-      "nodes": 321,
-      "language": 39.69999999925494
-    },
-    {
-      "project": "018",
-      "viewport": 390,
-      "iteration": 0,
-      "height": 1948,
-      "width": 390,
-      "load": 501.30000000074506,
-      "paint": 516,
-      "nodes": 321,
-      "language": 28.800000000745058
-    },
-    {
-      "project": "019",
-      "viewport": 390,
-      "iteration": 0,
-      "height": 1052,
-      "width": 390,
-      "load": 88.39999999850988,
-      "paint": 100,
-      "nodes": 429,
-      "language": 41.19999999925494
-    },
-    {
-      "project": "020",
-      "viewport": 390,
-      "iteration": 0,
-      "height": 974,
-      "width": 390,
-      "load": 413.80000000074506,
-      "paint": 80,
-      "nodes": 4104,
-      "language": 33.70000000298023
-    },
-    {
-      "project": "019",
-      "viewport": 390,
-      "iteration": 1,
-      "height": 1052,
-      "width": 390,
-      "load": 89.30000000074506,
-      "paint": 104,
-      "nodes": 429,
-      "language": 42.30000000074506
-    },
-    {
-      "project": "020",
-      "viewport": 390,
-      "iteration": 1,
-      "height": 974,
-      "width": 390,
-      "load": 454.69999999925494,
-      "paint": 80,
-      "nodes": 4104,
-      "language": 35.099999997764826
-    },
-    {
-      "project": "018",
-      "viewport": 390,
-      "iteration": 1,
-      "height": 1948,
-      "width": 390,
-      "load": 517.0999999977648,
-      "paint": 528,
-      "nodes": 321,
-      "language": 28.700000002980232
-    },
-    {
-      "project": "020",
-      "viewport": 390,
-      "iteration": 2,
-      "height": 974,
-      "width": 390,
-      "load": 407.6000000014901,
-      "paint": 76,
-      "nodes": 4104,
-      "language": 34.899999998509884
-    },
-    {
-      "project": "018",
-      "viewport": 390,
-      "iteration": 2,
-      "height": 1948,
-      "width": 390,
-      "load": 500.5,
-      "paint": 512,
-      "nodes": 321,
-      "language": 30.300000000745058
-    },
-    {
-      "project": "019",
-      "viewport": 390,
-      "iteration": 2,
-      "height": 1052,
-      "width": 390,
-      "load": 84.5,
-      "paint": 96,
-      "nodes": 429,
       "language": 40.5
     },
     {
+      "project": "019",
+      "viewport": 1366,
+      "iteration": 4,
+      "height": 1026,
+      "width": 1366,
+      "load": 146.6000000005588,
+      "paint": 176,
+      "nodes": 429,
+      "language": 59.799999999813735
+    },
+    {
+      "project": "020",
+      "viewport": 1366,
+      "iteration": 4,
+      "height": 929,
+      "width": 1366,
+      "load": 426,
+      "paint": 92,
+      "nodes": 4108,
+      "language": 41.90000000037253
+    },
+    {
+      "project": "018",
+      "viewport": 1366,
+      "iteration": 4,
+      "height": 1260,
+      "width": 1366,
+      "load": 566.2999999998137,
+      "paint": 604,
+      "nodes": 321,
+      "language": 40.700000000186265
+    },
+    {
+      "project": "018",
+      "viewport": 390,
+      "iteration": 0,
+      "height": 1948,
+      "width": 390,
+      "load": 539.5999999996275,
+      "paint": 568,
+      "nodes": 321,
+      "language": 29.5
+    },
+    {
+      "project": "019",
+      "viewport": 390,
+      "iteration": 0,
+      "height": 1073,
+      "width": 390,
+      "load": 102.6000000005588,
+      "paint": 132,
+      "nodes": 429,
+      "language": 46.40000000037253
+    },
+    {
+      "project": "020",
+      "viewport": 390,
+      "iteration": 0,
+      "height": 974,
+      "width": 390,
+      "load": 418.20000000018626,
+      "paint": 92,
+      "nodes": 4104,
+      "language": 38.200000000186265
+    },
+    {
+      "project": "019",
+      "viewport": 390,
+      "iteration": 1,
+      "height": 1073,
+      "width": 390,
+      "load": 91.29999999981374,
+      "paint": 120,
+      "nodes": 429,
+      "language": 46.5
+    },
+    {
+      "project": "020",
+      "viewport": 390,
+      "iteration": 1,
+      "height": 974,
+      "width": 390,
+      "load": 433.59999999962747,
+      "paint": 88,
+      "nodes": 4104,
+      "language": 37.10000000055879
+    },
+    {
+      "project": "018",
+      "viewport": 390,
+      "iteration": 1,
+      "height": 1948,
+      "width": 390,
+      "load": 511.19999999925494,
+      "paint": 544,
+      "nodes": 321,
+      "language": 32.90000000037253
+    },
+    {
+      "project": "020",
+      "viewport": 390,
+      "iteration": 2,
+      "height": 974,
+      "width": 390,
+      "load": 422.8999999994412,
+      "paint": 88,
+      "nodes": 4104,
+      "language": 37.700000000186265
+    },
+    {
+      "project": "018",
+      "viewport": 390,
+      "iteration": 2,
+      "height": 1948,
+      "width": 390,
+      "load": 510.70000000018626,
+      "paint": 540,
+      "nodes": 321,
+      "language": 29
+    },
+    {
+      "project": "019",
+      "viewport": 390,
+      "iteration": 2,
+      "height": 1073,
+      "width": 390,
+      "load": 95.5,
+      "paint": 132,
+      "nodes": 429,
+      "language": 42.200000000186265
+    },
+    {
       "project": "018",
       "viewport": 390,
       "iteration": 3,
       "height": 1948,
       "width": 390,
-      "load": 497.8999999985099,
-      "paint": 512,
+      "load": 516.1999999992549,
+      "paint": 532,
       "nodes": 321,
-      "language": 28.900000002235174
+      "language": 30.399999999441206
     },
     {
       "project": "019",
       "viewport": 390,
       "iteration": 3,
-      "height": 1052,
+      "height": 1073,
       "width": 390,
-      "load": 82.39999999850988,
-      "paint": 92,
+      "load": 88.40000000037253,
+      "paint": 112,
       "nodes": 429,
-      "language": 41.400000002235174
+      "language": 46.59999999962747
     },
     {
       "project": "020",
@@ -356,21 +356,21 @@
       "iteration": 3,
       "height": 974,
       "width": 390,
-      "load": 392.5,
+      "load": 406.40000000037253,
       "paint": 76,
       "nodes": 4104,
-      "language": 36
+      "language": 41.40000000037253
     },
     {
       "project": "019",
       "viewport": 390,
       "iteration": 4,
-      "height": 1052,
+      "height": 1073,
       "width": 390,
-      "load": 80.80000000074506,
-      "paint": 92,
+      "load": 83.70000000018626,
+      "paint": 124,
       "nodes": 429,
-      "language": 45.30000000074506
+      "language": 42.90000000037253
     },
     {
       "project": "020",
@@ -378,10 +378,10 @@
       "iteration": 4,
       "height": 974,
       "width": 390,
-      "load": 393.29999999701977,
-      "paint": 80,
+      "load": 405.20000000018626,
+      "paint": 76,
       "nodes": 4104,
-      "language": 33.29999999701977
+      "language": 34.799999999813735
     },
     {
       "project": "018",
@@ -389,10 +389,10 @@
       "iteration": 4,
       "height": 1948,
       "width": 390,
-      "load": 493.1000000014901,
-      "paint": 504,
+      "load": 516,
+      "paint": 536,
       "nodes": 321,
-      "language": 28.299999997019768
+      "language": 33.700000000186265
     }
   ]
 }

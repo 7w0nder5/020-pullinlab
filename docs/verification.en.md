@@ -12,12 +12,12 @@ Each viewport ran five rounds in offline Microsoft Edge 159.0.4402.78 with rotat
 
 | Viewport | Project | Height | Paint ms | Load end ms | Language ms |
 |---|---|---:|---:|---:|---:|
-| 1366 × 768 | 018 | 1,260 | 588 | 572.2 | 39.7 |
-| 1366 × 768 | 019 | 1,026 | 148 | 140.1 | 57 |
-| 1366 × 768 | 020 | 929 | 84 | 443 | 42.7 |
-| 390 × 844 | 018 | 1,948 | 512 | 500.5 | 28.8 |
-| 390 × 844 | 019 | 1,052 | 96 | 84.5 | 41.4 |
-| 390 × 844 | 020 | 974 | 80 | 407.6 | 34.9 |
+| 1366 × 768 | 018 | 1,260 | 604 | 573 | 40.6 |
+| 1366 × 768 | 019 | 1,026 | 168 | 145.5 | 58.8 |
+| 1366 × 768 | 020 | 929 | 88 | 444.4 | 41.9 |
+| 390 × 844 | 018 | 1,948 | 540 | 516 | 30.4 |
+| 390 × 844 | 019 | 1,073 | 124 | 91.3 | 46.4 |
+| 390 × 844 | 020 | 974 | 88 | 418.2 | 37.7 |
 
 The 020 page paints its first content well before the load event completes. The first frame includes the page shell, so paint time alone cannot establish when a simulation is ready to use. Initial desktop element counts were 321 for 018, 429 for 019 and 4,108 for 020. See the recorded HTML digests for the exact pages tested.
 

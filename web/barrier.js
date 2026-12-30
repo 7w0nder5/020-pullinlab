@@ -1,7 +1,7 @@
 Object.assign(strings,{
   barrierTag:['37 / 连续梁 · 能量界','37 / Continuous beam · Energy bound'],
   barrierTitle:['恒压阶跃下的长期位移上界','Long-term travel bound under a voltage step'],
-  barrierIntro:['设梁从静止的平直状态开始，施加恒定电压阶跃。若梁上最大位移第一次达到 A 时需要正能量，初始能量为零且只有耗散的系统就到不了 A。用下方曲线检查不同的位移界。','Start with a flat beam at rest and apply a constant voltage step. If the maximum travel first reaching A would require positive energy, a system starting at zero with only dissipation cannot get there. Explore the bounds below.'],
+  barrierIntro:['给平直、静止的梁施加恒压阶跃。初始能量为零，之后能量不增加。如果梁的最大位移首次达到 A 需要正能量，就能排除这一位移。沿曲线改变 A，查看对应的电压上限。','Apply a constant voltage step to a flat beam at rest. Its energy starts at zero and cannot increase. If the beam would need positive energy when its maximum displacement first reaches A, it cannot reach A. Vary A on the plot to read the voltage bound.'],
   barrierExport:['两条曲线 CSV','Both curves CSV'],barrierRecord:['判定记录 JSON','Decision JSON'],
   barrierEnds:['使用端部修正','Use clamp correction'],
   barrierCurve:['判据电压上限 / V','Test limit / V'],barrierLegend:['实线含端部修正 · 虚线基础界','Solid corrected · Dashed basic'],

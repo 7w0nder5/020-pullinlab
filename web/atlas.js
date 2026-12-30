@@ -1,12 +1,12 @@
 Object.assign(strings,{
   atlasTag:['13 / 全网格对照','13 / Full grid'],
   atlasTitle:['从 A 换到 B 后新增和避免的触限','Stops added and prevented by switching to B'],
-  atlasIntro:['每格固定断电延迟和放电时间常数。对同一条轨迹的同一相位分别执行 A 和 B。点选方格，查看新增与避免的触限次数，再回放最早的编号。','Each cell fixes the delay and discharge time constant. A and B act on the same path and phase. Select a cell to see added and avoided stops, then replay the lowest matching ID.'],
+  atlasIntro:['每格固定断电延迟和放电时间常数。对同一条轨迹、同一个采样相位，分别用规则 A 和 B 控制断电。选一格对比新增和避免的触限次数，可按编号回放首例。','Each cell fixes the switch delay and discharge time constant. Both rules use the same trajectory and sampling phase. Select a cell to count stops that B adds or prevents, then replay the lowest matching ID.'],
   atlasExport:['导出分组 CSV','Grouped CSV'],atlasPhase:['采样相位','Phase'],
   atlasFast:['仅阶跃','Step only'],atlasSlow:['上升 ≥ 3.25 T₀','Rise ≥ 3.25 T₀'],atlasReset:['恢复全网格','Reset grid'],
   atlasRise:['上升时间 / T₀','Rise time / T₀'],atlasVoltage:['电压 / % Vπ','Voltage / % Vπ'],atlasDamping:['阻尼比 ζ','Damping ratio ζ'],
   atlasNet:['触限次数变化 · B − A','Change in stops · B − A'],
-  atlasAxes:['列为断电延迟，行为 R C₀。单位 T₀/512，0 行为理想断电。','Columns give delay, rows give R C₀, both in T₀/512. Row 0 uses ideal switch-off.'],
+  atlasAxes:['横轴为断电延迟，纵轴为 R C₀，单位均为 T₀/512。第 0 行表示理想断电。','Columns give delay, rows give R C₀, both in T₀/512. Row 0 uses ideal switch-off.'],
   atlasBy:['按条件分组','Group by'],
   atlasPrevious:['← 上一组','← Previous'],atlasNext:['下一组 →','Next →'],
   atlasScope:['每个相位等权计数。同一轨迹上的 32 个相位共享运动过程，不能当作 32 个独立器件。这里统计指定网格的结果，不能推断生产失效率。','Each phase has equal weight. All 32 phases on a path share the same initial motion. These counts describe this grid and cannot estimate production failure rates.']

@@ -157,27 +157,27 @@ function guide(){
   el('copy').innerHTML=tr(
     `<h2>如何读这组实验</h2>
     <h3>1　改变通电方式</h3>
-    <p>从静止和零位移出发。红线对应电压阶跃，蓝线对应线性升压后保持。12 个固有周期为 ${fmt(PERIODS*d.periodUs)} µs。可点曲线定位或拖动下方时间轴。动极板到达 0.8 g 时终止仿真，示意图停在最后一帧。</p>
-    <h3>2　找到临界点</h3><p>g 表示初始间隙，x 表示向下位移，d = g − x。理想电压驱动下，静态平衡在 x = g/3 处发生折叠。Vπ 表示静态拉入电压。无阻尼阶跃的理论极限为 ${fmt(LOSSLESS_LIMIT*d.vpi,3)} V，只适用于零初始状态的理想模型。</p>
+    <p>从静止和零位移出发。红线对应电压阶跃，蓝线对应线性升压后保持。12 个固有周期为 ${fmt(PERIODS*d.periodUs)} µs。拖动图中游标或下方时间轴，对照同一时刻两条曲线的读数。动极板到达 0.8 g 时终止仿真，示意图停在最后一帧。</p>
+    <h3>2　找到临界点</h3><p>g 表示初始间隙，x 表示向下位移，d = g − x。理想电压驱动下，稳定与不稳定两个平衡点在 x = g/3 处合并。此时的电压 Vπ 是静态拉入电压。无阻尼阶跃的理论极限为 ${fmt(LOSSLESS_LIMIT*d.vpi,3)} V，只适用于零初始状态的理想模型。</p>
     <code>C = εA / (g − x)
 m x″ + b x′ + kx = εAV² / [2(g − x)²]
 Vπ = √[8kg³ / (27εA)]</code>
     <h3>3　判断报警是否可靠</h3>
-    <p>在「报警反例」里，电容比跨过 1.5 后极板仍可回落。把连续样本数调高，再回到默认工况观察报警延时。CSV 包含两路轨迹至触限或观察结束，空白的扫描时间表示未发生事件。</p>
+    <p>在「报警反例」里，电容比跨过 1.5 后极板仍可回落。把连续样本数调高，再回到默认工况观察报警延时。CSV 包含两路轨迹至触限或观察结束，扫描表中时间留空，表示观察期内没有发生该事件。</p>
     <h3>4　改变采样时钟</h3><p>第 04 区载入临界案例，将偏移从 10 调至 9。机械触限时刻不变，读出判定发生变化。第 05 区可逐一回放理想读出下的翻转。用「保存读出实验」保留全部读出设置，侧栏「保存参数」只保留器件、驱动和 N。</p>
     <h3>5　从读出到控制</h3><p>第 06 区拆开寄生和限带的影响。第 07 区只在选型组调整报警规则，再查看不同阻尼下的结果。第 08 区比较逐拍变化和整帧不变的码误差。</p>
     <h3>6　检查断电后的运动</h3><p>在第 09 区载入惯性触限案例，将延迟改为零。再到第 10 区改变放电电阻，观察位移峰值和电荷。第 09 区和第 10 区共用一次报警，均关闭码误差。</p>
     <h3>适用范围</h3><p>模型使用线性弹簧、黏性阻尼和理想平行板，忽略边缘场、板弯曲与接触反弹。第 04 区的寄生电容仅进入读出链路。动态触限仅表示本次观测到达数值限位。本页面在本机运行。</p>`,
     `<h2>Reading the experiment</h2>
     <h3>1　Apply the same final voltage</h3>
-    <p>Both start at rest. Red shows the step response. Blue shows the response to a linear ramp followed by a hold. The window spans twelve natural periods (${fmt(PERIODS*d.periodUs)} µs). Select a trace or drag the timeline. Integration ends at 80% of the initial gap and the plate freezes at the stop.</p>
+    <p>Both start at rest. Red shows the step response. Blue shows the response to a linear ramp followed by a hold. The window spans twelve natural periods (${fmt(PERIODS*d.periodUs)} µs). Drag the cursor or the timeline to compare both responses at the same instant. Integration ends at 80% of the initial gap and the plate freezes at the stop.</p>
     <h3>2　Locate the fold</h3><p>The initial gap is g. Downward displacement x leaves d = g − x. Static equilibria merge at x = g/3 and bias Vπ. The ideal undamped step limit is ${fmt(LOSSLESS_LIMIT*d.vpi,3)} V from zero displacement and speed.</p>
     <code>C = εA / (g − x)
 m x″ + b x′ + kx = εAV² / [2(g − x)²]
 Vπ = √[8kg³ / (27εA)]</code>
     <h3>3　Check the trip</h3><p>In False alarm, capacitance exceeds 1.5 C₀ but the plate returns. Try changing the persistence on the default setup. Traces end at the stop or the end of the window. Blank times in the grid CSV mean an event was not observed.</p>
-    <h3>4　Shift the clock</h3><p>In 04 load the close call, then change the offset from 10 to 9. The stop stays fixed as the verdict changes. Replay ideal switches in 05. Save readout JSON retains the full experiment. The sidebar saves device, drive settings and N only.</p>
-    <h3>5　From readout to control</h3><p>Separate parasitics and bandwidth in 06. Tune the alarm on one group in 07, then inspect unseen damping values. In 08 compare fresh code errors with a fixed offset.</p>
+    <h3>4　Shift the clock</h3><p>In section 04, choose Load close call and change the offset from 10 to 9. The alarm decision changes even though the plate reaches the stop at the same time. Section 05 lets you replay such cases with an ideal readout. Save readout JSON keeps the complete setup. The sidebar saves only the device, drive and N.</p>
+    <h3>5　From readout to control</h3><p>Section 06 lets you isolate the effects of parasitic capacitance and limited bandwidth. In section 07, tune the alarm on one group and test it at other damping levels. In section 08, compare independent sample errors with an offset that lasts a whole frame.</p>
     <h3>6　Follow the plate after a trip</h3><p>Load the inertia example in 09 and set the delay to zero. In 10 vary the discharge resistor and inspect peak travel and charge. Both sections share one alarm with code errors turned off.</p>
     <h3>Scope</h3><p>Linear spring, viscous damping and ideal parallel plates. No fringing, plate bending or rebound. The parasitic in 04 affects readout only. A stop means travel reached a defined limit. All computation is local.</p>`)
   openStudyGuide()

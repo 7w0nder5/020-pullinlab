@@ -2,15 +2,19 @@
 
 [中文](README.md) · [Offline experiment](docs/index.html) · [Verification guide](docs/verification.en.md) · [Model notes in Chinese](docs/model.md)
 
-**At 4.967 V the step reaches the stop in 8.46 µs. A four-cycle ramp peaks at 28.25% of the gap over the same observation window.**
+Apply 4.967 V in a single step and the plate reaches the stop in 8.46 µs. Ramp up to the same voltage over four cycles and the plate moves at most 28.25% of the initial gap during the same 120 µs window.
 
-[Run the lab](https://7w0nder5.github.io/7w0nder5/labs/020-pullinlab.html#experiment) or open `docs/index.html` in Microsoft Edge and select **EN**. The offline package includes `PullInLab.html`. Explore when a MEMS plate reaches the stop, whether the readout can detect it in time and how stored energy moves the plate after cutoff. Sections 15–19 use published static measurements. Dynamic traces are simulated.
+[Run the lab](https://7w0nder5.github.io/7w0nder5/labs/020-pullinlab.html#experiment) or open `docs/index.html` in Microsoft Edge and select **EN**. The offline package includes `PullInLab.html`. In section 01, drag the cursor along the plot to compare both responses at the same instant.
 
-**UART timing at 51.2 MHz.** [Try the bandwidth lab](https://7w0nder5.github.io/7w0nder5/labs/020-uniform.html?lang=en). With an external 51.2 MHz clock, one design takes a 13-bit code every edge and reports the first alarm in each 512-word window. A second design sends 5,120 sweep results in 20,480 bytes and restores all 81,928 original bytes using the fixed experiment order. RTL and generic netlist tests show no overruns at nominal 6 Mbaud. No board test. [Implementation](fpga/uniform/README.en.md) · [Offline lab](docs/uniform.html?lang=en)
+PullInLab simulates the motion of an electrostatically driven MEMS plate. The model stops when the plate has moved through 80% of the initial gap. Section 04 shows when the readout raises an alarm. Section 09 follows the plate after power is cut. Sections 15–19 use published static measurements to test beam models. All motion traces are simulated.
 
-**Cutoff margin for case 23248.** Open the [clock and cutoff experiment](https://7w0nder5.github.io/7w0nder5/labs/020-rate.html?lang=en) and add 3 ns. For case 23248, scheduling cuts 10.053 ns of ideal margin to 2.675 ns. The extra latency crosses the original stop time. The [54 MHz replay](fpga/rate/README.en.md) advances 51.2 million model steps per second on average during a window. Spacing varies. No board test. [Offline view](docs/rate.html?lang=en)
+**UART timing at 51.2 MHz.** [Open the UART experiment](https://7w0nder5.github.io/7w0nder5/labs/020-uniform.html?lang=en) and move the second request from cycle 367 to cycle 368. Watch busy and overrun. The transmitter rejects the earlier request and accepts the later one.
 
-**Pointwise error and time-weighted error.** In section 01, choose **CSV overlay → Load synthetic data**. Sample RMSE is 5.00 nm. The two linear traces give a time RMSE of 7.53 nm over 8.125 µs. Set the maximum gap to 0.5 µs to exclude all 13 intervals while retaining the sample results. [Check the math](docs/measurement.en.md) or run `node tools/measurement.mjs examples/synthetic-displacement.csv`.
+Both designs use an external 51.2 MHz clock. Live mode accepts a 13-bit code on each rising edge and reports the first alarm in each 512-sample window. Fixed replay sends 5,120 results in 20,480 bytes. The decoder uses the known sweep order to reconstruct and check all 81,928 original bytes. At the intended request intervals, neither design overran in RTL or generic netlist simulation at nominal 6 Mbaud. The 3 Mbaud setting is a timing estimate. Neither design has been tested on a board. [Implementation](fpga/uniform/README.en.md) · [Offline lab](docs/uniform.html?lang=en)
+
+**Cutoff margin for case 23248.** Open the [clock and cutoff experiment](https://7w0nder5.github.io/7w0nder5/labs/020-rate.html?lang=en) and add 3 ns. On the ideal clock, the cutoff command precedes the original stop by 10.053 ns. Scheduling it on the 54 MHz clock leaves 2.675 ns. The extra 3 ns puts the command past the original stop time. The [54 MHz replay](fpga/rate/README.en.md) advances 51.2 million model steps per second on average during a window. Individual steps vary in length. This replay runs offline and has no board measurements. [Offline view](docs/rate.html?lang=en)
+
+**Pointwise error and time-weighted error.** In section 01, choose **CSV overlay → Load synthetic data**. The root mean square error at the 14 sample times is 5.00 nm. Connect the samples with straight lines and integrate the squared error over 8.125 µs. The time-weighted RMSE is 7.53 nm. Set the maximum gap to 0.5 µs. All 13 intervals now exceed the limit, but the pointwise results remain available. [Check the math](docs/measurement.en.md) or run `node tools/measurement.mjs examples/synthetic-displacement.csv`.
 
 **Try exercise 04C.** Press **Ctrl + K**, choose **Exercises**, type **04C** and press Enter. Keep the offset at 17/32, enter 4.18 and select **Check**. The trip leads the stop by 4.18 ns. Change the offset to 10/32 and check again. The lead increases to 140.90 ns. Move one step left to 9/32 and the trip disappears. The last two settings differ by 19.53 ns. [See the notebook walkthrough](docs/notebook.en.md).
 
@@ -24,7 +28,7 @@ The lab starts with one section. Use the sidebar or press **/** or **Ctrl + K** 
 
 ## Bounding motion after four periods
 
-In [section 46](docs/index.html?lang=en#ratioLab), compare [two integer products](docs/ratio.en.md) and trace a missed fault. Compare frames 14 and 15 to see how the decision changes.
+In [section 46](docs/index.html?lang=en#ratioLab), follow the comparison of [two integer products](docs/ratio.en.md) in frames 14 and 15. Check which fault goes undetected and how it changes the decision.
 
 In [section 45](docs/index.html?lang=en#durationLab), compare rounding with the [direct duration bound](docs/duration.en.md). Select a bar to inspect an individual gate request.
 
@@ -40,7 +44,7 @@ In [section 38](docs/index.html?lang=en#robustLab), compare [ten material pairs 
 
 In [section 37](docs/index.html?lang=en#barrierLab), use an [energy bound for a continuous beam](docs/barrier.en.md) to rule out excessive travel while the solution exists. Apply 9.708 V to the 240 µm beam, add 1 mV and check the three margins.
 
-In [section 36](docs/index.html?lang=en#ringLab), compare two [multimode beam transients](docs/ring.en.md) under the same voltage step. Switch from four to six even modes and check the stop decision and energy balance.
+In [section 36](docs/index.html?lang=en#ringLab), compare two [multimode beam transients](docs/ring.en.md) under the same voltage step. Switch from four to six symmetric modes and check the stop decision and energy balance.
 
 In [section 35](docs/index.html?lang=en#spectrumLab), calculate [four vibration modes and their capacitance sensitivities](docs/spectrum.en.md). Move the electrode split to reject the first mode while detecting the second. Check how the fundamental softens at pull-in.
 
@@ -58,11 +62,11 @@ In [section 32](docs/index.html?lang=en#observerLab), record 786 falls in a gap.
 
 In [section 31](docs/index.html?lang=en#tubeLab), set the cap to 408.3034000 ppm per tick. All 6145 integer samples pass, yet the speed exceeds the cap inside tick 2082. [Continuous-time checks](docs/tube.en.md) show how to reproduce the time and magnitude of this peak.
 
-In [section 30](docs/index.html?lang=en#envelopeLab), select **Low cap 300**. Every isolated pair covers the actual endpoint. Check the history and a conflict appears at frame 65. [Speed limits and position sets](docs/envelope.en.md) explains how later readings constrain earlier positions.
+In [section 30](docs/index.html?lang=en#envelopeLab), select **Low cap 300**. Taken alone, each pair allows the simulated position at the second sample. Checking all the pairs in sequence reveals a conflict at frame 65. [Speed limits and position sets](docs/envelope.en.md) explains how later readings constrain earlier positions.
 
 ## One or two readings per 32 ticks
 
-In [section 29](docs/index.html?lang=en#burstLab), choose **Four-period ramp**. Frame 65 returns a span of about 0.31 nm, yet the true position lies 10.49 nm above it. Try the long pulse first and compare the [two orders in motion](docs/burst.en.md).
+In [section 29](docs/index.html?lang=en#burstLab), choose **Four-period ramp**. In frame 65 the decoder returns an interval about 0.31 nm wide. At the second sample, the simulated position is 10.49 nm above the upper bound. Try the long pulse first and compare the [two orders in motion](docs/burst.en.md).
 
 In [section 28](docs/index.html?lang=en#decoderLab), enter 711 and 1808. Both readings are possible individually, yet they share no position. See how the [fixed-point decoder](docs/decoder.en.md) avoids 14 false accepts. Add five stalls and inspect the handshake and stream.
 
@@ -110,7 +114,7 @@ In [section 20](docs/index.html?lang=en#proofLab), select **First trip** and rep
 
 ## Allocating nine measurements
 
-Check the held errors after refitting in [section 18](docs/index.html?lang=en#refit). Require five or more beam lengths in [section 19](docs/index.html?lang=en#allocation). Switch the error model and compare one reading per length with both optimal allocations. See the [scoring rule and independent checks](docs/refit.en.md).
+Check the prediction errors for beam lengths left out of the fit in [section 18](docs/index.html?lang=en#refit). Require five or more beam lengths in [section 19](docs/index.html?lang=en#allocation). Switch the error model and compare one reading per length with both optimal allocations. See the [scoring rule and independent checks](docs/refit.en.md).
 
 ![Allocating nine measurements](docs/allocation.en.png)
 
@@ -136,7 +140,7 @@ Open [section 13](docs/index.html?lang=en#atlas) and compare the default cell wi
 
 In [section 12](docs/index.html?lang=en#sensitivity), choose **+1 avoids a stop**. Raising clock 21 from 1695 to 1696 prevents a stop. At the next phase, lowering the same clock by three causes one. The [single-sample experiment](docs/sensitivity.en.md) explains how to find the minimum change and why some trip changes leave the switch untouched.
 
-In [section 11](docs/index.html?lang=en#comparison), choose **#23248 · Ramp** and select phases 13, 14 and 15. Both policies reach the stop, then only B does, then neither does. Inspect clock 21 at phase 14. Code 1695 completes A’s four readings above 1504, but leaves B one code below 1696. B switches one sample later.
+In [section 11](docs/index.html?lang=en#comparison), choose **#23248 · Ramp** and select phases 13, 14 and 15. Both policies reach the stop, then only B does, then neither does. Inspect clock 21 at phase 14. Code 1695 gives A four successive readings at or above 1504. B is still one code short of 1696. B switches one sample later.
 
 Choose **#9 · Step** to reverse the trip order at phase 0. Replay any of 262,144 paths across 32 phases, four rules, four delays and four discharge settings. See the [ID mapping and sample table](docs/comparison.en.md). Use `/` or **Ctrl + K** to search, then select with arrow keys and press Enter.
 
@@ -154,7 +158,7 @@ With a threshold of 1504 and N = 1, 3,868 of 4,512 trips on stop traces give at 
 
 ## Noise correlation at fixed amplitude
 
-In [section 08](docs/index.html?lang=en#noise), choose 1504 / N 1 and **Load largest contrast for this rule**. The false-alarm probability falls from 98.55% with fresh errors to 35.66% with a fixed offset. Choose 1536 / N 4 and load its example. It rises from 6.75% to 40.31%. Both traces avoid the stop, with an error range of ±64 codes in each case.
+In [section 08](docs/index.html?lang=en#noise), choose 1504 / N 1 and **Load largest contrast for this rule**. The false-alarm probability is 98.55% for independent errors at each sample and 35.66% for a fixed offset. Choose 1536 / N 4 and load its example. It rises from 6.75% to 40.31%. Both traces avoid the stop, with an error range of ±64 codes in each case.
 
 The [two-clock example](docs/noise.en.md) shows why a fresh draw can help a single sample cross while a fixed positive error can sustain a streak. These extremes were selected from the simulation grid. The curves describe the assumed discrete error process.
 

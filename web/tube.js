@@ -1,7 +1,7 @@
 Object.assign(strings,{
   tubeTag:['31 / 连续时间验证 · 速度峰值','31 / Continuous-time checks · Peak speed'],
-  tubeTitle:['相邻时钟沿之间的速度峰值','Peak velocity between clock edges'],
-  tubeIntro:['选「拍间超限」。只看相邻两个整数拍，速度都低于上限。检查两拍之间的连续轨迹，结论会翻转。图中纵坐标减去了两端最大速度的上界。','Select Between ticks. Both integer samples satisfy the cap. Check the continuous trajectory between them to see the verdict reverse. The graph subtracts the upper bound on the faster endpoint.'],
+  tubeTitle:['相邻时钟沿之间的速度峰值','Peak speed between clock edges'],
+  tubeIntro:['选「拍间超限」。相邻两个时钟沿的速度都低于上限，但中间出现的速度峰值超过了上限。纵轴显示速度减去两端较大速度的上界。','Choose Between ticks. The speed is below the limit at both clock edges. Between them, the peak exceeds it. The plot shows speed relative to the upper bound on the faster endpoint.'],
   tubeEnvelope:['在 30 区检查 500 ppm ↗','Check 500 ppm in 30 ↗'],tubeTicks:['逐拍 CSV','Ticks CSV'],tubeSamples:['细分 CSV','Detail CSV'],
   tubeInput:['速度上限 / ppm 每拍','Cap / ppm per tick'],tubeApply:['应用上限','Apply cap'],tubeOffset:['拍内偏移','Offset'],
   tubeUnits:['速度差 / 10⁻¹² 间隙每拍','Difference / 10⁻¹² gap per tick'],

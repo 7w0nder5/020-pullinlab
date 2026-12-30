@@ -1,7 +1,7 @@
 Object.assign(strings,{
   envelopeTag:['30 / 限速与位置估计','30 / Speed limits and position'],
   envelopeTitle:['用后续读数收紧位移区间','Position bounds after later readings'],
-  envelopeIntro:['点「斜坡 500」看第 65 组。把第一次读数允许的位置按速度上限向两边扩展，再和第二次读数允许的位置求交。把上限降到 300，检查整段读数还能否成立。','Select Ramp 500 for frame 65. Expand the positions allowed by the first reading at the chosen speed limit, then intersect them with the second set. Lower the cap to 300 and check whether the full record still fits.'],
+  envelopeIntro:['点「斜坡 500」查看第 65 组。根据速度上限，把第一次读数允许的位置区间向两侧扩展，再与第二次读数允许的区间求交。把上限降到每拍 300 ppm，检查整段读数是否仍满足约束。','Select Ramp 500 and inspect frame 65. Use the speed limit to extend the first reading’s position interval in both directions, then intersect it with the second reading’s interval. Lower the limit to 300 ppm per tick and check the whole sequence.'],
   envelopeSpeed:['上限 / ppm 每拍','Cap / ppm per tick'],envelopeCell:['格宽 / ppm','Cell / ppm'],envelopeSteps:['每拍子步','Substeps per tick'],
   envelopeBurst:['回到 29 区 ↗','Back to 29 ↗'],burstEnvelope:['设置速度上限 ↗','Apply speed limit ↗'],
   envelopeCsv:['位置区间 CSV','Position sets CSV'],envelopeAuto:['跟随 29 区最大偏差','Largest miss in 29'],
@@ -95,7 +95,7 @@ function renderEnvelope(force=false){
   el('envelopeZoom').disabled=!row
   if(row){
     text('envelopeReading','#'+row.index+' · A '+row.decision.first+' / B '+row.decision.second)
-    text('envelopeFocus',tr('仿真末位 ','Simulated endpoint ')+fmt(row.u*d.gapUm*1000,3)+' nm')
+    text('envelopeFocus',tr('第二次采样时的仿真位置 ','Simulated endpoint ')+fmt(row.u*d.gapUm*1000,3)+' nm')
     el('envelopeBands').innerHTML=ENVELOPE_PASSES.map(k=>{
       const r=row[k]
       const limits=r.ranges.map(([a,b])=>fmt(a*nm,4)+' – '+fmt(b*nm,4)+' nm').join('<br>')
@@ -112,7 +112,7 @@ function renderEnvelope(force=false){
   el('envelopeCheck').dataset.flag=String(outside||over||firstConflict!==null)
   text('envelopeCheck',tr('逐拍最高速度 ','Peak sampled speed ')+fmt(maxObservedSpeed,2)+' ppm'+tr('/拍','/tick')+
     (over?tr('，已超过上限',' exceeds cap'):'')+(outside?tr(' · 位移越界',' · Outside stroke'):'')+' · '+conflict)
-  text('envelopeWarning',tr('速度取至最后一组末位，只检查整数拍。两拍之间的超限仍需单独核对。','Speed is checked at integer ticks through the last pair. Excursions between ticks need a separate check.'))
+  text('envelopeWarning',tr('只检查整数拍上的速度，查到最后一组的第二次采样为止。相邻两拍之间是否超限要另行核对。','Speed is checked at integer ticks through the last pair. Excursions between ticks need a separate check.'))
   text('envelopeSource',[tr(...names[drive]),d.voltagePct+'% Vπ',tr('首拍 ','Phase ')+phase,'ΔA '+burstSigned(shortError,0),
     'ΔB '+burstSigned(longError,0),rows.length+tr(' 组',' pairs')].join(' · '))
   el('envelopeTotals').innerHTML=ENVELOPE_PASSES.map(k=>{
@@ -145,7 +145,7 @@ function drawEnvelope(row,nm){
   svg+='<line x1="'+x(position)+'" x2="'+x(position)+'" y1="4" y2="254" stroke="white" stroke-width="2.6" stroke-dasharray="6 4"/>'
   svg+=label(0,290,'nm')+label(162,290,Number(fmt(left*nm,2)))+label(638,290,Number(fmt(right*nm,2)),'end')
   el('envelopePlot').innerHTML=svg+'</svg>'
-  text('envelopeScale',tr('白线为第二次采样时的真实位置。蓝条是两次读数与扩展结果，绿条覆盖末位，橙条未覆盖。','White marks the true final position. Blue shows the two readings and expansion. Green covers the endpoint, orange misses it.'))
+  text('envelopeScale',tr('白线是第二次采样时的仿真位置。蓝条表示两次读数允许的位置和扩展结果。绿条包含白线标出的位置，橙条未包含。','White marks the simulated position at the second sample. Blue shows the positions allowed by each reading and the expanded range. Green intervals contain the white line. Orange intervals miss it.'))
 }
 new IntersectionObserver(entries=>{
   envelopeVisible=entries.at(-1).isIntersecting

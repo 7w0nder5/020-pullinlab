@@ -1,7 +1,7 @@
 Object.assign(strings,{
   guardTag:['39 / 数字电路 · 电压界查表','39 / Digital logic · Voltage lookup'],
   guardTitle:['电压表读错地址与存储位翻转','Voltage lookup with wrong addresses and bit flips'],
-  guardIntro:['每条记录有 14 位电压、11 位地址和 6 位校验。点选任意位翻转读数，观察电路如何判断。调整请求会同步读址，再单独改读址可模拟取错记录。','Each word has 14 voltage bits, 11 address bits and 6 check bits. Toggle a position to corrupt the read. Moving the request sets both addresses. Move the read address separately to fetch a different word.'],
+  guardIntro:['每条记录包含 14 位电压、11 位地址和 6 位校验。点一位将它翻转，查看电路的判定。调节请求地址时，读地址会跟着变。单独修改读地址可模拟取错记录。','Each word has 14 voltage bits, 11 address bits and 6 check bits. Toggle a position to corrupt the read. Moving the request sets both addresses. Move the read address separately to fetch a different word.'],
   guardExport:['512 帧 CSV','512 frames CSV'],guardSweep:['三错 CSV','Triples CSV'],
   guardFrame:['串口记录','Replay frame'],guardMv:['阶跃电压','Voltage step'],
   guardRequest:['请求地址','Request'],guardSource:['实际读址','Read address'],
@@ -10,7 +10,7 @@ Object.assign(strings,{
   guardRaise:['上限 + 1 mV','Limit + 1 mV'],guardGo:['查材料配对 ↗','Material pairs ↗'],
   guardOriginal:['配对上限','Paired limit'],guardCorrection:['电路改动位置','Circuit change'],guardOutput:['查表输出','Lookup output'],
   guardTriples:['同址三错 · 4,495 种组合','Same-address triples · 4,495 patterns'],
-  guardScope:['仅限理想阶跃的模型判据。存储字单错可纠正，双错被拦截。三错可能被误判为单错。地址比较要求请求端保持正确。串口记录来自 RTL 与通用综合网表仿真，未连接实物。','For the ideal step model only. The code corrects a single word error and blocks double errors. Three errors can look like one. Tag checks require an intact request. Serial data comes from RTL and generic netlist simulations. No hardware measurements.']
+  guardScope:['只适用于理想阶跃的模型判据。一个存储字中，错一位可纠正，错两位会被拦截，错三位可能被当成错一位。地址比较要求请求端保持正确。串口记录来自 RTL 和通用综合网表仿真，未接实板。','For the ideal step model only. Within a stored word, the code corrects one bit error and rejects two. Three bit errors can look like one. Address checks require an intact request. Serial records come from RTL and generic netlist simulations. No board was connected.']
 })
 const guardArchive=prepareGuard(ROBUST_DATA,decodeOfflineBytes(GUARD_DATA))
 let guardState={...GUARD_DEFAULT},guardView=null

@@ -1,7 +1,7 @@
 Object.assign(strings,{
   flexTag:['17 / 固支梁 · 静态平衡','17 / Clamped beam · Static equilibrium'],
   flexTitle:['吸合点两侧的梁形与稳定性','Beam shape and stability across pull-in'],
-  flexIntro:['固定第 15 区全组拟合的材料参数，逐步增加描述梁形的项数。点击电压曲线或拖动中点位移，比较同一电压下的两种平衡形态。','Keep the full material fit from section 15 fixed and increase the number of shape terms. Select a point on the voltage curve or move the slider to compare two equilibria at the same voltage.'],
+  flexIntro:['先固定用第 15 区全部读数拟合出的材料参数，再逐步增加描述梁形的项数。点电压曲线或拖动中点位移滑块，比较同一电压下的两种平衡形态。','Keep the material parameters fitted to all readings in section 15. Increase the number of terms describing the beam shape. Select a point on the voltage curve or move the midpoint slider to compare two equilibria at the same voltage.'],
   flexExport:['平衡曲线 CSV','Equilibrium CSV'],
   flexModel:['恢复力','Restoring force'],flexLinear:['弯曲与张力','Bending + tension'],flexStretch:['含轴向伸长','With stretching'],
   flexLength:['梁长 / µm','Length / µm'],flexBranch:['电压 / V','Voltage / V'],

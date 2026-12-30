@@ -1,7 +1,7 @@
 Object.assign(strings,{
   linkTag:['23 / 数字电路 · 12 倍时钟接收','23 / Digital logic · 12× receiver'],
   linkTitle:['串口丢字节后的报错与重新同步','Error timing and resynchronization after a dropped byte'],
-  linkIntro:['「漏一字节」保留了接收端至第 24 个有效字节的计数过程。换到「坏停止位」可以对照首次报错和重新同步的时刻。','Choose Dropped byte and inspect the 24th accepted byte. Switch to Bad stop and compare the error position, accepted count and next sync.'],
+  linkIntro:['点「漏一字节」，跟踪接收计数直到第 24 个有效字节。再点「坏停止位」，对照首次报错的时刻、当时的接收计数和下一次同步的时刻。','Choose Dropped byte and inspect the 24th accepted byte. Switch to Bad stop and compare the error position, accepted count and next sync.'],
   linkExport:['接收脉冲 CSV','Receiver CSV'],linkPulse:['脉冲序号','Pulse index'],linkGo:['定位','Go'],
   linkPrev:['上一拍输出','Prev pulse'],linkNext:['下一拍输出','Next pulse'],
   linkFlow:['关键事件 · 点击定位','Key events · Select to inspect'],

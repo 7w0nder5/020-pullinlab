@@ -1,7 +1,7 @@
 Object.assign(strings,{
   cutLabel:['09 / 延迟断电','09 / Delayed switch-off'],
   cutTitle:['断电后的惯性行程','Residual travel after switch-off'],
-  cutIntro:['在第 04 区的同一条运动轨迹上比较持续驱动与首次报警后断电。固定 25% 寄生、截止频率 f₀，不叠加码误差。断电前两条曲线完全重合。','Compare continued drive with an ideal voltage cut after the first trip on the same motion and phase as 04. Added capacitance is 25%, cutoff is f₀ and code error is zero. Both paths coincide up to switch-off.'],
+  cutIntro:['在第 04 区的同一条运动轨迹上比较持续驱动与首次报警后断电。固定 25% 寄生、截止频率 f₀，不叠加码误差。断电前两条曲线完全重合。','Use the trajectory and sampling phase from section 04. Compare sustained drive with ideal switch-off after the first trip. The traces coincide until the switch opens. Both use 25% parasitic capacitance, cutoff f₀ and zero code error.'],
   cutDelay:['报警至断电延迟','Trip to switch-off'],cutExample:['载入惯性触限案例','Load inertia example'],
   cutExport:['轨迹对照 CSV','Paths CSV'],cutGroup:['检验组 · 4,512 个原本会触限的序列','Holdout · 4,512 sequences reaching the stop under continued drive'],
   cutCompare:['选一档延迟，查看未报警、来不及断电及断电后仍触限的数量。时间按固定的 100 kHz 器件列出。点下方分类可回放第一条对应序列。','Select a delay to inspect missing trips, commands that arrive too late and stops after switch-off. Times use the fixed 100 kHz device. Select a category below to replay its first example.'],

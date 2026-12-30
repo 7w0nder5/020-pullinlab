@@ -1,19 +1,19 @@
 Object.assign(strings,{
   beamTag:['15 / 文献实测 · 静态吸合','15 / Published measurements · Static pull-in'],
   beamTitle:['九种梁长的吸合电压实测与留出预测','Measured and held-out pull-in voltages for nine lengths'],
-  beamExport:['留出预测 CSV','Held predictions CSV'],
-  beamIntro:['九种两端固支梁，每种长度测量五次。下方每个预测点都只用其他八种长度拟合。选择模型比较九组的均方根误差，点击梁长检查五个读数。','Nine fixed–fixed beam lengths, five readings each. Every predicted point uses only the other eight lengths. Compare root mean square errors across nine groups and choose a length to inspect its five readings.'],
-  beamPlotTitle:['吸合电压 / V','Pull-in / V'],beamLegend:['● 实测均值与范围　◇ 留出预测','● Mean and range　◇ Held prediction'],
+  beamExport:['留出预测 CSV','Held-out predictions CSV'],
+  beamIntro:['文献给出了九种长度的两端固支梁，每种长度测了五次吸合电压。预测某一梁长时，只用其余八种长度拟合。切换模型比较九组的均方根误差，点梁长查看五次读数。','The paper reports five pull-in voltages for each of nine clamped beam lengths. Each prediction uses a fit to the other eight lengths. Switch models to compare the root mean square error across all nine lengths, or select a length to see its five readings.'],
+  beamPlotTitle:['吸合电压 / V','Pull-in / V'],beamLegend:['● 实测均值与范围　◇ 留出预测','● Mean and range　◇ Held-out prediction'],
   beamContinue:['每种长度只取一次，检查反演结果 ↘','Pick one reading per length ↘'],
-  beamSource:['来源为原文表 5–7，电压换算为整数厘伏保存。','Tables 5–7, transcribed to integer centivolts.'],
+  beamSource:['电压取自原文表 5–7，以 0.01 V 为单位存成整数。','Voltages from Tables 5–7 are stored as integer centivolts.'],
   repeatTag:['16 / 重复测量','16 / Repeated measurements'],
   repeatTitle:['从重复测量反推杨氏模量','Modulus estimates from repeated readings'],
-  repeatIntro:['沿用第 15 区的 45 次静态测量，每种长度各选一个读数。对电压平方做无约束最小二乘，分离弯曲与张力的贡献。下图覆盖全部 5⁹ 种选法。','Choose one of five measurements per length from section 15. An unconstrained fit to squared voltages separates bending and tension. The chart covers all 5⁹ selections.'],
+  repeatIntro:['沿用第 15 区的 45 次静态测量，每种长度各选一个读数。对电压平方做无约束最小二乘，分离弯曲与张力的贡献。下图覆盖全部 5⁹ 种选法。','Choose one of five static readings for each beam length in section 15. An unconstrained least-squares fit to squared voltages separates the effects of bending and tension. The plot covers all 5⁹ choices.'],
   repeatId:['组合编号','Selection ID'],repeatGo:['查看','Inspect'],repeatMin:['最低模量','Minimum E'],repeatMax:['最高模量','Maximum E'],
   repeatBad:['下一个负值','Next negative fit'],repeatExport:['当前组合 CSV','Selection CSV'],
   repeatPlotTitle:['杨氏模量 E · 组合数','Young’s modulus E · Counts'],
   repeatPick:['每种梁长各选一个吸合电压 / V','Pick a pull-in voltage per beam length / V'],
-  repeatScope:['编号用九位五进制表示，220 µm 的观测位置是最低位。相同读数若在原表中出现两次，仍保留两个位置。各组的记录顺序无法确定跨梁配对关系，组合分布仅表示对选值的敏感度。','The ID uses nine base-five digits. The 220 µm observation is the least significant. Repeated values retain distinct positions. The table does not establish pairings across beams. This distribution measures selection sensitivity only.']
+  repeatScope:['组合编号有九个五进制位，最低位记录 220 µm 梁选了第几次读数。数值相同的两次读数仍分开计数。原表未说明不同梁长的测量如何配对，这张分布图只反映选取读数对拟合结果的影响。','Each of the nine base-five digits selects a reading. The last digit selects one for the 220 µm beam. Equal readings in different rows count separately. The paper gives no pairing across lengths, so the distribution shows only how the choice of readings affects the fit.']
 })
 const beamNames={bending:['纯弯曲','Bending'],membrane:['纯张力','Tension'],power:['经验幂律','Power law'],
   stress:['弯曲与张力','Bending + tension'],stretch:['含轴向伸长','With stretching']}

@@ -1,14 +1,14 @@
 Object.assign(strings,{
   packedTag:['43 / 数字电路 · 压缩脉宽表','43 / Digital logic · Compressed pulse table'],
   packedTitle:['用 16 位读口还原毫伏上限','Recover the voltage limit through a 16-bit port'],
-  packedIntro:['每块存 64 格的基准降幅和差额。左图每一列是一格，点列改变脉宽。右图按时钟逐字扣减，点选一拍检查参与计数的位。','Each block stores a baseline decrement and residuals for 64 ticks. Select a column on the left to change width. Select a clock on the right to inspect the bits counted on that edge.'],
+  packedIntro:['每块记录 64 个脉宽格共用的基准降幅和各格的差额。点左图的一列改变脉宽。右图逐拍显示怎样按字扣减电压，点一拍可查看参与计数的位。','Each block stores a base decrement and residuals for 64 pulse-width bins. Pick a column on the left to change the width. The right plot shows the voltage dropping one word at a time. Select a clock to see which bits contribute.'],
   packedProfile:['配置','Profile'],packedExport:['时钟 CSV','Clocks CSV'],packedBlock:['块 CSV','Block CSV'],
   packedMatch:['设到上限','Set to limit'],packedProve:['核对脉宽判据 ↗','Check pulse bound ↗'],
   packedKey:['青色计入 · 灰色略过','Teal used · Gray skipped'],
   packedTrace:['逐拍累加器 / mV','Accumulator / mV'],packedTick:['时钟','Clock'],
   packedPrev:['上一拍','Back'],packedNext:['下一拍','Step'],packedEnd:['到应答','Reply'],
   packedWire:['串口回放 · 16 字节','UART replay · 16 bytes'],packedFrame:['帧号','Frame'],packedLoad:['载入此帧','Load frame'],
-  packedNote:['8 组配置覆盖 65,544 个脉宽地址，含零宽度。上限截到 24000 mV。脉宽超过 8192 格或电压超过 24000 mV 时拒绝请求。应答延迟为 1 至 26 拍。回放帧由离线数字仿真验证。实际梁参数、存储故障及开关动作不在此电路内。','Eight profiles cover 65,544 widths including zero. Limits are capped at 24000 mV. Requests over 8192 ticks or 24000 mV are rejected. Response latency is 1 to 26 clocks. Digital simulation checks the replay frames. This circuit excludes physical beam variation, memory faults and actuator switching.']
+  packedNote:['8 组配置覆盖 65,544 个脉宽地址，含零宽度。上限截到 24000 mV。脉宽超过 8192 格或电压超过 24000 mV 时拒绝请求。应答延迟为 1 至 26 拍。回放帧由离线数字仿真验证。实际梁参数、存储故障及开关动作不在此电路内。','The eight profiles cover 65,544 pulse-width addresses including zero. Limits are capped at 24000 mV. The circuit rejects widths above 8192 bins or voltages above 24000 mV. A reply takes 1 to 26 clocks. Offline digital simulation checks the replay frames. The circuit excludes beam variation, memory faults and physical switching.']
 })
 let packedState={...PACKED_DEFAULT},packedView=null
 const packedNames={

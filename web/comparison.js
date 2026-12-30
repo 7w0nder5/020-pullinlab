@@ -1,7 +1,7 @@
 Object.assign(strings,{
   cmpLabel:['11 / 编号复算','11 / Replay by ID'],
   cmpTitle:['两条规则的首报时刻与断电结果','First alarm and cutoff outcome for each policy'],
-  cmpIntro:['用同一条持续驱动的读出序列比较两条规则。输入 0 到 262143 的编号即可在本机复算。切换两个示例，检查相同的规则为何出现相反的结果。','Test two rules against the same sequence under sustained drive. Enter any ID from 0 to 262143 to compute it locally. Switch examples to see the two policies exchange places.'],
+  cmpIntro:['将同一条持续驱动下的读出序列送给规则 A 和 B。输入 0 到 262143 的编号可在本机复算。切换两个示例，对照首报时刻和断电结果。','Both rules use the same readings under sustained drive. Enter an ID from 0 to 262143 to recompute the trace locally. Compare the first trip and switch-off times in the two examples to see why the outcome reverses.'],
   cmpId:['轨迹编号','Trajectory ID'],cmpLoad:['复算','Run'],cmpA:['规则 A','Rule A'],cmpB:['规则 B','Rule B'],
   cmpFast:['#9 · 阶跃','#9 · Step'],cmpSlow:['#23248 · 斜坡','#23248 · Ramp'],
   cmpExport:['双规则逐拍 CSV','Clock comparison CSV'],

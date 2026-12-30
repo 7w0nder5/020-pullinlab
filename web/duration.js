@@ -1,12 +1,12 @@
 Object.assign(strings,{
   durationTag:['45 / 量化 · 全域计数','45 / Quantization · Exact counts'],
   durationTitle:['脉宽量化前后的通行判定','Pulse acceptance before and after quantization'],
-  durationIntro:['固定配置与电压，比较 8,588,361,792 组计时输入。选一类差异，再点柱图或输入序号，回放对应的门控请求。','Fix a profile and voltage to compare 8,588,361,792 timing tuples. Select a difference, then click a bar or enter an index to trace a gate request.'],
+  durationIntro:['固定配置和电压，比较 8,588,361,792 组计时输入的放行结果。选一类差异，再点柱图或输入序号，回放对应的门控请求。','Choose a profile and voltage to compare gate decisions for 8,588,361,792 combinations of timing inputs. Select a type of disagreement, then click a bar or enter an index to replay a request.'],
   durationExport:['分布 CSV','Distribution CSV'],durationRecord:['复核记录 JSON','Check record JSON'],
   durationDistribution:['按 RC 下界分组','By RC floor'],durationBoundary:['时长分界 · RC','Time boundary · RC'],
   durationRank:['组内序号 · 从 0 开始','Index from zero'],durationPrev:['上一组','Previous'],
   durationNext:['下一组','Next'],durationLast:['末组','Last'],durationGate:['回放门控 ↗','Trace gate ↗'],
-  durationNote:['每列含 128 个 RC 下界值，末列 127 个。序号按 RC 下界、总拍数、关断余量升序排列。计数衡量判据差异，不能据此估计器件失效率。','Each bar covers 128 RC floors, the last covers 127. Tuples are ordered by RC floor, total clocks, then tail. Counts measure differences in tests. They do not predict device failure rates.']
+  durationNote:['每根柱子包含 128 个 RC 下界值，最后一根包含 127 个。序号按 RC 下界、总拍数、关断余量依次升序排列。计数只反映判据之间的差异，不能用来估计器件失效率。','Each bar covers 128 RC lower bounds except the last, which covers 127. Entries are sorted first by RC lower bound, then by total clocks and turn-off allowance. Counts show how often the tests disagree. They cannot predict device failure rates.']
 })
 let durationState={...DURATION_DEFAULT},durationView=null
 const durationNames={

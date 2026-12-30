@@ -1,7 +1,7 @@
 Object.assign(strings,{
   gateTag:['44 / 控制 · 保守时长换算','44 / Control · Conservative timing'],
   gateTitle:['关断余量与门控时序','Turn-off allowance and gate timing'],
-  gateIntro:['按外部给定的 RC 下界与关断余量换算脉宽。控制器先向上取整，再查第 43 区的电压表。左图回放数字输出，右侧比较其他换算方式。','Convert clock counts using an external RC floor and a turn-off allowance. The controller rounds up before consulting lab 43. Trace the output on the left and compare alternatives on the right.'],
+  gateIntro:['根据外部给定的 RC 下界和关断余量，把时钟拍数换算成脉宽格数。控制器向上取整后，查第 43 区的电压上限表。左图回放数字输出，右侧比较不同的换算方式。','Use the supplied RC lower bound and turn-off allowance to convert clock counts to pulse-width bins. The controller rounds up and looks up the voltage limit in section 43. Follow the digital output on the left and compare rounding methods on the right.'],
   gateTicks:['请求拍数','Requested clocks'],gateTail:['关断余量 / 拍','Tail / clocks'],
   gateRc:['RC 下界 / 拍','RC floor / clocks'],gateCancel:['撤销拍号 · 0 关闭','Cancel edge · 0 off'],
   gateSweep:['余量 CSV','Margins CSV'],gateLookup:['核对查表 ↗','Inspect ROM ↗'],
@@ -10,7 +10,7 @@ Object.assign(strings,{
   gateDivide:['除法末拍','Division end'],gateDecision:['判定拍','Decision'],gateDone:['结束拍','End'],
   gateScan:['允许的关断余量 · 0–63 拍','Passing turn-off allowances · 0–63 clocks'],
   gateReplay:['串口回放 · 256 帧','UART replay · 256 frames'],
-  gateRest:['复位或完成后，外部静止确认必须先低后高。新请求还需要 valid。输出期间撤销会缩短脉冲。','After reset or completion, external rest must go low then high. A new request also needs valid. Cancellation during drive shortens the pulse.'],
+  gateRest:['复位或一次输出结束后，外部静止确认信号必须先拉低再拉高。控制器还需收到 valid 才接受新请求。输出期间撤销请求会缩短脉冲。','After reset or completion, the external rest signal must go low and then high. The controller also needs valid to accept a new request. Cancelling during output shortens the pulse.'],
   gateNote:['RC 下界表示 R Cg₀ 至少包含多少个最长时钟周期。余量要覆盖最慢关断。两者与静止初态由外部保证。表内上限截到 24000 mV，未量化公式单列。模拟只传递预算宽度，不含实际开关波形。','RC floor counts the longest clock periods that fit in R Cg₀. Tail must cover the slowest turn-off. Both bounds and the resting initial state are external assumptions. The table caps limits at 24000 mV. The direct formula is reported separately. Simulation uses the budget width and excludes the physical switching waveform.']
 })
 let gateState={...GATE_DEFAULT},gateView=null

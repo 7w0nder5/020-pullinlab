@@ -2,7 +2,7 @@ Object.assign(strings,{
   ratioTag:['46 / 数字电路 · 有理数比较','46 / Logic · Rational comparison'],
   ratioTitle:['移位相加实现脉宽比较','A shift-add test for pulse duration'],
   ratioClear:['清除故障','Clear faults'],ratioExport:['逐拍 CSV','Clock CSV'],
-  ratioIntro:['以 a/b 存储可通过时长。14 次移位和加法计算左积 (N+B)b 和右积 ra。正常输入且存储检查通过时，左积不大于右积即可放行。','Store the passing duration as a/b. Fourteen shift-add steps form (N+B)b and ra. Valid requests with a clean memory check pass when the left product does not exceed the right.'],
+  ratioIntro:['用分数 a/b 表示允许的时长。电路做 14 次移位加法，分别算出左积 (N+B)b 和右积 ra。输入合法且存储校验通过时，左积小于或等于右积就放行。','The table stores the permitted duration as a fraction a/b. Fourteen shift-and-add steps compute (N+B)b on the left and ra on the right. For a valid input that passes the memory checks, the request goes through if the left product is no larger than the right.'],
   ratioSync:['切到电压所在页','Match page to voltage'],ratioGate:['对照上取整 ↗','Compare ceiling ↗'],
   ratioPage:['配置页','Page'],ratioLoaded:['装入页','ROM page'],ratioSwap:['错址异或','Address XOR'],
   ratioProduct:['左积与右积 · 二进制','Products · binary'],ratioCompare:['阈值与读出','Limit and readout'],

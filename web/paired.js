@@ -2,7 +2,7 @@ Object.assign(strings,{
   pairLabel:['06 / 前端配对实验','06 / Paired front ends'],
   pairTitle:['四种读出前端的误报与漏报对照','False alarms and misses across four front ends'],
   pairExport:['配对 CSV','Pairs CSV'],
-  pairIntro:['同一条轨迹在同一相位分别接四种前端。固定扫描使用 100 kHz 器件，寄生量为静态电容的 25%，低通截止频率为 100 kHz。选择前端，与理想读出逐次对照。','Each trace and phase is measured four ways on the fixed 100 kHz grid. Added capacitance is 25% of the resting value. The low-pass cutoff is 100 kHz. Choose a front end to compare with the ideal sensor.'],
+  pairIntro:['同一条轨迹、同一个采样相位，分别接入四种前端。器件固有频率固定为 100 kHz。含寄生电容的前端取静态电容的 25%，低通截止频率为 100 kHz。选一组前端，与理想读出逐次对照。','Compare four front ends on the same trace at the same sampling phase. The device frequency is 100 kHz. Where present, parasitic capacitance is 25% of the resting value and the low-pass cutoff is 100 kHz. Choose a front end to compare with the ideal readout.'],
   pairFilter:['筛选变化','Change'],
   pairBack:['上一组','Previous'],pairNext:['下一组','Next'],
   pairBoundary:['一条轨迹贡献 32 个相关相位。平均延迟只统计触限且两组均报警的序列，正值表示预警提前量减少。点击读数在 04 区载入该工况，会替换当前器件和驱动参数。','Each trace contributes 32 correlated phases. Mean delay covers only stops detected by both sensors. Positive delay reduces warning time. Selecting a reading loads it into 04, replacing the current device and drive settings.']

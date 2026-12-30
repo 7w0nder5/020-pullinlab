@@ -2,7 +2,7 @@ Object.assign(strings,{
   meterLoading:['检测反作用 ↗','Probe loading ↗'],
   meterTag:['25 / 电容读出 · 电荷共享','25 / Capacitive readout · Charge sharing'],
   meterTitle:['同一读数对应的两段位移','Two displacement intervals for a single code'],
-  meterIntro:['固定极板，给检测电容充电，再接入空的保持电容。点选两个橙色位移区间，再把充电时间缩短到 2 拍。','Hold the plate still, charge the sense capacitor, then connect an empty hold capacitor. Explore the two travel intervals marked in orange, then reduce charging to two ticks.'],
+  meterIntro:['固定极板位置，先给检测电容充电，再接入已放空的保持电容。分别点两个橙色区间，查看同一码值对应的位移。再把充电时间缩短到 2 拍。','Hold the plate still. Charge the sense capacitor, then connect the discharged hold capacitor. Select each orange interval to see which positions give the same code. Now shorten the charge time to two ticks.'],
   meterSweep:['行程 CSV','Stroke CSV'],meterBins:['区间 CSV','Interval CSV'],
   meterPosition:['行程 x/g','Travel x/g'],meterTrack:['充电拍数','Charge ticks'],
   meterDesired:['查码','Code'],meterLock:['锁定','Lock'],meterAuto:['跟随行程','Follow travel'],

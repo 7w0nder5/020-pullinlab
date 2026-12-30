@@ -1,7 +1,7 @@
 Object.assign(strings,{
   diagnosisTag:['33 / 故障定位 · 单次替换','33 / Fault localization · One substitution'],
   diagnosisTitle:['第一处冲突与可能的错码位置','First conflict and possible error locations'],
-  diagnosisIntro:['把第 132 条从 985 改成 989，第 134 条才出现冲突。选择图中的方格翻转一位，比较两种错误假设下有多少办法能让整条轨迹恢复相容。','Changing reading 132 from 985 to 989 causes a conflict at 134. Select a cell to flip one bit and compare the corrections that restore consistency under two error assumptions.'],
+  diagnosisIntro:['把第 132 条读数从 985 改成 989，直到第 134 条才出现冲突。点一个方格翻转一位。分别假定只错一位或只错一个读数，比较有多少种改法能让整条轨迹符合约束。','Change reading 132 from 985 to 989. The first conflict appears two readings later, at 134. Select a cell to flip a bit. Compare how many corrections fit the whole trace if the error affects one bit or one reading.'],
   diagnosisObserver:['在 32 区回放 ↗','Replay in 32 ↗'],diagnosisSave:['修复 CSV','Repairs CSV'],diagnosisMap:['翻转图 CSV','Flips CSV'],
   diagnosisMatrix:['记录 ↓　翻转位 →','Reading ↓　Bit →'],diagnosisIndex:['读数编号','Index'],
   diagnosisCode:['替换码','New code'],diagnosisApply:['应用','Apply'],diagnosisReverse:['交换顺序','Swap order'],
@@ -148,10 +148,10 @@ function renderDiagnosis(){
   el('diagnosisAssumptions').innerHTML=line(tr('允许的错误','Error model'),tr('位置数','Indices'),tr('修复数','Fixes'))+
     line(tr('一条任意改','One word'),repairs.length,total)+line(tr('仅翻转一位','One bit'),positions,bitRepairs.length)
   const messages={
-    clear:['这组读数仍相容。表中列出假定有错时，改动后仍相容的方法数。','The readings are consistent. Counts show changes that preserve consistency if an error is assumed.'],
-    impossible:['翻转一位无法修复。可以放宽为替换一个完整读数。','No one-bit change restores consistency. Allow a full word replacement to find repairs.'],
+    clear:['这组读数没有冲突。表中统计了改动后仍能满足约束的方案数。','The readings are consistent. Counts show changes that preserve consistency if an error is assumed.'],
+    impossible:['翻转一位无法消除冲突。把条件放宽到可替换一个完整读数，再检查结果。','No single bit flip removes the conflict. Check whether replacing one full reading restores consistency.'],
     multiple:['即使只错一位，也有多处可以修改。首次冲突不能单独确定错误位置。','Even one flipped bit allows multiple locations. The first conflict alone cannot identify the error.'],
-    located:['只能改同一条记录，仍有不同的位可以翻转。','Only one index works, but several bit changes restore consistency.'],
+    located:['只有一条记录需要改，但翻转不同的位都能消除冲突。','Only one reading can account for the conflict. More than one bit in that reading could be wrong.'],
     unique:['若确知只错一位，只有一种修复能通过整段检查。','Assuming one flipped bit, exactly one correction passes the full history check.']
   }
   text('diagnosisExplanation',tr(...messages[bitState]))
