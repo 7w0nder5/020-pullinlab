@@ -1,6 +1,6 @@
 Object.assign(strings,{
   cutLabel:['09 / 延迟断电','09 / Delayed switch-off'],
-  cutTitle:['断电以后，极板还能冲到限位吗？','Can momentum carry the plate to the stop?'],
+  cutTitle:['断电后的惯性行程','Residual travel after switch-off'],
   cutIntro:['在第 04 区的同一条运动轨迹上比较持续驱动与首次报警后断电。固定 25% 寄生、截止频率 f₀，不叠加码误差。断电前两条曲线完全重合。','Compare continued drive with an ideal voltage cut after the first trip on the same motion and phase as 04. Added capacitance is 25%, cutoff is f₀ and code error is zero. Both paths coincide up to switch-off.'],
   cutDelay:['报警至断电延迟','Trip to switch-off'],cutExample:['载入惯性触限案例','Load inertia example'],
   cutExport:['轨迹对照 CSV','Paths CSV'],cutGroup:['检验组 · 4,512 个原本会触限的序列','Holdout · 4,512 sequences reaching the stop under continued drive'],

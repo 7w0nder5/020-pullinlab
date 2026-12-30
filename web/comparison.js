@@ -1,6 +1,6 @@
 Object.assign(strings,{
   cmpLabel:['11 / 编号复算','11 / Replay by ID'],
-  cmpTitle:['哪条规则先报警，哪条能避免触限？','Which rule trips first and which prevents a stop?'],
+  cmpTitle:['两条规则的首报时刻与断电结果','First alarm and cutoff outcome for each policy'],
   cmpIntro:['用同一条持续驱动的读出序列比较两条规则。输入 0 到 262143 的编号即可在本机复算。切换两个示例，检查相同的规则为何出现相反的结果。','Test two rules against the same sequence under sustained drive. Enter any ID from 0 to 262143 to compute it locally. Switch examples to see the two policies exchange places.'],
   cmpId:['轨迹编号','Trajectory ID'],cmpLoad:['复算','Run'],cmpA:['规则 A','Rule A'],cmpB:['规则 B','Rule B'],
   cmpFast:['#9 · 阶跃','#9 · Step'],cmpSlow:['#23248 · 斜坡','#23248 · Ramp'],
@@ -218,4 +218,3 @@ function readComparison(i){
   el('cmpCursor').setAttribute('aria-valuetext',values.join(' · '))
 }
 new ResizeObserver(()=>drawComparison(+el('cmpCursor').value)).observe(el('cmpPlot'))
-

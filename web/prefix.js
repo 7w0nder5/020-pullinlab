@@ -1,5 +1,5 @@
 Object.assign(strings,{
-  prefixTitle:['最短回放 · 配过 511 拍延迟，就测过实际断电吗？','Shortest replay · Does setting delay 511 test the cut?'],
+  prefixTitle:['从延迟配置到实际断电的最短回放','Shortest replay through the cutoff edge'],
   prefixIntro:['只用两组都有电路记录的 16 个块偏移。每块从复位拍开始，不能跳拍。两组保留相同的块和长度，各自覆盖全部 20 项计数。勾选附加条件，观察最短回放怎样改变。','Use the 16 offsets with circuit traces in both runs. Start at reset and keep consecutive ticks. Use identical offsets and lengths for both runs. Each run must cover all 20 counters. Add requirements to see how the shortest replay changes.'],
   prefixWait:['两组都等满 511 拍再断电','Observe both cuts after 511 ticks'],
   prefixDiff:['六个输出都出现过跨组差异','See a difference on every output'],

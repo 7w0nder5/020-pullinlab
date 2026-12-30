@@ -1,6 +1,6 @@
 Object.assign(strings,{
   spectrumTag:['35 / 固支梁 · 频率与读出','35 / Clamped beam · Frequency and readout'],
-  spectrumTitle:['为什么整片电极会漏掉第二阶振动？','Why does a full electrode miss the second mode?'],
+  spectrumTitle:['整片与分区电极的振型响应','Modal response of full and split electrodes'],
   spectrumIntro:['选择一个振型，移动读出电极的分界，比较左右信号的和与差。四个频率都除以这根梁的零偏基频。改变中点位移，观察第一阶如何在吸合点降到零。','Select a mode and move the electrode split to compare the sum and difference signals. All frequencies use the zero-bias fundamental of this beam as their unit. Move the midpoint to see the first mode soften to zero at pull-in.'],
   spectrumExport:['四阶频率 CSV','Four modes CSV'],spectrumProfile:['振型 CSV','Shape CSV'],
   spectrumSpatial:['沿梁位置 s','Position s'],spectrumSpatialKey:['实线振型 · 虚线灵敏度','Solid mode · Dashed sensitivity'],

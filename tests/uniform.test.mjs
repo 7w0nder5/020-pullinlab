@@ -60,7 +60,7 @@ test('window budget includes preparation and the one-cycle rearm',()=>{
   const end=text.indexOf('const en=',begin)
   assert.ok(begin>=0 && end>begin)
   const budget=runInNewContext(text.slice(begin,end)+';budget')
-  for(const n of [372,408,458,512,780])for(const bytes of [4,8,16])for(const baud of [1,3,6]){
+  for(const n of [366,367,368,369,372,408,458,512,780])for(const bytes of [4,8,16])for(const baud of [1,3,6]){
     const r=budget(n,bytes,baud)
     assert.equal(r.wire,Math.ceil(bytes*512/baud))
     assert.equal(r.slack,n-r.wire-26)
@@ -68,4 +68,30 @@ test('window budget includes preparation and the one-cycle rearm',()=>{
   assert.equal(budget(372,4,6).slack,4)
   assert.equal(budget(512,4,6).slack,144)
   assert.ok(budget(372,4,3).slack<0)
+})
+
+test('scope keeps send, busy and latched overrun aligned with the wave_tb rising edges',()=>{
+  const html=read('docs/uniform.html').toString()
+  const {sample,trigger}=runInNewContext(
+    html.slice(html.indexOf('function budget('),html.indexOf('const en='))+';({sample,trigger})')
+  // Post-edge transitions from fpga/uniform/wave_tb.sv. Count the initial
+  // high state at 0. Rejection keeps overrun set until the next reset.
+  for(const [gap,busy,overrun] of [
+    [367,[0,367],[367]],
+    [368,[0,367,368,735],[]],
+    [372,[0,367,372,739],[]]
+  ]){
+    const changes={send:[],busy:[],overrun:[]}
+    let prev={send:0,busy:0,overrun:0}
+    for(let cycle=0;cycle<760;cycle++){
+      const next=sample(gap,cycle)
+      for(const key of Object.keys(changes)){
+        assert.ok(next[key]===0 || next[key]===1)
+        if(next[key]!==prev[key])changes[key].push(cycle)
+      }
+      prev=next
+    }
+    assert.deepEqual(changes,{send:[0,1,gap,gap+1],busy,overrun})
+  }
+  for(let i=504;i<512;i++)assert.equal(trigger(i),i<=508?i+3:null)
 })

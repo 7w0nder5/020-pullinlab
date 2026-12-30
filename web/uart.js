@@ -1,6 +1,6 @@
 Object.assign(strings,{
   uartTag:['14 / FPGA 串口回放','14 / FPGA serial replay'],
-  uartTitle:['数据位全对，为什么下一个字节却丢了？','Why can a correct data byte be followed by a missed start?'],
+  uartTitle:['接收时钟偏差与起始位漏检','Receiver clock error and missed start bits'],
   uartIntro:['在同一段 TX 波形上移动接收采样点。发送端为 1 Mbaud、8N1，接收端按自身波特率的 16 倍采样。试试把慢端边界再降低 1 ppm。','Move the sampling points over one TX trace. The sender uses 1 Mbaud, 8N1. The receiver samples at 16 times its own baud rate. Try shifting the slow boundary by one more ppm.'],
   uartExport:['逐字节 CSV','Bytes CSV'],uartMatched:['时钟匹配','Matched clocks'],uartLimit:['慢端边界','Slow bound'],
   uartLate:['再慢 1 ppm','1 ppm slower'],uartEarly:['快端越界','Past fast bound'],uartData:['数据位错','Data error'],
@@ -181,4 +181,3 @@ function renderUart(){
   explainUart(probe)
   showUartFrame(probe)
 }
-

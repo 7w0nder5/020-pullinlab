@@ -1,6 +1,6 @@
 Object.assign(strings,{
   foldTagline:['40 / 数字电路 · 地址与电压','40 / Digital logic · Voltage and address'],
-  foldTitle:['仍用 31 位，怎样拦住三错和四错？','How can 31 bits block triples and quadruples?'],
+  foldTitle:['31 位记录的地址标签接线与检错','Tag wiring and error detection in a 31-bit word'],
   foldExport:['四位冲突 CSV','Collisions CSV'],foldAll:['全表对照 CSV','Full comparison CSV'],
   foldIntro:['把选定的电压位异或进地址，读出后再用电压还原地址。原来能绕过校验的三位翻转会留下错误标签。点接线按钮，观察断开一条线的代价。','XOR selected voltage bits into the stored tag and undo the operation on readout. A triple that escaped the original checks can now leave a mismatched tag. Toggle a connection to see what changes.'],
   foldWires:['电压位 V → 标签位 T','Voltage V → tag T'],

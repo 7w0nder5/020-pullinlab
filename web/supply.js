@@ -1,6 +1,6 @@
 Object.assign(strings,{
   supplyLabel:['21 / 机电耦合 · 驱动与泄放','21 / Coupled dynamics · Drive and drain'],
-  supplyTitle:['电源内阻变大，为什么反而能及时断电？','How can a larger source resistance buy time for a cut?'],
+  supplyTitle:['电源内阻、充电速度与断电时刻','Source resistance, charging rate and cutoff'],
   supplyIntro:['选「断后触限」，再把源端从 4 格增到 8 格。两次都在第 352 格切换，比较切换瞬间的位移和速度。换到「电流回流」，看极板回弹时端电压能否超过电源电压。','Choose Residual stop, then change the source from 4 to 8 ticks. Both switch at tick 352. Compare travel and speed at the cut. Choose Return current and check whether terminal voltage can exceed the supply during rebound.'],
   supplyExport:['双轨迹 CSV','Both traces CSV'],supplySource:['电源 Rₛ C₀','Source Rₛ C₀'],supplyDrain:['放电 R𝒹 C₀','Drain R𝒹 C₀'],
   supplyShunt:['端口并联电容','Terminal shunt'],supplyRule:['阈值 / 连续点数','Threshold / N'],supplyLag:['执行延迟','Actuation delay'],

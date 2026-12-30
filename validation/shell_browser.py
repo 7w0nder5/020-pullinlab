@@ -29,6 +29,44 @@ with sync_playwright() as pw:
         def section(index):
             expect(find('#sectionIndex b')).to_have_text(f'{index:02} / 46')
             assert p.evaluate("document.querySelectorAll('main>.layout:not([hidden]),main>section.scan:not([hidden])').length")==1
+        def check_probe(lang):
+            # At 6.25 µs both trajectories have a stored integration point
+            # and an ADC sample. Only the ramp still has data by 60 µs.
+            labels=find('#legend b')
+            markers=find('#tracking circle[visibility="visible"]')
+            assert find('#clock').inner_text()=='6.25 µs'
+            assert labels.all_text_contents()==['47.89%','0.25%']
+            assert find('#gap').inner_text()=='1.042 µm' and markers.count()==2
+            click('#drive [data-name="ramp"]')
+            assert find('#gap').inner_text()=='1.995 µm'
+            assert find('#travelMark').text_content()=='x/g = 0.3%'
+            click('#views [data-name="sensor"]')
+            assert [s.split()[0] for s in labels.all_text_contents()]==['1965','1027']
+            click('#views [data-name="travel"]')
+
+            # Deliver a horizontal finger gesture inside the offline Edge page.
+            chart=find('#chart')
+            chart.scroll_into_view_if_needed()
+            box=chart.bounding_box()
+            session=p.context.new_cdp_session(p)
+            def touch(kind,fraction):
+                points=[] if fraction is None else [dict(x=box['x']+box['width']*fraction,
+                                                         y=box['y']+box['height']/2)]
+                session.send('Input.dispatchTouchEvent',dict(type=kind,touchPoints=points))
+            try:
+                touch('touchStart',0.01)
+                expect(find('#time')).to_have_value('0')
+                touch('touchMove',0.55)
+                touch('touchEnd',None)
+                expect(labels.first).to_have_text('已结束' if lang=='zh-CN' else 'Ended')
+                assert markers.count()==1 and labels.last.text_content().endswith('%')
+                assert 0.4<float(find('#time').input_value())/float(find('#time').get_attribute('max'))<0.6
+            finally:
+                session.detach()
+            click('#views [data-name="branch"]')
+            assert find('#tracking').count()==0
+            click('#presets [data-name="split"]')
+            assert labels.all_text_contents()==['47.89%','0.25%']
         for lang in ['zh-CN','en']:
             p.goto(url+'?lang='+lang)
             section(1)
@@ -42,6 +80,8 @@ with sync_playwright() as pw:
                 results.append([lang,w,p.evaluate('document.documentElement.scrollHeight')])
                 if w in (1366,390):
                     p.screenshot(path=out/f'shell-{lang}-{w}.png')
+                if w in (1366,390):
+                    check_probe(lang)
                 if w in (1366,390,320):
                     if w<=990:
                         click('#quickSettings')
@@ -79,10 +119,11 @@ with sync_playwright() as pw:
                     p.go_back()
                     section(1)
                     assert find('#voltagePct').input_value()=='96'
-            print(lang,'history, desktop rail, section switching, plot, mobile settings and comparison passed',flush=True)
+            print(lang,'touch probe, synchronized travel, ADC, history, desktop rail, section switching, plot, mobile settings and comparison passed',flush=True)
         assert not errors,errors
         summary=dict(htmlSha256=sha256(pagefile.read_bytes()).hexdigest(),edge=b.version,offline=True,
-                     errors=errors,widths=widths,layouts=results,history=True,baseline=True,expanded=True,mobile=True)
+                     errors=errors,widths=widths,layouts=results,history=True,baseline=True,expanded=True,mobile=True,
+                     touchProbe=True,linkedReadings=True)
         (out/'shell-browser.json').write_text(json.dumps(summary,indent=2)+'\n',encoding='utf8')
     except Exception:
         print(errors[:5])

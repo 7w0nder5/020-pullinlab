@@ -1,6 +1,6 @@
 Object.assign(strings,{
   portTag:['42 / 机电耦合 · 电阻切换','42 / Electromechanics · Resistor switching'],
-  portTitle:['切断电源后，梁还会撞上限位吗？','Can the beam reach the stop after switch-off?'],
+  portTitle:['六档放电电阻下的关断轨迹','Switch-off traces at six discharge resistances'],
   portIntro:['给同一根梁施加相同脉冲，只改变放电电阻。选择下表中的一条路径，沿时间轴比较梁的运动、端电压和热损耗。','Apply the same pulse to the same beam and change only the drain resistor. Choose a row below to trace the motion, terminal voltage and heat losses.'],
   portExport:['轨迹 CSV','Trace CSV'],portSweep:['六档 CSV','Sweep CSV'],portSim:['模拟关断 ↗','Simulate switch ↗'],
   portFit:['材料编号','Fit ID'],portModes:['对称模态数','Even modes'],portSource:['充电分母','Source divisor'],

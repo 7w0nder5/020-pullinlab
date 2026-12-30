@@ -1,6 +1,6 @@
 Object.assign(strings,{
   robustTag:['38 / 材料参数 · 配对与范围','38 / Material parameters · Pairs and ranges'],
-  robustTitle:['把两个最小值拼在一起，电压界降了多少？','What does combining two separate minima cost?'],
+  robustTitle:['模量与预应力配对后的电压上限','Voltage limits for paired modulus and stress'],
   robustIntro:['第 18 区的 12 项拟合给出十对模量和预应力。有些参数单独看都落在范围内，放在一起却远离全部拟合点。比较全组、十对参数的凸包和独立取值的矩形。','The 12-term fits in section 18 give ten pairs of modulus and stress. Two values can each be in range yet land far from every fit when combined. Compare the full fit, the convex hull of all ten pairs and their rectangular ranges.'],
   robustExport:['位移界 CSV','Limits CSV'],robustWitness:['参数与余量 CSV','Fits and margins CSV'],
   robustLength:['梁长上限 / µm','Max length / µm'],robustFit:['查看参数','Inspect fit'],

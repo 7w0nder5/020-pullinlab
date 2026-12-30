@@ -1,6 +1,6 @@
 Object.assign(strings,{
   ratioTag:['46 / 数字电路 · 有理数比较','46 / Logic · Rational comparison'],
-  ratioTitle:['不用除法，怎样判断脉冲能否通过？','Can two products replace the division?'],
+  ratioTitle:['移位相加实现脉宽比较','A shift-add test for pulse duration'],
   ratioClear:['清除故障','Clear faults'],ratioExport:['逐拍 CSV','Clock CSV'],
   ratioIntro:['以 a/b 存储可通过时长。14 次移位和加法计算左积 (N+B)b 和右积 ra。正常输入且存储检查通过时，左积不大于右积即可放行。','Store the passing duration as a/b. Fourteen shift-add steps form (N+B)b and ra. Valid requests with a clean memory check pass when the left product does not exceed the right.'],
   ratioSync:['切到电压所在页','Match page to voltage'],ratioGate:['对照上取整 ↗','Compare ceiling ↗'],

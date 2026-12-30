@@ -1,6 +1,6 @@
 Object.assign(strings,{
   designLabel:['07 / 528 组报警设置','07 / 528 alarm settings'],
-  designTitle:['提前多久报警，才来得及？','How much warning is enough?'],
+  designTitle:['按预警时间和误报上限选择阈值','Trip thresholds for a given warning time and false alarm limit'],
   designIntro:['先在 372 条轨迹上限定误报比例，选择能按时检出最多触限序列的一组设置，再到 310 条新轨迹上检验。检验组的五档阻尼完全留出，不参与选型。','Choose the setting with the most timely detections under a false-alarm cap on 372 traces. Evaluate it on 310 new traces at five damping levels excluded from selection.'],
   designExport:['选型 CSV','Design CSV'],designFront:['前端','Front end'],designLead:['最短预警提前量','Minimum warning'],
   designCap:['选型误报上限','False-alarm cap'],designCode:['码阈值','Threshold'],

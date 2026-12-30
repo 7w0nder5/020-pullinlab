@@ -44,3 +44,14 @@ python -B fpga/uniform/packets.py live out/uniform/live/rtl.bin --output out/win
 ~~~
 
 Run from the repository root. Tests need Python, RTL needs Icarus and a full build adds Node.js, Yosys, nextpnr-ice40 and IcePack. Use --help for tool paths. The decoder reads files only and refuses to overwrite output. [Simulation](stream_tb.sv) begins after the input registers and uses integer femtoseconds. It interrupts the first packet, checks each bit on every clock, counts packet gaps and checks overflow. Both RTL and generic functional netlists run 262,144 live samples plus the full sweep. Receiver timing checks cover ±2% relative clock offsets under an ideal center sampling model.
+
+## Two requests at the busy boundary
+
+[wave_tb.sv](wave_tb.sv) sends 0x123456 twice. At cycle 367 busy clears but the admission check still sees its previous high value. The second request is lost. At gaps of 368 and 372, the next start bits fall at cycles 393 and 397. Run in a fresh checkout to avoid overwriting wave.csv and wave.vcd.
+
+~~~sh
+iverilog -g2012 -I fpga -s wave_tb -o wave.vvp fpga/uniform/stream.sv fpga/uniform/wave_tb.sv
+vvp wave.vvp
+~~~
+
+Each gap produces 760 cycles. The monitor reads busy_pre at the rising edge and busy 1 fs later, after nonblocking assignments have settled. The diagram models this timing. The tests check every transition of send, busy and overrun.

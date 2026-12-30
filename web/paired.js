@@ -1,6 +1,6 @@
 Object.assign(strings,{
   pairLabel:['06 / 前端配对实验','06 / Paired front ends'],
-  pairTitle:['少一次误报，要付出多少漏报？','What is the cost of suppressing false alarms?'],
+  pairTitle:['四种读出前端的误报与漏报对照','False alarms and misses across four front ends'],
   pairExport:['配对 CSV','Pairs CSV'],
   pairIntro:['同一条轨迹在同一相位分别接四种前端。固定扫描使用 100 kHz 器件，寄生量为静态电容的 25%，低通截止频率为 100 kHz。选择前端，与理想读出逐次对照。','Each trace and phase is measured four ways on the fixed 100 kHz grid. Added capacitance is 25% of the resting value. The low-pass cutoff is 100 kHz. Choose a front end to compare with the ideal sensor.'],
   pairFilter:['筛选变化','Change'],

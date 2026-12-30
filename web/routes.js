@@ -2,7 +2,7 @@ Object.assign(strings,{
   guideTitle:['实验指南','Lab guide'],
   guideModel:['模型说明','Model'],
   guideRoutes:['学习路线','Study routes'],
-  routeChoice:['选择一个问题','Choose a question'],
+  routeChoice:['选择实验主题','Choose a topic'],
   routeInstructions:['点击区名保留参数并前往该区。题号会载入练习参数。进度按实验本中核对过的题目计，包括未预估和无读数的记录。',
     'Choose a section to keep your settings or an exercise to load its setup. Progress counts checked entries in the notebook, including missing readings and blank estimates.']
 })

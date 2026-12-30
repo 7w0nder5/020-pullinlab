@@ -3,19 +3,19 @@ const fmt=(x,n=2)=>x.toFixed(n)
 let english=new URLSearchParams(location.search).get('lang')==='en'
 const tr=(zh,en)=>english?en:zh
 const strings={
-  trials:['条轨迹','traces'],trade:['多等一个采样点，报警更可靠吗？','Does waiting one more sample help?'],
-  tradeNote:['将上表两种驱动的 372 条轨迹分别送入报警器。选择连续越阈点数，对照 12 个周期内的误报和漏报。分母分别为未触限和已触限的轨迹数。','Replay both drives from the fixed grid. Choose the required streak. False alarms are counted among traces without a stop, misses among traces reaching the stop within twelve cycles.'],
+  trials:['条轨迹','traces'],trade:['连续越阈点数与误报、漏报','False alarms and misses by run length'],
+  tradeNote:['对第 02 区的 372 条轨迹逐条计数。误报率按未触限轨迹计算，漏报率按已触限轨迹计算，观察时间均为 12 个周期。','Replay both drives from the fixed grid. Choose the required streak. False alarms are counted among traces without a stop, misses among traces reaching the stop within twelve cycles.'],
   tripFile:['报警 CSV','Trip CSV'],
-  type:['01 / 微机电系统 · 数值仿真','01 / MEMS · Numerical simulation'],
-  title:['静电拉入与电容读出','Pull-in and capacitive sensing'],
+  type:['01 / 平行板模型 · 瞬态仿真','01 / Parallel plates · Transient simulation'],
+  title:['阶跃与斜坡驱动下的静电拉入','Electrostatic pull-in under step and ramp drive'],
   guide:['模型说明','Model'], export:['导出 CSV','Export CSV'],
-  device:['平行板驱动器','Parallel plates'],gap:['剩余间隙 d','Gap d'],cap:['瞬时电容','Capacitance'],
+  device:['极板剖面','Cross section'],gap:['剩余间隙 d','Gap d'],cap:['瞬时电容','Capacitance'],
   input:['实验参数','Settings'],reset:['重置','Reset'],voltage:['终值电压','Final bias'],
   geometry:['结构与固有频率','Geometry & resonance'],open:['载入参数','Load JSON'],save:['保存参数','Save JSON'],
-  runs:['组预计算','grid cases'],sweep:['阻尼改变后，哪一档电压开始触限？','At which bias does travel reach the stop?'],
-  gridNote:['横轴为终值电压占静态拉入电压的百分比，纵轴为阻尼比 ζ。使用默认器件，斜坡持续 4 个周期，每个工况观察 12 个周期。图中结果独立于上方调参。','Columns show bias as a percentage of the static limit. Rows show damping ratio ζ. This fixed study uses the default device, a four-cycle ramp and a twelve-cycle window.'],
+  runs:['组预计算','grid cases'],sweep:['各阻尼比下的首次触限电压','First stop voltage at each damping ratio'],
+  gridNote:['横轴为终值电压占静态拉入电压的百分比，纵轴为阻尼比 ζ。器件采用默认值。斜坡上升时间为 4 个周期，每个工况持续 12 个周期。第 01 区的调参不影响这张表。','Columns show bias as a percentage of the static limit. Rows show damping ratio ζ. This fixed study uses the default device, a four-cycle ramp and a twelve-cycle window.'],
   table:['扫描 CSV','Grid CSV'],select:['点击色块，载入对应的整组参数','Select a cell to load its complete setup'],
-  foot:['本机计算 · 示意图纵向放大 · 无板端实测','Local computation · Vertical gap exaggerated · No board measurements']
+  foot:['剖面纵向放大。动态过程采用仿真，未上板。','Local computation · Vertical gap exaggerated · No board measurements']
 }
 const names={
   split:['阶跃触限','Step only'],warning:['报警反例','False alarm'],damped:['增强阻尼','Damped'],over:['均触限','Both hit'],
@@ -104,7 +104,7 @@ function paintMetrics(){
       d.voltagePct===100?tr('两个平衡点在间隙的三分之一处合并','The branches meet at one third of the gap'):
       d.voltagePct===0?tr('零偏置，极板回到初始位置','At zero bias the plate rests at its initial position'):
       tr('两个平衡点，只有一个能抵抗微小扰动','Only one equilibrium is stable to small disturbances')
-    note=tr('曲线由静电力与弹簧力平衡得到，显示到 80% 限位。下方读数保留自由平行板模型的全部物理解。阻尼影响运动过程，不改变静态曲线。','The force-balance curve stops at 80% travel. The readouts include mathematical equilibria beyond the stop. Damping affects motion but leaves this curve unchanged.')
+    note=tr('曲线由静电力与弹簧力平衡得到，显示到 80% 限位。读数也列出自由平行板模型在限位以外的平衡点。阻尼影响运动过程，不改变静态曲线。','The force-balance curve stops at 80% travel. The readouts include mathematical equilibria beyond the stop. Damping affects motion but leaves this curve unchanged.')
   }else if(view==='sensor'){
     metrics=alert(tr('阶跃报警','Step trip'),a.alarmUs)+alert(tr('斜坡报警','Ramp trip'),b.alarmUs)+
       value(tr('初始电容','Rest capacitance'),fmt(d.c0fF),'fF')+value(tr('报警门槛','Trip level'),fmt(1.5*d.c0fF),'fF')
@@ -113,7 +113,7 @@ function paintMetrics(){
       return run.alarmUs===null?tr('漏报','miss'):tr('触限前报警','trip before stop')
     }
     title=tr('阶跃','Step')+' · '+verdict(a)+'　 /　 '+tr('斜坡','Ramp')+' · '+verdict(b)
-    note=tr('每周期采样 16 次，将 C/C₀ 乘 1024 四舍五入。读数连续达到 1536 才锁存报警。圆点标出首次报警，曲线在最后一个真实采样点终止。','Each cycle has 16 samples. Round 1024 C/C₀ to the nearest integer. A run of codes ≥ 1536 latches the alarm. Markers show first trips. Traces end at the last sampled value.')
+    note=tr('每周期采样 16 次，将 C/C₀ 乘 1024 四舍五入。读数连续达到 1536 才锁存报警。圆点标出首次报警，曲线在最后一个采样点终止。','Each cycle has 16 samples. Round 1024 C/C₀ to the nearest integer. A run of codes ≥ 1536 latches the alarm. Markers show first trips. Traces end at the last sampled value.')
   }else{
     metrics=event(tr('阶跃触限','Step stop'),a.hitUs)+event(tr('斜坡触限','Ramp stop'),b.hitUs)+
       value(tr('阶跃峰值','Step peak'),fmt(a.peak*100),'% g',a.hitUs===null?'clear':'warn')+
@@ -130,7 +130,6 @@ function paintMetrics(){
     note=extra+tr(' 观察 '+fmt(PERIODS*d.periodUs,2)+' µs，位移达到间隙的 80% 即停止积分。',' Observe for '+fmt(PERIODS*d.periodUs,2)+' µs. Integration ends at 80% travel.')
   }
   el('metrics').innerHTML=metrics
-  text('tag','i')
   text('conclusion',title)
   text('explain',note)
 }
@@ -139,7 +138,7 @@ function paintTime(){
   const us=(Number(range.value)/MAX)*PERIODS*d.periodUs
   const hit=run.hitUs!==null&&us>=run.hitUs
   const point=traceAt(run,us)
-  setPlate(point.u)
+  setPlate(point.u,d)
   const precise=hit?run.hitUs:us
   text('clock',fmt(us)+' µs')
   range.setAttribute('aria-valuetext',fmt(us)+' µs')
@@ -224,11 +223,19 @@ range.oninput=()=>{
   if(detail&&+range.value>MAX*2/PERIODS){detail=false;draw()}
   else paintTime()
 }
-el('chart').onpointerdown=ev=>{
-  if(view==='branch')return
+function seekPlot(ev) {
+  if(view==='branch'||!ev.isPrimary)return
   pause()
   range.value=MAX*chart.toFraction(ev.clientX-el('chart').getBoundingClientRect().left)
   paintTime()
+}
+el('chart').onpointerdown=ev=>{
+  if(view==='branch'||ev.button!==0||!ev.isPrimary)return
+  el('chart').setPointerCapture(ev.pointerId)
+  seekPlot(ev)
+}
+el('chart').onpointermove=ev=>{
+  if(ev.buttons===1&&ev.currentTarget.hasPointerCapture(ev.pointerId))seekPlot(ev)
 }
 el('zoom').onclick=()=>{
   pause();detail=!detail

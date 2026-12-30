@@ -12,14 +12,14 @@ Each viewport ran five rounds in offline Microsoft Edge 159.0.4402.78 with rotat
 
 | Viewport | Project | Height | Paint ms | Load end ms | Language ms |
 |---|---|---:|---:|---:|---:|
-| 1366 × 768 | 018 | 1,246 | 560 | 525.1 | 49.6 |
-| 1366 × 768 | 019 | 999 | 140 | 114.9 | 47.9 |
-| 1366 × 768 | **020** | **908** | **116** | **423.6** | **52.7** |
-| 390 × 844 | 018 | 1,941 | 516 | 493.8 | 38.6 |
-| 390 × 844 | 019 | 987 | 92 | 75.4 | 34.7 |
-| 390 × 844 | **020** | **974** | **88** | **390.9** | **43.0** |
+| 1366 × 768 | 018 | 1,260 | 588 | 572.2 | 39.7 |
+| 1366 × 768 | 019 | 1,026 | 148 | 140.1 | 57 |
+| 1366 × 768 | 020 | 929 | 84 | 443 | 42.7 |
+| 390 × 844 | 018 | 1,948 | 512 | 500.5 | 28.8 |
+| 390 × 844 | 019 | 1,052 | 96 | 84.5 | 41.4 |
+| 390 × 844 | 020 | 974 | 80 | 407.6 | 34.9 |
 
-With one section visible by default, 020 had the shortest page and earliest paint at both sizes. Loading finished before 018 and after 019. Language switching took the longest. The initial desktop page still contains 4,314 elements compared with 314 for 018 and 433 for 019.
+The 020 page paints its first content well before the load event completes. The first frame includes the page shell, so paint time alone cannot establish when a simulation is ready to use. Initial desktop element counts were 321 for 018, 429 for 019 and 4,108 for 020. See the recorded HTML digests for the exact pages tested.
 
 With Python Playwright installed, run these commands at the repository root. Set `$edge` to the full path of Microsoft Edge's `msedge.exe`. The last command requires local copies of both comparison projects.
 

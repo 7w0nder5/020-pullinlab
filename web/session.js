@@ -56,7 +56,7 @@ el('tripExport').onclick=()=>{
   const rows=tradeRows.map(r=>[r.hold,r.falseAlarms.length,r.clears,r.misses.length,r.hits].join(','))
   save('trips.csv',['hold_samples,false_alarms,no_stop_total,misses,stop_total',...rows].join('\r\n')+'\r\n','text/csv')
 }
-const classes=['#a4cac6','#ffb573','#809cbc','#c75640']
+const classes=['#dee6e9','#dca258','#789ab3','#a64027']
 function sweep(){
   const labels=[tr('均未触限','Neither'),tr('仅阶跃','Only step'),tr('仅斜坡','Only ramp'),tr('均触限','Both')]
   el('key').innerHTML=labels.map((label,i)=>`<span><i style="--swatch:${classes[i]}"></i>${label}</span>`).join('')
@@ -157,7 +157,7 @@ function guide(){
   el('copy').innerHTML=tr(
     `<h2>如何读这组实验</h2>
     <h3>1　改变通电方式</h3>
-    <p>从静止和零位移出发。橙线瞬间加到终值，青线在选定时间内线性升压后保持。12 个固有周期为 ${fmt(PERIODS*d.periodUs)} µs。可点曲线定位或拖动下方时间轴。动极板到达 0.8 g 时终止仿真，示意图停在最后一帧。</p>
+    <p>从静止和零位移出发。红线对应电压阶跃，蓝线对应线性升压后保持。12 个固有周期为 ${fmt(PERIODS*d.periodUs)} µs。可点曲线定位或拖动下方时间轴。动极板到达 0.8 g 时终止仿真，示意图停在最后一帧。</p>
     <h3>2　找到临界点</h3><p>g 表示初始间隙，x 表示向下位移，d = g − x。理想电压驱动下，静态平衡在 x = g/3 处发生折叠。Vπ 表示静态拉入电压。无阻尼阶跃的理论极限为 ${fmt(LOSSLESS_LIMIT*d.vpi,3)} V，只适用于零初始状态的理想模型。</p>
     <code>C = εA / (g − x)
 m x″ + b x′ + kx = εAV² / [2(g − x)²]
@@ -170,7 +170,7 @@ Vπ = √[8kg³ / (27εA)]</code>
     <h3>适用范围</h3><p>模型使用线性弹簧、黏性阻尼和理想平行板，忽略边缘场、板弯曲与接触反弹。第 04 区的寄生电容仅进入读出链路。动态触限仅表示本次观测到达数值限位。本页面在本机运行。</p>`,
     `<h2>Reading the experiment</h2>
     <h3>1　Apply the same final voltage</h3>
-    <p>Both start at rest. Orange applies a step. Teal rises linearly and holds. The window spans twelve natural periods (${fmt(PERIODS*d.periodUs)} µs). Select a trace or drag the timeline. Integration ends at 80% of the initial gap and the plate freezes at the stop.</p>
+    <p>Both start at rest. Red shows the step response. Blue shows the response to a linear ramp followed by a hold. The window spans twelve natural periods (${fmt(PERIODS*d.periodUs)} µs). Select a trace or drag the timeline. Integration ends at 80% of the initial gap and the plate freezes at the stop.</p>
     <h3>2　Locate the fold</h3><p>The initial gap is g. Downward displacement x leaves d = g − x. Static equilibria merge at x = g/3 and bias Vπ. The ideal undamped step limit is ${fmt(LOSSLESS_LIMIT*d.vpi,3)} V from zero displacement and speed.</p>
     <code>C = εA / (g − x)
 m x″ + b x′ + kx = εAV² / [2(g − x)²]

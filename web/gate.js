@@ -1,6 +1,6 @@
 Object.assign(strings,{
   gateTag:['44 / 控制 · 保守时长换算','44 / Control · Conservative timing'],
-  gateTitle:['多留一拍关断时间，还能发出脉冲吗？','Will a one-clock turn-off margin block the pulse?'],
+  gateTitle:['关断余量与门控时序','Turn-off allowance and gate timing'],
   gateIntro:['按外部给定的 RC 下界与关断余量换算脉宽。控制器先向上取整，再查第 43 区的电压表。左图回放数字输出，右侧比较其他换算方式。','Convert clock counts using an external RC floor and a turn-off allowance. The controller rounds up before consulting lab 43. Trace the output on the left and compare alternatives on the right.'],
   gateTicks:['请求拍数','Requested clocks'],gateTail:['关断余量 / 拍','Tail / clocks'],
   gateRc:['RC 下界 / 拍','RC floor / clocks'],gateCancel:['撤销拍号 · 0 关闭','Cancel edge · 0 off'],

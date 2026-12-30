@@ -1,6 +1,6 @@
 Object.assign(strings,{
   ringTag:['36 / 固支梁 · 非线性瞬态','36 / Clamped beam · Nonlinear transient'],
-  ringTitle:['多保留几阶振型，会改变触限判断吗？','Can extra modes change a stop decision?'],
+  ringTitle:['不同振型阶数下的梁中点轨迹','Midpoint response versus mode count'],
   ringIntro:['在静止梁上施加电压阶跃。比较只用第一阶和保留多阶时的中点运动。先看 92.5% 的结果，再在 92.4% 下比较四项与六项。','Apply a voltage step to a beam at rest. Compare midpoint motion for one mode and several modes. Start at 92.5%, then compare four and six terms at 92.4%.'],
   ringExport:['两条轨迹 CSV','Both traces CSV'],ringProfileExport:['当前梁形 CSV','Current shape CSV'],
   ringTerms:['对称振型数','Even modes'],ringDrive:['阶跃 / Vπ','Step / Vπ'],ringDamping:['基频阻尼比','Unbiased damping ratio'],

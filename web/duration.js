@@ -1,6 +1,6 @@
 Object.assign(strings,{
   durationTag:['45 / 量化 · 全域计数','45 / Quantization · Exact counts'],
-  durationTitle:['取整改变了哪些脉冲的判定？','Which pulses change verdict after rounding?'],
+  durationTitle:['脉宽量化前后的通行判定','Pulse acceptance before and after quantization'],
   durationIntro:['固定配置与电压，比较 8,588,361,792 组计时输入。选一类差异，再点柱图或输入序号，回放对应的门控请求。','Fix a profile and voltage to compare 8,588,361,792 timing tuples. Select a difference, then click a bar or enter an index to trace a gate request.'],
   durationExport:['分布 CSV','Distribution CSV'],durationRecord:['复核记录 JSON','Check record JSON'],
   durationDistribution:['按 RC 下界分组','By RC floor'],durationBoundary:['时长分界 · RC','Time boundary · RC'],

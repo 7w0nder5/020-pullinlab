@@ -1,6 +1,6 @@
 Object.assign(strings,{
   dualTag:['27 / 定位误差 · 充电时间选择','27 / Position uncertainty · Pulse selection'],
-  dualTitle:['同样的时间，读一次还是两次？','One reading or two in the same time?'],
+  dualTitle:['相同时间预算下的单次和双次读出','One or two readings in a fixed time'],
   dualIntro:['先用 8 拍读一次，再加测 2 拍。比较两个码同时允许的位移区间。每次读完都留一拍放空。','Read for eight ticks, then add a two-tick measurement. Compare the travel intervals consistent with both readings. Each pulse needs one reset tick.'],
   dualCircuit:['检测电路 ↗','Sense circuit ↗'],dualExport:['方案 CSV','Schedules CSV'],
   dualBudget:['总拍数上限','Tick budget'],dualTolerance:['每次码误差','Code tolerance'],dualPlan:['充电拍数 A 与 B','Charge ticks A and B'],

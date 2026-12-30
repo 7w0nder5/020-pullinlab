@@ -1,6 +1,6 @@
 Object.assign(strings,{
   witnessTag:['20 / 数字电路 · 形式验证','20 / Digital logic · Formal verification'],
-  witnessTitle:['采样暂停了，为什么开关仍会切断？','Why does the switch still open during a sampling pause?'],
+  witnessTitle:['无新采样时的断电倒计时','Cutoff countdown during a sampling pause'],
   witnessIntro:['选择一段由形式验证生成的输入。在 D = 1 示例中，第 3 拍报警，即使没有新采样，第 4 拍仍会切断。点击波形查看当前拍，也可以替换一拍输入。','Select a formal witness. In the D = 1 example the alarm fires on edge 3. Its delay expires on edge 4 even without another valid sample. Click the waveform to inspect an edge or replace its input.'],
   witnessExport:['逐拍 CSV','Edge CSV'],witnessHeading:['上升沿后 · 逻辑电平','After each rising edge'],
   witnessTrip:['首次报警','First trip'],witnessCut:['首次切断','First cut'],witnessDifference:['改动造成的首处差异','First edit effect'],

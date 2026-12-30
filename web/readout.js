@@ -1,7 +1,7 @@
 Object.assign(strings,{
   jumpPhase:['相位实验 ↓','Phase lab ↓'],
   phaseLabel:['04 / 读出链路','04 / Readout chain'],
-  phaseTitle:['晚一点采样，还来得及报警吗？','Can a later sample still catch the stop?'],
+  phaseTitle:['采样相位与首报时刻','Sampling phase and first alarm'],
   phaseFile:['相位 CSV','Phase CSV'],
   phaseIntro:['沿用第 01 区的器件与驱动参数。下方的寄生电容和一阶低通只改变读数，电容比以 C₀ + Cₚ 为基准。第 01–03 区保留理想读出。','Uses the device and waveform settings from 01. Parasitic capacitance and a one-pole filter affect only this readout. Codes are normalized to C₀ + Cₚ. Sections 01–03 retain the ideal sensor.'],
   phaseExample:['载入临界案例','Load close call'],
@@ -12,7 +12,7 @@ Object.assign(strings,{
   phaseMap:['每格为最长连续越阈点数','Longest high streak at each phase'],
   phaseClocks:['逐点 CSV','Samples CSV'],phaseSave:['保存读出实验','Save readout JSON'],
   flipLabel:['05 / 11,904 组采样','05 / 11,904 sample sequences'],
-  flipTitle:['哪些轨迹的判定会翻转？','Which traces switch verdicts?'],
+  flipTitle:['随采样起点改变的报警结果','Trips that change with the starting phase'],
   flipIntro:['固定第 02 区的 372 条轨迹，使用理想读出，每条计算 32 个采样起点。点击一行可在第 04 区复现与零相位不同的判定。','The 372 fixed traces from 02 are sampled at 32 offsets with ideal readout. Choose a row to replay a verdict that differs from zero phase in 04.'],
   flipFile:['翻转 CSV','Flips CSV']
 })

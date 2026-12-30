@@ -105,6 +105,7 @@ fpga/uniform/README.md
 fpga/uniform/results.json
 fpga/uniform/stream.sv
 fpga/uniform/stream_tb.sv
+fpga/uniform/wave_tb.sv
 fpga/uniform/sweep.pcf
 fpga/uniform/test_packets.py
 fpga/rate/README.md

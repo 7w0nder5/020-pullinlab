@@ -1,6 +1,6 @@
 Object.assign(strings,{
   tubeTag:['31 / 连续时间验证 · 速度峰值','31 / Continuous-time checks · Peak speed'],
-  tubeTitle:['只看整数拍会漏掉超速吗？','Can edge samples miss excess speed?'],
+  tubeTitle:['相邻时钟沿之间的速度峰值','Peak velocity between clock edges'],
   tubeIntro:['选「拍间超限」。只看相邻两个整数拍，速度都低于上限。检查两拍之间的连续轨迹，结论会翻转。图中纵坐标减去了两端最大速度的上界。','Select Between ticks. Both integer samples satisfy the cap. Check the continuous trajectory between them to see the verdict reverse. The graph subtracts the upper bound on the faster endpoint.'],
   tubeEnvelope:['在 30 区检查 500 ppm ↗','Check 500 ppm in 30 ↗'],tubeTicks:['逐拍 CSV','Ticks CSV'],tubeSamples:['细分 CSV','Detail CSV'],
   tubeInput:['速度上限 / ppm 每拍','Cap / ppm per tick'],tubeApply:['应用上限','Apply cap'],tubeOffset:['拍内偏移','Offset'],
@@ -147,4 +147,3 @@ function drawTube(){
   text('tubeLegend',tr('绿点为速度区间中点，连线辅助读图。','Green dots show midpoint speeds. Lines guide the eye. ')+
     (limitVisible?tr('橙色虚线为上限。','The dashed orange line marks the cap.'):tr('上限在图外。','The cap is outside this view.')))
 }
-

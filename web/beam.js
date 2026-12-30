@@ -1,13 +1,13 @@
 Object.assign(strings,{
   beamTag:['15 / 文献实测 · 静态吸合','15 / Published measurements · Static pull-in'],
-  beamTitle:['留出一种梁长，还能预测它的吸合电压吗？','Can we predict pull-in for an unseen beam length?'],
+  beamTitle:['九种梁长的吸合电压实测与留出预测','Measured and held-out pull-in voltages for nine lengths'],
   beamExport:['留出预测 CSV','Held predictions CSV'],
   beamIntro:['九种两端固支梁，每种长度测量五次。下方每个预测点都只用其他八种长度拟合。选择模型比较九组的均方根误差，点击梁长检查五个读数。','Nine fixed–fixed beam lengths, five readings each. Every predicted point uses only the other eight lengths. Compare root mean square errors across nine groups and choose a length to inspect its five readings.'],
   beamPlotTitle:['吸合电压 / V','Pull-in / V'],beamLegend:['● 实测均值与范围　◇ 留出预测','● Mean and range　◇ Held prediction'],
   beamContinue:['每种长度只取一次，检查反演结果 ↘','Pick one reading per length ↘'],
   beamSource:['来源为原文表 5–7，电压换算为整数厘伏保存。','Tables 5–7, transcribed to integer centivolts.'],
   repeatTag:['16 / 重复测量','16 / Repeated measurements'],
-  repeatTitle:['同一批数据，为什么会算出负的杨氏模量？','Why can the fitted elastic modulus be negative?'],
+  repeatTitle:['从重复测量反推杨氏模量','Modulus estimates from repeated readings'],
   repeatIntro:['沿用第 15 区的 45 次静态测量，每种长度各选一个读数。对电压平方做无约束最小二乘，分离弯曲与张力的贡献。下图覆盖全部 5⁹ 种选法。','Choose one of five measurements per length from section 15. An unconstrained fit to squared voltages separates bending and tension. The chart covers all 5⁹ selections.'],
   repeatId:['组合编号','Selection ID'],repeatGo:['查看','Inspect'],repeatMin:['最低模量','Minimum E'],repeatMax:['最高模量','Maximum E'],
   repeatBad:['下一个负值','Next negative fit'],repeatExport:['当前组合 CSV','Selection CSV'],
@@ -167,4 +167,3 @@ function renderRepeat(){
     picks.append(group)
   }
 }
-

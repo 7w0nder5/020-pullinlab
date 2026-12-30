@@ -1,6 +1,6 @@
 Object.assign(strings,{
   pulseTag:['41 / 连续梁 · 单脉冲与放电','41 / Continuous beam · Pulse and discharge'],
-  pulseTitle:['脉冲结束后，梁的位移还受约束吗？','Does the travel bound survive switch-off?'],
+  pulseTitle:['脉宽与被动放电下的位移界','Travel bound for a pulse followed by passive discharge'],
   pulseIntro:['从平直、静止和未充电开始，经电阻 R 接入一次恒压，随后只允许被动放电。比较十组材料配对的共同判据。点左图改变脉宽，观察电压上限和储能分支。','Start flat, stationary and uncharged. Apply one constant voltage through R, then discharge passively. Compare common bounds for ten material pairs. Select a width in the left chart to explore the voltage and energy limits.'],
   pulseLength:['梁长 / µm','Length / µm'],pulseExport:['位移界 CSV','Travel CSV'],pulseTiming:['脉宽 CSV','Timing CSV'],
   pulseSave:['判定记录','Save proof'],pulseLast:['最后通过的一格','Last passing tick'],

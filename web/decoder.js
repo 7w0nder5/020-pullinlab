@@ -1,6 +1,6 @@
 Object.assign(strings,{
   decoderTag:['28 / 数字电路 · 定点解码器','28 / Digital logic · Fixed-point decoder'],
-  decoderTitle:['先取整，还是先求交？','Round first or intersect first?'],
+  decoderTitle:['位移区间求交与定点取整','Interval intersection and fixed-point rounding'],
   decoderIntro:['这块只读表固定使用 1 拍和 29 拍、误差 ±1 码、RCₛ₀ 为 4 拍、保持比 4、寄生比 25%。点「先取整的误判」，比较两个分界编号。','The fixed table uses 1 and 29 ticks, ±1 code, a four-tick RCₛ₀, hold ratio 4 and 25% stray. Choose Rounding error to compare the boundary indices.'],
   decoderPair:['在 27 区载入固定方案 ↗','Load fixed design in 27 ↗'],
   decoderCsv:['逐拍 CSV','Clocks CSV'],decoderRecords:['串口 CSV','Serial CSV'],

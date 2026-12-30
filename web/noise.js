@@ -1,6 +1,6 @@
 Object.assign(strings,{
   noiseLabel:['08 / 首次报警分布','08 / First-trip distribution'],
-  noiseTitle:['相同的误差范围，误报率为什么不同？','Same error range, different false-alarm rates?'],
+  noiseTitle:['读数误差的时间相关性与误报概率','Error correlation and false alarm probability'],
   noiseIntro:['取第 04 区的器件、驱动与采样起点，固定 25% 寄生和截止频率 f₀。在每个采样码上叠加均匀整数误差。分别让偏移逐拍重抽、以 7/8 的概率保留上一拍、或整帧固定。','Use the device, waveform and phase in 04 with 25% added capacitance and cutoff f₀. Add a uniform integer error to the code. Redraw every clock, retain the prior offset with probability 7/8, or keep it for the entire frame.'],
   noiseExport:['概率 CSV','Probability CSV'],noiseRule:['码阈值与连续点数','Threshold and persistence'],
   noiseAmp:['码误差范围','Code error range'],noiseExample:['载入本规则最大差异案例','Load largest contrast for this rule'],

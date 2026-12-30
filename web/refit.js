@@ -1,6 +1,6 @@
 Object.assign(strings,{
   refitTag:['18 / 参数反演 · 整组留出','18 / Material inference · Grouped predictions'],
-  refitTitle:['梁形算得更细，预测也会更准吗？','Do more shape terms improve prediction?'],
+  refitTitle:['梁模型阶数与留出预测误差','Model order and held-out prediction error'],
   refitExport:['重拟合 CSV','Refit CSV'],
   refitIntro:['第 17 区固定材料参数。这里每换一次项数，都重新估计杨氏模量和拉应力。每个预测只用其余八种梁长，点击一列比较误差。','Section 17 holds the material parameters fixed. Here each order gets a new modulus and tensile stress. Predictions use the other eight lengths. Select a column to compare errors.'],
   refitOrder:['形函数项数','Terms'],refitPlotTitle:['预测 − 实测 / V','Predicted − measured / V'],
@@ -8,7 +8,7 @@ Object.assign(strings,{
   refitAxis:['梁长 / µm · 中线为 0，上正下负，范围 ±0.4 V','Length / µm · Zero at center, positive above, range ±0.4 V'],
   refitPlan:['规划九次新测量 ↘','Plan nine new readings ↘'],
   planTag:['19 / 实验设计 · 九次预算','19 / Experimental design · Nine readings'],
-  planTitle:['只有九次测量机会，怎么分给不同梁长？','How would you distribute nine measurements?'],
+  planTitle:['九次测量的梁长分配方案','Allocating nine readings across beam lengths'],
   planExport:['分配方案 CSV','Allocation CSV'],
   planIntro:['选择至少覆盖几种长度。程序枚举 24,310 种分配，在两种 12 项模型的 20 组拟合参数下，寻找最差 D 效率最高的方案。用下方控件调配自己的九次测量。','Choose the minimum number of lengths. The lab enumerates 24,310 allocations and maximizes the worst D-efficiency across 20 fits of the two 12-term models. Reassign your nine readings below.'],
   planNoise:['误差设定','Error scale'],planEqual:['各梁长相同','Equal for all lengths'],planObserved:['各组五次读数的标准差','SD of five readings per length'],
@@ -130,4 +130,3 @@ function renderPlan(){
   if(!counts[Number(from.value)])from.value=String(counts.findIndex(n=>n>0))
   planMoveState()
 }
-

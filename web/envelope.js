@@ -1,6 +1,6 @@
 Object.assign(strings,{
   envelopeTag:['30 / 限速与位置估计','30 / Speed limits and position'],
-  envelopeTitle:['后一次读数能排除哪些位置？','What can later readings rule out?'],
+  envelopeTitle:['用后续读数收紧位移区间','Position bounds after later readings'],
   envelopeIntro:['点「斜坡 500」看第 65 组。把第一次读数允许的位置按速度上限向两边扩展，再和第二次读数允许的位置求交。把上限降到 300，检查整段读数还能否成立。','Select Ramp 500 for frame 65. Expand the positions allowed by the first reading at the chosen speed limit, then intersect them with the second set. Lower the cap to 300 and check whether the full record still fits.'],
   envelopeSpeed:['上限 / ppm 每拍','Cap / ppm per tick'],envelopeCell:['格宽 / ppm','Cell / ppm'],envelopeSteps:['每拍子步','Substeps per tick'],
   envelopeBurst:['回到 29 区 ↗','Back to 29 ↗'],burstEnvelope:['设置速度上限 ↗','Apply speed limit ↗'],
@@ -151,4 +151,3 @@ new IntersectionObserver(entries=>{
   envelopeVisible=entries.at(-1).isIntersecting
   if(envelopeVisible)renderEnvelope()
 },{rootMargin:'300px'}).observe(el('envelopeLab'))
-

@@ -1,6 +1,6 @@
 Object.assign(strings,{
   rcLabel:['10 / 有限放电','10 / Resistive discharge'],
-  rcTitle:['断开电源后，电荷去了哪里？','Where does the charge go after switch-off?'],
+  rcTitle:['放电电阻对剩余电荷和位移的影响','Residual charge and travel by drain resistance'],
   rcIntro:['沿用第 09 区的报警和断电时刻，断开电源后将电阻接到极板两端。极板在运动，电容随之改变。比较瞬间清零和经电阻放电的位移。','Use the trip and switch time from 09. Connect a resistor across the moving plates after disconnecting the source. Compare immediate voltage removal with discharge through the changing capacitance.'],
   rcExport:['放电过程 CSV','Discharge CSV'],rcTime:['R C₀ 时间尺度','R C₀ time scale'],
   rcShunt:['驱动端并联电容','Actuator shunt capacitance'],rcExample:['载入残余电荷案例','Load stored-charge example'],
@@ -187,4 +187,3 @@ function rcRead(i){
     tr('记录点最大能量差 ','Max. sampled imbalance ')+(rcRun.worstBalance*scale).toExponential(2)+' pJ')
 }
 new ResizeObserver(drawDischarge).observe(el('rcScope'))
-

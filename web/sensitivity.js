@@ -1,7 +1,7 @@
 Object.assign(strings,{
   cmpCheck:['只改一拍，检查触限是否改变 ↘','Change one sample and recheck the stop ↘'],
   senseTag:['12 / 单拍敏感度','12 / Single-sample sensitivity'],
-  senseTitle:['只改一拍，最少相差几码会改变触限？','What is the smallest one-sample change that alters the stop?'],
+  senseTitle:['改变触限判定的最小单拍码差','Smallest single-code change that alters the stop'],
   senseExport:['逐拍变动 CSV','Changes CSV'],
   senseIntro:['沿用第 11 区的轨迹和相位。每次只改一个读数，使它恰好翻到阈值另一侧。每格都从原始序列重新开始，改动不会累积。','Use the path and phase from 11. Move one reading just across the threshold. Each cell starts from the original sequence, so changes never accumulate.'],
   sensePolicy:['检查规则','Check policy'],senseRemove:['+1 码避免触限','+1 avoids a stop'],
@@ -114,4 +114,3 @@ el('senseMap').onkeydown=e=>{
   const b=host.children[i+offset]
   if(b){b.click();b.focus()}
 }
-

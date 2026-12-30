@@ -1,6 +1,6 @@
 {
   "edge": "159.0.4402.78",
-  "htmlSha256": "bbb8dd2781d3beb43ad93eb3df27adf077e8cdea5118eb2c3e539c03105b672f",
+  "htmlSha256": "830edaec8107d3806f9e3c10dfc380a6181c0e79d16ba13a3434c99dab66d03d",
   "sections": 46,
   "widths": [
     1400,
@@ -12,12 +12,12 @@
   ],
   "htmlPngBytes": [
     [
-      489188,
-      363571
+      528273,
+      392849
     ],
     [
-      516222,
-      383785
+      540186,
+      401712
     ]
   ]
 }

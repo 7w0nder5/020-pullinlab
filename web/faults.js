@@ -1,6 +1,6 @@
 Object.assign(strings,{
   faultTag:['24 / 数字电路 · 记录一致性','24 / Digital logic · Record consistency'],
-  faultTitle:['一位数据变了，十帧一起看能发现吗？','Can ten records reveal a changed bit?'],
+  faultTitle:['十帧一致性检查与单比特翻转','Ten-frame consistency after a bit flip'],
   faultIntro:['选择「首帧少一个样本」。15 变成 14 后，单帧的字段仍然合法。找到第一处差异，再勾选「十帧同位翻转」观察变化。','Choose One fewer sample. A count of 14 instead of 15 still satisfies the parser. Find the first discrepancy, then try Flip in all ten records.'],
   faultExport:['本组 CSV','Group CSV'],faultGridExport:['全图 CSV','Map CSV'],faultFrame:['帧编号','Record'],
   faultRepeat:['十帧同位翻转','Flip in all ten records'],faultNext:['下个可通过解析的帧','Next parser pass'],

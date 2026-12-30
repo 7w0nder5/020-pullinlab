@@ -1,11 +1,11 @@
 Object.assign(strings,{
   endurancePrevious:['上一处输出差异','Previous output change'],enduranceNext:['下一处输出差异','Next output change'],
   endurancePairHint:['当前拍按主组 / 对照组显示。橙色标出不同值。点某一项跳到它下一次不同的拍，末尾回到第一处。','Main / control at this tick. Orange marks unequal values. Choose a field to cycle through its differing ticks.'],
-  enduranceCoverageTitle:['两组都完成的块中，多少有电路记录？','How many shared offsets have circuit traces?'],
+  enduranceCoverageTitle:['两组共有的电路回放记录','Circuit traces available in both runs'],
   enduranceCoverageNote:['按块偏移求交集。六个主组线程分别与同奇偶性的对照线程配对。每个偏移对应两段不同的输入。抽样位置预先固定，不能据此估计现场故障率。',
     'Offsets are shared when both runs completed them. Each main thread pairs with the control worker of the same parity. Inputs differ across runs. Fixed sampling positions cannot establish a field failure rate.'],
   enduranceTag:['34 / 控制器 · 两组软件长测','34 / Controller · Two endurance runs'],
-  enduranceTitle:['两组不同输入，哪一拍开始出现输出差异？','When do the two input streams produce different outputs?'],
+  enduranceTitle:['主组与对照组逐拍输出','Clock-by-clock outputs for both runs'],
   enduranceIntro:['每组都用两个独立软件模型逐拍比较六项输出。主组与对照组使用不同种子和计数区间。选择同一块偏移，可对照相同场景下的两组输入。','Within each run two independent software models compare six outputs on every clock. Different seeds and counter ranges let you compare the same scenario at the same block offset.'],
   enduranceMain:['九小时主组 · 6 线程','9 h main · 6 threads'],enduranceControl:['五小时对照 · 2 线程','5 h control · 2 threads'],
   endurancePairSave:['跨组 CSV','Pair CSV'],endurancePairLabel:['同一块偏移 · 跨组对照','Same offset · Across runs'],

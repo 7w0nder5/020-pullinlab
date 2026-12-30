@@ -1,6 +1,6 @@
 Object.assign(strings,{
   flexTag:['17 / 固支梁 · 静态平衡','17 / Clamped beam · Static equilibrium'],
-  flexTitle:['越过吸合点，梁为什么站不住了？','Why does the beam lose stability at pull-in?'],
+  flexTitle:['吸合点两侧的梁形与稳定性','Beam shape and stability across pull-in'],
   flexIntro:['固定第 15 区全组拟合的材料参数，逐步增加描述梁形的项数。点击电压曲线或拖动中点位移，比较同一电压下的两种平衡形态。','Keep the full material fit from section 15 fixed and increase the number of shape terms. Select a point on the voltage curve or move the slider to compare two equilibria at the same voltage.'],
   flexExport:['平衡曲线 CSV','Equilibrium CSV'],
   flexModel:['恢复力','Restoring force'],flexLinear:['弯曲与张力','Bending + tension'],flexStretch:['含轴向伸长','With stretching'],
@@ -153,4 +153,3 @@ function flexPaint(){
       tr('当前电压在 0–65% g 范围内没有第二个平衡点。','There is no second equilibrium at this voltage within 0–65% g.'))
   el('flexStatus').parentElement.classList.toggle('flex-unstable',!atPeak&&!stable)
 }
-

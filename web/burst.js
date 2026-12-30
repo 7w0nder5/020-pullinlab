@@ -1,6 +1,6 @@
 Object.assign(strings,{
   burstTag:['29 / 运动中的双次读出','29 / Two readings in motion'],
-  burstTitle:['两次读数还指向同一位置吗？','Do both readings locate the same point?'],
+  burstTitle:['两次采样之间的极板位移','Plate travel between readings'],
   burstIntro:['点「四周期斜坡」，从第 65 组开始。A 充电 1 拍，B 充电 29 拍，各用 1 拍放空。把两码送入 28 区的静态解码器，检查返回区间能否包住第二次采样时的真实位置。','Choose Four-period ramp and start with frame 65. Charge A for one tick and B for 29 ticks, with one reset tick after each. Check whether the static interval from 28 contains the true position at the second sample.'],
   burstDecode:['在 28 区解码 ↗','Decode in 28 ↗'],burstCsv:['两种顺序 CSV','Both orders CSV'],burstAll:['九种偏移 CSV','All offsets CSV'],
   burstOrder:['顺序','Order'],burstPhase:['首拍','First tick'],burstArea:['检测面积比','Sense area'],burstBias:['激励 / Vπ','Bias / Vπ'],
@@ -207,4 +207,3 @@ new IntersectionObserver(entries=>{
   burstVisible=entries.at(-1).isIntersecting
   if(burstVisible)renderBurst()
 },{rootMargin:'300px'}).observe(el('burstLab'))
-

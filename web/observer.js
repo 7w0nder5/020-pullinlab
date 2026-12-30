@@ -1,6 +1,6 @@
 Object.assign(strings,{
   observerTag:['32 / 数字电路 · 在线位置估计','32 / Digital logic · Online position estimation'],
-  observerTitle:['两段位置能合并吗？','Can we merge the two intervals?'],
+  observerTitle:['双区间观测器保留的位置缺口','Gaps preserved by the two-interval observer'],
   observerIntro:['选「落在缺口」。第 785 条留下两段位置。下一次读数恰好落在两段之间。若只存最小值和最大值，电路会接受这个矛盾的读数。','Choose Inside the gap. Record 785 leaves two intervals. The next reading lies between them. Saving only the extremes would let a contradictory reading through.'],
   observerOriginal:['撤销修改','Undo edit'],observerSave:['800 条 CSV','800 records CSV'],
   observerPrevious:['← 上一条','← Previous'],observerNext:['下一条 →','Next →'],observerCursor:['记录','Record'],

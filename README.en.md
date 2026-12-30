@@ -2,15 +2,15 @@
 
 [中文](README.md) · [Offline experiment](docs/index.html) · [Verification guide](docs/verification.en.md) · [Model notes in Chinese](docs/model.md)
 
-**Why does a step reach the stop while a ramp to the same 4.967 V only travels 28% of the gap?**
+**At 4.967 V the step reaches the stop in 8.46 µs. A four-cycle ramp peaks at 28.25% of the gap over the same observation window.**
 
 [Run the lab](https://7w0nder5.github.io/7w0nder5/labs/020-pullinlab.html#experiment) or open `docs/index.html` in Microsoft Edge and select **EN**. The offline package includes `PullInLab.html`. Explore when a MEMS plate reaches the stop, whether the readout can detect it in time and how stored energy moves the plate after cutoff. Sections 15–19 use published static measurements. Dynamic traces are simulated.
 
-**Can UART keep up with a fixed sampling interval?** [Try the bandwidth lab](https://7w0nder5.github.io/7w0nder5/labs/020-uniform.html?lang=en). With an external 51.2 MHz clock, one design takes a 13-bit code every edge and reports the first alarm in each 512-word window. A second design sends 5,120 sweep results in 20,480 bytes and restores all 81,928 original bytes using the fixed experiment order. RTL and generic netlist tests show no overruns at nominal 6 Mbaud. No board test. [Implementation](fpga/uniform/README.en.md) · [Offline lab](docs/uniform.html?lang=en)
+**UART timing at 51.2 MHz.** [Try the bandwidth lab](https://7w0nder5.github.io/7w0nder5/labs/020-uniform.html?lang=en). With an external 51.2 MHz clock, one design takes a 13-bit code every edge and reports the first alarm in each 512-word window. A second design sends 5,120 sweep results in 20,480 bytes and restores all 81,928 original bytes using the fixed experiment order. RTL and generic netlist tests show no overruns at nominal 6 Mbaud. No board test. [Implementation](fpga/uniform/README.en.md) · [Offline lab](docs/uniform.html?lang=en)
 
-**Is 10 ns of margin enough?** Open the [clock and cutoff experiment](https://7w0nder5.github.io/7w0nder5/labs/020-rate.html?lang=en) and add 3 ns. For case 23248, scheduling cuts 10.053 ns of ideal margin to 2.675 ns. The extra latency crosses the original stop time. The [54 MHz replay](fpga/rate/README.en.md) advances 51.2 million model steps per second on average during a window. Spacing varies. No board test. [Offline view](docs/rate.html?lang=en)
+**Cutoff margin for case 23248.** Open the [clock and cutoff experiment](https://7w0nder5.github.io/7w0nder5/labs/020-rate.html?lang=en) and add 3 ns. For case 23248, scheduling cuts 10.053 ns of ideal margin to 2.675 ns. The extra latency crosses the original stop time. The [54 MHz replay](fpga/rate/README.en.md) advances 51.2 million model steps per second on average during a window. Spacing varies. No board test. [Offline view](docs/rate.html?lang=en)
 
-**All 14 readings differ by 5 nm. What happens between them?** In section 01, choose **CSV overlay → Load synthetic data**. Sample RMSE is 5.00 nm. The two linear traces give a time RMSE of 7.53 nm over 8.125 µs. Set the maximum gap to 0.5 µs to exclude all 13 intervals while retaining the sample results. [Check the math](docs/measurement.en.md) or run `node tools/measurement.mjs examples/synthetic-displacement.csv`.
+**Pointwise error and time-weighted error.** In section 01, choose **CSV overlay → Load synthetic data**. Sample RMSE is 5.00 nm. The two linear traces give a time RMSE of 7.53 nm over 8.125 µs. Set the maximum gap to 0.5 µs to exclude all 13 intervals while retaining the sample results. [Check the math](docs/measurement.en.md) or run `node tools/measurement.mjs examples/synthetic-displacement.csv`.
 
 **Try exercise 04C.** Press **Ctrl + K**, choose **Exercises**, type **04C** and press Enter. Keep the offset at 17/32, enter 4.18 and select **Check**. The trip leads the stop by 4.18 ns. Change the offset to 10/32 and check again. The lead increases to 140.90 ns. Move one step left to 9/32 and the trip disappears. The last two settings differ by 19.53 ns. [See the notebook walkthrough](docs/notebook.en.md).
 
@@ -22,7 +22,7 @@ The lab starts with one section. Use the sidebar or press **/** or **Ctrl + K** 
 
 ![The device, response and settings in the first section](docs/overview.png)
 
-## What can we say beyond the first four periods?
+## Bounding motion after four periods
 
 In [section 46](docs/index.html?lang=en#ratioLab), compare [two integer products](docs/ratio.en.md) and trace a missed fault. Compare frames 14 and 15 to see how the decision changes.
 
@@ -44,7 +44,7 @@ In [section 36](docs/index.html?lang=en#ringLab), compare two [multimode beam tr
 
 In [section 35](docs/index.html?lang=en#spectrumLab), calculate [four vibration modes and their capacitance sensitivities](docs/spectrum.en.md). Move the electrode split to reject the first mode while detecting the second. Check how the fundamental softens at pull-in.
 
-## How can we check the trip controller and the observer?
+## Independent checks for the trip controller and observer
 
 In [section 39](docs/index.html?lang=en#guardLab), [flip bits in a stored voltage limit](docs/guard.en.md). Select frame 5 to see how 9,957 mV becomes 9,959 mV.
 
@@ -60,7 +60,7 @@ In [section 31](docs/index.html?lang=en#tubeLab), set the cap to 408.3034000 ppm
 
 In [section 30](docs/index.html?lang=en#envelopeLab), select **Low cap 300**. Every isolated pair covers the actual endpoint. Check the history and a conflict appears at frame 65. [Speed limits and position sets](docs/envelope.en.md) explains how later readings constrain earlier positions.
 
-## One reading or two in 32 ticks?
+## One or two readings per 32 ticks
 
 In [section 29](docs/index.html?lang=en#burstLab), choose **Four-period ramp**. Frame 65 returns a span of about 0.31 nm, yet the true position lies 10.49 nm above it. Try the long pulse first and compare the [two orders in motion](docs/burst.en.md).
 
@@ -68,31 +68,31 @@ In [section 28](docs/index.html?lang=en#decoderLab), enter 711 and 1808. Both re
 
 In [section 27](docs/index.html?lang=en#dualLab), allow ±1 code per reading. The best single charge leaves a worst span of 31.617 nm in the default circuit. One and 29 ticks with a reset after each reduce it to 9.792 nm. Choose **Single wins** to reverse the result. [Joint inversion](docs/dual.en.md) explains the full-stroke bounds and energy comparison.
 
-## Can measurement change the outcome?
+## Motion under measurement load
 
 In [section 26](docs/index.html?lang=en#loadingLab), select **Probe-induced**. A plate that peaked at 42.597% travel reaches the stop at 11.2231 µs when the sense electrode is connected. The last complete reading is 70 codes below the fixed-position value. See [mechanical work, stored energy and an independent voltage solution](docs/loading.en.md).
 
-## How can two positions both give 1109?
+## Two positions at code 1109
 
 Open [section 25](docs/index.html?lang=en#meterLab) and choose each orange interval. Travel changes from 30% to 66.9% of the gap while the code stays at 1109. Shorten charging to two ticks and inspect the slope. [Charge sharing and inversion](docs/meter.en.md) covers the independent check across 3,906 circuits.
 
-## Can a wrong sample count pass the checks?
+## Sample counts and record integrity
 
 In [section 24](docs/index.html?lang=en#faultLab), change the first sample count from 15 to 14. Inspect the second record, then apply the same edit to all ten. Across 655,360 individual bit flips, the [group checker](docs/faults.en.md) caught all 23,420 changes accepted by the parser. A common change can still pass.
 
-## When does the receiver notice a dropped byte?
+## Detecting a missing byte
 
 In [section 23](docs/index.html?lang=en#linkLab), compare **Dropped byte** with **Bad stop**. Check the accepted byte count before and after each error. The [receiver guide](docs/link.en.md) explains why the parser reports position 23 after 24 accepted bytes and what it needs to regain sync.
 
-## How can a one-tick shift move the trip by 31 ticks?
+## A one-tick phase shift and a 31-tick delay
 
 Open [section 22](docs/index.html?lang=en#recovery) and select **8-tick source**. Phase 17 reads 1503, one code short. Phase 18 reads 1507 on the next tick and trips immediately. Check the [switch deadlines](docs/recovery.en.md) as you move the delay from 25 to 26.
 
-## Why does a cut at the same instant give two outcomes?
+## Two trajectories at the same cutoff time
 
 In [section 21](docs/index.html?lang=en#supply), choose **Residual stop**, then **Stop avoided**. Both trip at 6.250 µs and switch at 6.875 µs. Doubling source resistance reduces speed at the cut from 0.5067 to 0.3019 m/s. Check the [energy balance of the driven and discharging plate](docs/supply.en.md) and try **Return current**.
 
-## How much time remains after a trip?
+## Margin between trip and contact
 
 Press **Ctrl + K**, choose **Exercises**, type **04C** and press Enter. Estimate the lead and select **Check**. Change the offset from 17 to 9 and check again. If the alarm never fires, there is no lead time to measure. Then open **09A** to see why the plate can still move after switch-off. These two exercises use different bias and damping settings.
 
@@ -102,37 +102,37 @@ Open the [lab notebook](docs/notebook.en.md) from **Project** or the exercise ba
 
 The [230 exercises](docs/exercises.en.md) span all 46 sections. Change a parameter, check the new reading and restore the original project, or save the modified exercise as a project.
 
-## Why does edge 4 cut the drive while sampling is paused?
+## Cutoff timing during a sampling pause
 
 In [section 20](docs/index.html?lang=en#proofLab), select **First trip** and replace that edge with **Pause**. Compare the production and faulty cut outputs. Select **Sample 257** to inspect overflow. See the [formal argument and replay checks](docs/witness.en.md).
 
 ![Production and delayed outputs](docs/witness.en.png)
 
-## Where would you spend nine measurements?
+## Allocating nine measurements
 
 Check the held errors after refitting in [section 18](docs/index.html?lang=en#refit). Require five or more beam lengths in [section 19](docs/index.html?lang=en#allocation). Switch the error model and compare one reading per length with both optimal allocations. See the [scoring rule and independent checks](docs/refit.en.md).
 
 ![Allocating nine measurements](docs/allocation.en.png)
 
-## Can one voltage support two beam shapes?
+## Two beam shapes at one voltage
 
 In [section 17](docs/index.html?lang=en#flex), select **After**. At 10.828800 V a midpoint displacement of 54% of the gap is unstable, while 42.840% is stable. Change the number of shape terms and see the [stability and collocation check](docs/flex.en.md).
 
 ![Two equilibria at a common voltage](docs/flex.en.png)
 
-## How can similar voltages imply such different elastic moduli?
+## Voltage fits and elastic modulus estimates
 
 In [section 15](docs/index.html?lang=en#beam), hold out the five readings at 240 µm. Compare **Bending + tension** and **With stretching**. In [section 16](docs/index.html?lang=en#repeats), select **Minimum E** and replace the 220 µm reading with 12.32 V. The [beam guide](docs/beam.en.md) gives the model and reproduction steps. Measurements from [Chuang, Hu and Chang, 2012, Tables 5–7](https://www.mdpi.com/1424-8220/12/12/17094) were transcribed and converted to integer units under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
-## Can a good data byte be followed by a missed start?
+## A missed start bit between adjacent bytes
 
 In [section 14](docs/index.html?lang=en#uart), select **Slow bound** and then **1 ppm slower**. The eight data bits of byte 129 still give 0x60, but the receiver sees a low stop bit. Select **Next byte** to inspect the missed start. The [serial replay guide](docs/uart.en.md) derives the clock bounds and explains how to reproduce the results.
 
-## When does a different policy add stops?
+## Additional contacts after a policy change
 
 Open [section 13](docs/index.html?lang=en#atlas) and compare the default cell with the bottom right. Replacing four codes of at least 1504 with one of at least 1696 yields 10,991 fewer stops at the default settings. At 1.25 µs for both delay and discharge time constant it adds a net 313,987. Each cell compares 8,388,608 pairs. Choose **Added** or **Avoided** to replay an example. See the [full grid and independent checks](docs/atlas.en.md).
 
-## Can one sample change the outcome?
+## Decisions one sample apart
 
 In [section 12](docs/index.html?lang=en#sensitivity), choose **+1 avoids a stop**. Raising clock 21 from 1695 to 1696 prevents a stop. At the next phase, lowering the same clock by three causes one. The [single-sample experiment](docs/sensitivity.en.md) explains how to find the minimum change and why some trip changes leave the switch untouched.
 
@@ -140,25 +140,25 @@ In [section 11](docs/index.html?lang=en#comparison), choose **#23248 · Ramp** a
 
 Choose **#9 · Step** to reverse the trip order at phase 0. Replay any of 262,144 paths across 32 phases, four rules, four delays and four discharge settings. See the [ID mapping and sample table](docs/comparison.en.md). Use `/` or **Ctrl + K** to search, then select with arrow keys and press Enter.
 
-## How much charge remains after switch-off?
+## Residual charge after switch-off
 
 Press **Alt + 0** to open [section 10](docs/index.html?lang=en#discharge) and choose **Load stored-charge example**. With immediate voltage removal the plate travels 66.04% of the gap. With a 14.118 MΩ discharge resistor it reaches the stop at 8.5475 µs with 1.5306 V still across the plates. Move the cursor to compare stored energy and losses.
 
 Among 3,228 stops avoided under an ideal cut, 941 return with this load. The [circuit and energy calculation](docs/discharge.en.md) covers 24 settings. The [controller](rtl/cutoff_controller.sv) counts physical clock edges from the first trip. Its digital output excludes analog switch transients.
 
-## Does an early trip prevent a stop?
+## Contact after an early trip
 
 Open [section 09](docs/index.html?lang=en#cutoff) and choose **Load inertia example**. The first trip occurs at 6.3086 µs. Voltage drops to zero at 6.9336 µs, when the plate has traveled 69.37% of the initial gap. Momentum still carries it to the stop at 7.6960 µs. Reduce the delay to zero and the peak falls to 62.13%. Raise it to 1.25 µs and the stop precedes the command.
 
 With a threshold of 1504 and N = 1, 3,868 of 4,512 trips on stop traces give at least 0.625 µs of warning. When switching takes that long, 640 of those 3,868 sequences still reach the stop after the cut. See the [equations and ten-delay study](docs/cutoff.en.md).
 
-## Can temporal correlation reverse the effect of noise?
+## Noise correlation at fixed amplitude
 
 In [section 08](docs/index.html?lang=en#noise), choose 1504 / N 1 and **Load largest contrast for this rule**. The false-alarm probability falls from 98.55% with fresh errors to 35.66% with a fixed offset. Choose 1536 / N 4 and load its example. It rises from 6.75% to 40.31%. Both traces avoid the stop, with an error range of ±64 codes in each case.
 
 The [two-clock example](docs/noise.en.md) shows why a fresh draw can help a single sample cross while a fixed positive error can sustain a streak. These extremes were selected from the simulation grid. The curves describe the assumed discrete error process.
 
-## What happens after tuning to zero false alarms?
+## Retesting the selected parameters at a different damping ratio
 
 Open [section 07](docs/index.html?lang=en#design) and choose **Replay zero-cap exception**. With both effects, a zero false-alarm cap on 372 tuning traces selects threshold 1696 and N = 1. One of the 310 held-out traces trips falsely at all 32 offsets. At offset zero it trips at 9.375 µs and never reaches the stop during observation.
 
@@ -172,7 +172,7 @@ Open [section 04](docs/index.html#phaseLab) and select **Load close call**. A st
 
 With [25% parasitic capacitance and a cutoff at the natural frequency](examples/readout.json) only eight of 32 offsets trip. Bypassing either effect restores all 32 in this case. Section 05 replays the fixed ideal grid. At four consecutive highs, 38 of 372 traces change verdict with phase, including 33 that hit the stop. These are grid counts, not device failure probabilities.
 
-## Which trips disappear when the front end changes?
+## False alarms and misses across four front ends
 
 [View the four front ends side by side](docs/index.html?lang=en#paired)
 

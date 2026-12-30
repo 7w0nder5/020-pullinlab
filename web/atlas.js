@@ -1,6 +1,6 @@
 Object.assign(strings,{
   atlasTag:['13 / 全网格对照','13 / Full grid'],
-  atlasTitle:['把 A 换成 B，哪些工况下触限反而更多？','When does switching from A to B cause more stops?'],
+  atlasTitle:['从 A 换到 B 后新增和避免的触限','Stops added and prevented by switching to B'],
   atlasIntro:['每格固定断电延迟和放电时间常数。对同一条轨迹的同一相位分别执行 A 和 B。点选方格，查看新增与避免的触限次数，再回放最早的编号。','Each cell fixes the delay and discharge time constant. A and B act on the same path and phase. Select a cell to see added and avoided stops, then replay the lowest matching ID.'],
   atlasExport:['导出分组 CSV','Grouped CSV'],atlasPhase:['采样相位','Phase'],
   atlasFast:['仅阶跃','Step only'],atlasSlow:['上升 ≥ 3.25 T₀','Rise ≥ 3.25 T₀'],atlasReset:['恢复全网格','Reset grid'],
@@ -236,4 +236,3 @@ function renderAtlas(){
   el('atlasExport').disabled=false
   if(currentSection==='uart'&&location.hash==='#uart')el('uart').scrollIntoView()
 }
-

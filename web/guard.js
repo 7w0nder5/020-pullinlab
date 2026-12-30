@@ -1,6 +1,6 @@
 Object.assign(strings,{
   guardTag:['39 / 数字电路 · 电压界查表','39 / Digital logic · Voltage lookup'],
-  guardTitle:['存储位翻转后，电压界还可信吗？','Can a bit flip raise the voltage limit?'],
+  guardTitle:['电压表读错地址与存储位翻转','Voltage lookup with wrong addresses and bit flips'],
   guardIntro:['每条记录有 14 位电压、11 位地址和 6 位校验。点选任意位翻转读数，观察电路如何判断。调整请求会同步读址，再单独改读址可模拟取错记录。','Each word has 14 voltage bits, 11 address bits and 6 check bits. Toggle a position to corrupt the read. Moving the request sets both addresses. Move the read address separately to fetch a different word.'],
   guardExport:['512 帧 CSV','512 frames CSV'],guardSweep:['三错 CSV','Triples CSV'],
   guardFrame:['串口记录','Replay frame'],guardMv:['阶跃电压','Voltage step'],

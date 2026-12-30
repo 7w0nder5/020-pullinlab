@@ -1,6 +1,6 @@
 Object.assign(strings,{
   diagnosisTag:['33 / 故障定位 · 单次替换','33 / Fault localization · One substitution'],
-  diagnosisTitle:['第一次冲突就能找出错码吗？','Does the first conflict locate the error?'],
+  diagnosisTitle:['第一处冲突与可能的错码位置','First conflict and possible error locations'],
   diagnosisIntro:['把第 132 条从 985 改成 989，第 134 条才出现冲突。选择图中的方格翻转一位，比较两种错误假设下有多少办法能让整条轨迹恢复相容。','Changing reading 132 from 985 to 989 causes a conflict at 134. Select a cell to flip one bit and compare the corrections that restore consistency under two error assumptions.'],
   diagnosisObserver:['在 32 区回放 ↗','Replay in 32 ↗'],diagnosisSave:['修复 CSV','Repairs CSV'],diagnosisMap:['翻转图 CSV','Flips CSV'],
   diagnosisMatrix:['记录 ↓　翻转位 →','Reading ↓　Bit →'],diagnosisIndex:['读数编号','Index'],
